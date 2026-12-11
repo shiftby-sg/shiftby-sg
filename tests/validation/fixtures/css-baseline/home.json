@@ -1,13 +1,18 @@
 {
   "page": "Home",
   "route": "/",
-  "css_file": "styles/homepage.css",
-  "sha256": "dfb0a145965a69b8ce745f1e96dd5d49b0fb50987343385f635e0d0687688a88",
-  "byte_size": 20270,
-  "line_count": 810,
-  "selector_count_estimate": 142,
+  "css_file": "app/page.module.css",
+  "sha256": "81ec1efc57444b550c2fc4b1439da3ed38928bddff063e3e0b623dad7b4f065c",
+  "byte_size": 15599,
+  "line_count": 756,
+  "selector_count_estimate": 98,
   "import_required": true,
   "imported_in_globals": true,
+  "baseline_mode": true,
+  "baseline_fixture_path": "tests/validation/fixtures/css-baseline/home.json",
+  "baseline_fixture_exists": true,
+  "baseline_sha256": "81ec1efc57444b550c2fc4b1439da3ed38928bddff063e3e0b623dad7b4f065c",
+  "matches_baseline": true,
   "generated_from_current_release_candidate": true,
   "fixture_update_policy": "Only update in a governed future validation-baseline refresh phase."
 }

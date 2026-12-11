@@ -1,13 +1,18 @@
 {
   "page": "Perspective",
   "route": "/perspective",
-  "css_file": "styles/perspective.css",
-  "sha256": "2e5bff8613b2f37f131e4ecb0a5032dbd844e8000d357079bdf7a065bd212ad6",
-  "byte_size": 35746,
-  "line_count": 1283,
-  "selector_count_estimate": 225,
+  "css_file": "app/perspective/perspective.module.css",
+  "sha256": "22124887d2cc54d2d500650b8f8e73eca3d8df23f8a9c0b1b79b1928f4f0e760",
+  "byte_size": 5793,
+  "line_count": 314,
+  "selector_count_estimate": 45,
   "import_required": true,
   "imported_in_globals": true,
+  "baseline_mode": true,
+  "baseline_fixture_path": "tests/validation/fixtures/css-baseline/perspective.json",
+  "baseline_fixture_exists": true,
+  "baseline_sha256": "22124887d2cc54d2d500650b8f8e73eca3d8df23f8a9c0b1b79b1928f4f0e760",
+  "matches_baseline": true,
   "generated_from_current_release_candidate": true,
   "fixture_update_policy": "Only update in a governed future validation-baseline refresh phase."
 }

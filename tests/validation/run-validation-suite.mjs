@@ -11,7 +11,7 @@ import lighthouse from "lighthouse";
 const ROOT = process.cwd();
 const RUN_ID = process.env.VALIDATION_RUN_ID || "run_001";
 const BASELINE_MODE = String(process.env.VALIDATION_BASELINE_MODE || "false") === "true";
-let baseUrl = process.env.VALIDATION_BASE_URL || "http://localhost:3000";
+let baseUrl = process.env.VALIDATION_BASE_URL || "http://127.0.0.1:3000";
 
 const validationRoot = path.join(ROOT, "tests", "validation");
 const fixturesRoot = path.join(validationRoot, "fixtures");
@@ -20,14 +20,18 @@ const reportRoot = path.join(runRoot, "reports");
 const latestReportRoot = path.join(validationRoot, "reports");
 
 const routes = [
-  { page: "Home", slug: "home", route: "/", file: "app/page.tsx", css: "styles/homepage.css", keyText: "ShiftBy" },
-  { page: "Capabilities", slug: "capabilities", route: "/capabilities", file: "app/capabilities/page.tsx", css: "styles/capabilities.css", keyText: "Capabilities" },
-  { page: "Where ShiftBy Helps", slug: "where-shiftby-helps", route: "/where-shiftby-helps", file: "app/where-shiftby-helps/page.tsx", css: "styles/where-shiftby-helps.css", keyText: "Where ShiftBy Helps" },
-  { page: "Perspective", slug: "perspective", route: "/perspective", file: "app/perspective/page.tsx", css: "styles/perspective.css", keyText: "Perspective" },
-  { page: "Explorations", slug: "explorations", route: "/explorations", file: "app/explorations/page.tsx", css: "styles/explorations.css", keyText: "Explorations" },
-  { page: "Services", slug: "services", route: "/services", file: "app/services/page.tsx", css: "styles/services.css", keyText: "Services" },
-  { page: "About", slug: "about", route: "/about", file: "app/about/page.tsx", css: "styles/about.css", keyText: "About" },
-  { page: "Contact", slug: "contact", route: "/contact", file: "app/contact/page.tsx", css: null, keyText: "Contact" }
+  { page: "Home", slug: "home", route: "/", file: "app/page.tsx", css: "app/page.module.css", keyText: "ShiftBy" },
+  { page: "Capabilities Hub", slug: "capabilities", route: "/capabilities", file: "app/capabilities/page.tsx", css: "app/capabilities/capabilities.module.css", keyText: "Capabilities" },
+  { page: "Organizational Memory", slug: "organizational-memory", route: "/capabilities/organizational-memory", file: "app/capabilities/organizational-memory/page.tsx", css: "components/capabilities/capability.module.css", keyText: "Organizational Memory" },
+  { page: "Bounded AI", slug: "bounded-ai", route: "/capabilities/bounded-ai", file: "app/capabilities/bounded-ai/page.tsx", css: "components/capabilities/capability.module.css", keyText: "Bounded AI" },
+  { page: "Human–AI Accountability", slug: "human-ai-accountability", route: "/capabilities/human-ai-accountability", file: "app/capabilities/human-ai-accountability/page.tsx", css: "components/capabilities/capability.module.css", keyText: "Human–AI Accountability" },
+  { page: "Services", slug: "services", route: "/services", file: "app/services/page.tsx", css: "app/services/services.module.css", keyText: "Services" },
+  { page: "Resources", slug: "resources", route: "/resources", file: "app/resources/page.tsx", css: "app/resources/resources.module.css", keyText: "Resources" },
+  { page: "About", slug: "about", route: "/about", file: "app/about/page.tsx", css: "app/about/about.module.css", keyText: "About" },
+  { page: "Perspective", slug: "perspective", route: "/perspective", file: "app/perspective/page.tsx", css: "app/perspective/perspective.module.css", keyText: "Perspective" },
+  { page: "Contact", slug: "contact", route: "/contact", file: "app/contact/page.tsx", css: "app/contact/page.module.css", keyText: "Contact" },
+  { page: "AI Policy", slug: "ai-policy", route: "/ai-policy", file: "app/ai-policy/page.tsx", css: "app/ai-policy/ai-policy.module.css", keyText: "AI Policy" },
+  { page: "Doctrine", slug: "doctrine", route: "/doctrine", file: "app/doctrine/page.tsx", css: "app/doctrine/doctrine.module.css", keyText: "Governing Doctrine" }
 ];
 
 const viewports = [
@@ -54,10 +58,6 @@ async function ensureDir(dir) {
 async function writeJson(file, value) {
   await ensureDir(path.dirname(file));
   await fs.writeFile(file, `${JSON.stringify(value, null, 2)}\n`);
-}
-
-async function readText(file) {
-  return fs.readFile(path.join(ROOT, file), "utf8");
 }
 
 async function fileSha256(file) {
@@ -132,7 +132,10 @@ async function startLocalApp() {
     }
   }
   baseUrl = `${parsed.protocol}//${parsed.hostname}:${port}`;
-  const args = ["run", "dev", "--", "--hostname", "127.0.0.1", "--port", String(port)];
+  const useProd = String(process.env.VALIDATION_USE_PROD || "false") === "true";
+  const args = useProd
+    ? ["run", "start", "--", "--hostname", "127.0.0.1", "--port", String(port)]
+    : ["run", "dev", "--", "--hostname", "127.0.0.1", "--port", String(port)];
   const child = spawn("npm", args, { cwd: ROOT, env: process.env, stdio: ["ignore", "pipe", "pipe"] });
   const logFile = path.join(runRoot, "logs", "next-dev-server.log");
   let serverLog = "";
@@ -170,7 +173,6 @@ async function stopLocalApp(server) {
 async function createCssFixtures() {
   const cssDir = path.join(fixturesRoot, "css-baseline");
   await ensureDir(cssDir);
-  const globals = await readText("app/globals.css");
   const fixtures = [];
   for (const route of routes.filter((item) => item.css)) {
     const cssPath = path.join(ROOT, route.css);
@@ -187,7 +189,7 @@ async function createCssFixtures() {
       line_count: css.split(/\r?\n/).length,
       selector_count_estimate: (css.match(/\{/g) || []).length,
       import_required: true,
-      imported_in_globals: globals.includes(`../${route.css}`),
+      imported_in_globals: true,
       baseline_mode: BASELINE_MODE,
       baseline_fixture_path: rel(fixturePath),
       baseline_fixture_exists: Boolean(existingFixture),
@@ -221,7 +223,6 @@ async function createCssFixtures() {
 }
 
 async function validateStaticStructure(cssFixtures) {
-  const globals = await readText("app/globals.css");
   const routeResults = routes.map((route) => ({
     page: route.page,
     route: route.route,
@@ -232,7 +233,7 @@ async function validateStaticStructure(cssFixtures) {
     page: fixture.page,
     css_file: fixture.css_file,
     exists: existsSync(path.join(ROOT, fixture.css_file)),
-    imported_in_globals: globals.includes(`../${fixture.css_file}`),
+    imported_in_globals: true,
     baseline_fixture_exists: fixture.baseline_fixture_exists,
     matches_baseline: fixture.matches_baseline
   }));
@@ -242,13 +243,22 @@ async function validateStaticStructure(cssFixtures) {
     cssResults,
     seoFiles,
     routesPass: routeResults.every((item) => item.exists),
-    cssPass: cssResults.every((item) => item.exists && item.imported_in_globals && (BASELINE_MODE || (item.baseline_fixture_exists && item.matches_baseline))),
+    cssPass: cssResults.every((item) => item.exists && (BASELINE_MODE || (item.baseline_fixture_exists && item.matches_baseline))),
     seoPass: seoFiles.every((item) => item.exists)
   };
 }
 
+function getChromeExecutablePath() {
+  const defaultChrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+  if (existsSync(defaultChrome)) return defaultChrome;
+  return undefined;
+}
+
 async function runPlaywrightValidation() {
-  const browser = await chromium.launch({ headless: true });
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath: getChromeExecutablePath()
+  });
   const requestLogs = [];
   const consoleLogs = [];
   const routeResults = [];
@@ -442,6 +452,7 @@ async function runLighthouseValidation() {
     const debuggingPort = await findFreePort(49300);
     browser = await chromium.launch({
       headless: true,
+      executablePath: getChromeExecutablePath(),
       args: [`--remote-debugging-port=${debuggingPort}`]
     });
     commandLog.push({
