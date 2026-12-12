@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import ReactMarkdown from "react-markdown";
 
 import { fallbackSiteUrl } from "@/content/discoverability";
 import {
@@ -55,6 +56,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: "summary",
       title: article.title,
       description: article.excerpt
+    },
+    other: {
+      "content-digest": article.contentDigest ?? ""
     }
   };
 }
@@ -113,61 +117,33 @@ export default async function ResourceArticlePage({ params }: PageProps) {
           </div>
 
           <h1 className={styles.title}>{article.title}</h1>
-          <p className={styles.subtitle}>{article.subtitle}</p>
+          {article.subtitle ? <p className={styles.subtitle}>{article.subtitle}</p> : null}
 
           <div className={styles.authorRow}>
             <span className={styles.authorName}>By {article.author.name}</span>
-            <span>•</span>
-            <span className={styles.authorCredential}>{article.author.credential}</span>
+            {article.author.credential ? <><span>•</span><span className={styles.authorCredential}>{article.author.credential}</span></> : null}
           </div>
         </header>
 
         {/* Executive Summary Box */}
-        <div className={styles.summaryBox}>
+        {(() => {
+          const summary = article.markdown.match(/^## Executive Takeaways\s*\n([\s\S]*?)(?=\n## |$)/);
+          if (!summary) return null;
+          return <div className={styles.summaryBox}>
           <h2 className={styles.summaryTitle}>Executive Takeaways</h2>
-          <ul className={styles.summaryList}>
-            {article.executiveSummary.map((point) => (
-              <li className={styles.summaryItem} key={point}>
-                <span className={styles.bulletDot} aria-hidden="true">•</span>
-                <span>{point}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+          <ReactMarkdown>{summary[1]}</ReactMarkdown>
+        </div>;
+        })()}
 
         {/* Article Body */}
         <div className={styles.articleBody}>
-          {article.sections.map((sec, idx) => (
-            <section className={styles.bodySection} key={sec.heading ?? idx}>
-              {sec.heading ? (
-                <h2 className={styles.sectionHeading}>{sec.heading}</h2>
-              ) : null}
-
-              {sec.paragraphs.map((p, pIdx) => (
-                <p className={styles.paragraph} key={pIdx}>
-                  {p}
-                </p>
-              ))}
-
-              {sec.callout ? (
-                <div className={styles.calloutBlock}>
-                  <p style={{ margin: 0 }}>&ldquo;{sec.callout}&rdquo;</p>
-                </div>
-              ) : null}
-            </section>
-          ))}
+          <ReactMarkdown>{article.markdown.replace(/^## Executive Takeaways\s*\n[\s\S]*?(?=\n## |$)/, "").trim()}</ReactMarkdown>
         </div>
 
         {/* Author Bio Footer */}
         <footer className={styles.authorFooter}>
           <h3 className={styles.authorBioTitle}>About the Author</h3>
-          <p className={styles.authorBioText}>
-            <strong>{article.author.name}</strong> is the founder of ShiftBy and an
-            IAPP Certified AI Governance Professional (AIGP). His advisory practice
-            helps enterprise organizations preserve understanding, reduce AI
-            execution drift, and maintain defensible human accountability across
-            distributed systems.
-          </p>
+          <p className={styles.authorBioText}><strong>{article.author.name}</strong>{article.author.role ? ` · ${article.author.role}` : ""}</p>
         </footer>
 
         {/* Action Callout */}
