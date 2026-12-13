@@ -183,6 +183,10 @@ code {
   margin: 0 auto;
 }
 
+#main-content:has([data-article-context]) {
+  width: var(--container-wide);
+}
+
 .site-header__inner {
   display: grid;
   gap: var(--space-5);

@@ -10,6 +10,10 @@ export interface ResourceArticle {
   subtitle?: string;
   publishDate: string;
   category?: string;
+  categoryRef?: string;
+  editorialCategoryVersion?: string;
+  labelTaxonomyVersion?: string;
+  hasEditorialCategory: boolean;
   readingTime: string;
   featured: boolean;
   order: number;
@@ -17,9 +21,20 @@ export interface ResourceArticle {
   excerpt: string;
   markdown: string;
   contentDigest?: string;
+  semanticPath: {
+    type: string;
+    typeRef?: string;
+    label: string;
+    labelRef?: string;
+    relationshipToNext?: string;
+    directionToNext?: "incoming" | "outgoing";
+  }[];
+  aiTopics: { label: string; labelRef?: string; role: "primary" | "supporting" }[];
+  purpose?: string;
+  audiences?: { primary: string; supporting: string[] };
 }
 
-const directory = path.join(process.cwd(), "content", "resources");
+const directory = process.env.SHIFTBY_TEST_RESOURCES_DIRECTORY ?? path.join(process.cwd(), "content", "resources");
 const monthYear = /^(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$/;
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -33,6 +48,78 @@ function string(data: Record<string, unknown>, key: string, file: string, fallba
 function optionalString(data: Record<string, unknown>, key: string, file: string): string | undefined {
   if (data[key] === undefined || data[key] === null || data[key] === "") return undefined;
   return string(data, key, file);
+}
+
+function optionalContext(data: Record<string, unknown>, file: string): Pick<ResourceArticle, "semanticPath" | "aiTopics" | "purpose" | "audiences"> {
+  const rawPath = data.semanticPath;
+  if (rawPath !== undefined && !Array.isArray(rawPath)) {
+    throw new Error(`${file}: semanticPath must be an ordered list`);
+  }
+  const semanticPath = (rawPath ?? []).map((value: unknown, index: number, values: unknown[]) => {
+    if (!value || typeof value !== "object" || Array.isArray(value)) {
+      throw new Error(`${file}: semanticPath nodes must be objects`);
+    }
+    const node = value as Record<string, unknown>;
+    const type = string(node, "type", file);
+    const label = string(node, "label", file);
+    const typeRef = optionalString(node, "typeRef", file);
+    const labelRef = optionalString(node, "labelRef", file);
+    const hasNext = index < values.length - 1;
+    if (hasNext && (typeof node.relationshipToNext !== "string" || !node.relationshipToNext.trim()
+      || !["incoming", "outgoing"].includes(String(node.directionToNext)))) {
+      throw new Error(`${file}: each semanticPath link needs a relationship and direction`);
+    }
+    if (!hasNext && (node.relationshipToNext !== undefined || node.directionToNext !== undefined)) {
+      throw new Error(`${file}: the final semanticPath node cannot link forward`);
+    }
+    return {
+      type,
+      ...(typeRef ? { typeRef } : {}),
+      label,
+      ...(labelRef ? { labelRef } : {}),
+      ...(hasNext ? {
+        relationshipToNext: (node.relationshipToNext as string).trim(),
+        directionToNext: node.directionToNext as "incoming" | "outgoing"
+      } : {})
+    };
+  });
+  const rawTopics = data.aiTopics;
+  if (rawTopics !== undefined && !Array.isArray(rawTopics)) {
+    throw new Error(`${file}: aiTopics must be a list`);
+  }
+  const aiTopics = (rawTopics ?? []).map((value: unknown) => {
+    if (!value || typeof value !== "object" || Array.isArray(value)) {
+      throw new Error(`${file}: aiTopics entries must be objects`);
+    }
+    const topic = value as Record<string, unknown>;
+    const role = string(topic, "role", file);
+    if (role !== "primary" && role !== "supporting") {
+      throw new Error(`${file}: aiTopics role must be primary or supporting`);
+    }
+    const labelRef = optionalString(topic, "labelRef", file);
+    return {
+      label: string(topic, "label", file),
+      ...(labelRef ? { labelRef } : {}),
+      role: role as "primary" | "supporting"
+    };
+  });
+  const rawAudiences = data.audiences;
+  let audiences: ResourceArticle["audiences"];
+  if (rawAudiences !== undefined) {
+    if (!rawAudiences || typeof rawAudiences !== "object" || Array.isArray(rawAudiences)) {
+      throw new Error(`${file}: audiences must be an object`);
+    }
+    const audience = rawAudiences as Record<string, unknown>;
+    const supporting = audience.supporting ?? [];
+    if (!Array.isArray(supporting) || supporting.some((value) => typeof value !== "string" || !value.trim())) {
+      throw new Error(`${file}: audiences.supporting must be a list of names`);
+    }
+    audiences = {
+      primary: string(audience, "primary", file),
+      supporting: supporting.map((value: string) => value.trim())
+    };
+  }
+  return { semanticPath, aiTopics, purpose: optionalString(data, "purpose", file), audiences };
 }
 
 function loadFile(filePath: string): ResourceArticle {
@@ -64,11 +151,17 @@ function loadFile(filePath: string): ResourceArticle {
   const excerpt = optionalString(data, "excerpt", file) ??
     firstParagraph?.replace(/^[-*+]\s+/, "").replace(/[*_\[\]()>#`]/g, "").trim().slice(0, 240) ??
     title;
+  const editorialCategory = optionalString(data, "category", file);
   return {
     slug, title, publishDate, markdown, excerpt,
+    ...optionalContext(data, file),
     contentDigest: contentDigest ?? computedDigest,
     subtitle: optionalString(data, "subtitle", file),
-    category: optionalString(data, "category", file) ?? "Article",
+    category: editorialCategory ?? "Article",
+    hasEditorialCategory: Boolean(editorialCategory),
+    categoryRef: optionalString(data, "categoryRef", file),
+    editorialCategoryVersion: optionalString(data, "editorialCategoryVersion", file),
+    labelTaxonomyVersion: optionalString(data, "labelTaxonomyVersion", file),
     readingTime: optionalString(data, "readingTime", file) ?? `${Math.max(1, Math.ceil(markdown.split(/\s+/).length / 220))} min read`,
     featured: data.featured === true,
     order: Number.isInteger(data.order) && Number(data.order) > 0 ? Number(data.order) : Number.MAX_SAFE_INTEGER,

@@ -5,7 +5,7 @@ publishDate: "2026-12-12"
 author:
   name: "Ananda Krishna Marri"
 contentDigest: "78fa2607239b833790944e60d5c316462306f940e8527a75f1790f75373ebe66"
-excerpt: "A recovered AI recommendation can help explain the circumstances of a past decision: the conditions at the time, assumptions reflected in the recommendation, or an option it proposed. Its recovery does not establish that anyone considered i"
+excerpt: "A recovered AI recommendation can help explain the circumstances of a past decision: the conditions at the time, assumptions reflected in the recommendation, or an option it proposed."
 ---
 
 A recovered AI recommendation can help explain the circumstances of a past decision: the conditions at the time, assumptions reflected in the recommendation, or an option it proposed. Its recovery does not establish that anyone considered it, relied on it, adopted it, or authorized action on it. Those are different claims about what happened, and they require more than the recommendation itself.

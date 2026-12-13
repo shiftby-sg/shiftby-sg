@@ -5,6 +5,7 @@ import ReactMarkdown from "react-markdown";
 
 import { fallbackSiteUrl } from "@/content/discoverability";
 import {
+  type ResourceArticle,
   getAllResources,
   getResourceBySlug
 } from "@/lib/resources";
@@ -13,6 +14,77 @@ import styles from "./article.module.css";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
+}
+
+function ArticleContextRail({ article }: { article: ResourceArticle }) {
+  return (
+    <aside aria-label="Article context" className={styles.contextRail}>
+      <h2 className={styles.contextTitle}>Article context</h2>
+      {article.hasEditorialCategory ? (
+        <section className={styles.contextGroup}>
+          <h3 className={styles.contextLabel}>Article type</h3>
+          <p className={styles.contextValue}>{article.category}</p>
+        </section>
+      ) : null}
+      {article.semanticPath.length > 0 ? (
+        <section className={styles.contextGroup}>
+          <h3 className={styles.contextLabel}>Enterprise context</h3>
+          <ol className={styles.semanticPath}>
+            {article.semanticPath.map((node, index) => (
+              <li className={styles.pathStep} key={`${node.label}-${index}`}>
+                <strong className={styles.contextValue}>{node.label}</strong>
+                <span className={styles.semanticType}>({node.type})</span>
+                {node.relationshipToNext ? (
+                  <span className={styles.pathRelationship}>
+                    {node.relationshipToNext.replaceAll("_", " ").toLowerCase()}
+                    <span aria-label={node.directionToNext === "incoming" ? "incoming" : "outgoing"}>
+                      {node.directionToNext === "incoming" ? " ←" : " →"}
+                    </span>
+                  </span>
+                ) : null}
+              </li>
+            ))}
+          </ol>
+        </section>
+      ) : null}
+      {article.aiTopics.length > 0 ? (
+        <section className={styles.contextGroup}>
+          <h3 className={styles.contextLabel}>AI topics</h3>
+          <ul className={styles.contextList}>
+            {article.aiTopics.map((topic, index) => (
+              <li key={`${topic.label}-${index}`}>
+                <strong className={styles.contextValue}>{topic.label}</strong>
+                <span className={styles.contextRole}>({topic.role === "primary" ? "Primary" : "Supporting"})</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+      {article.purpose ? (
+        <section className={styles.contextGroup}>
+          <h3 className={styles.contextLabel}>Purpose</h3>
+          <p className={styles.contextValue}>{article.purpose}</p>
+        </section>
+      ) : null}
+      {article.audiences ? (
+        <section className={styles.contextGroup}>
+          <h3 className={styles.contextLabel}>For readers</h3>
+          <ul className={styles.contextList}>
+            <li>
+              <span className={styles.contextValue}>{article.audiences.primary}</span>
+              <span className={styles.contextRole}>(Primary)</span>
+            </li>
+            {article.audiences.supporting.map((reader) => (
+              <li key={reader}>
+                <span className={styles.contextValue}>{reader}</span>
+                <span className={styles.contextRole}>(Supporting)</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+    </aside>
+  );
 }
 
 export async function generateStaticParams() {
@@ -92,16 +164,18 @@ export default async function ResourceArticlePage({ params }: PageProps) {
     },
     mainEntityOfPage: pageUrl
   };
+  const hasContext = Boolean(article.categoryRef && article.hasEditorialCategory) || article.semanticPath.length > 0 || article.aiTopics.length > 0
+    || Boolean(article.purpose) || Boolean(article.audiences);
 
   return (
-    <div className={styles.articleWrapper}>
+    <div className={styles.articleWrapper} data-article-context={hasContext ? "" : undefined}>
       <script
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(articleStructuredData)
         }}
         type="application/ld+json"
       />
-      <article className={styles.container}>
+      <article className={`${styles.container} ${hasContext ? styles.contextPage : ""}`}>
         {/* Back Link */}
         <Link className={styles.backLink} href="/resources">
           ← Back to all resources
@@ -125,39 +199,46 @@ export default async function ResourceArticlePage({ params }: PageProps) {
           </div>
         </header>
 
-        {/* Executive Summary Box */}
-        {(() => {
-          const summary = article.markdown.match(/^## Executive Takeaways\s*\n([\s\S]*?)(?=\n## |$)/);
-          if (!summary) return null;
-          return <div className={styles.summaryBox}>
-          <h2 className={styles.summaryTitle}>Executive Takeaways</h2>
-          <ReactMarkdown>{summary[1]}</ReactMarkdown>
-        </div>;
-        })()}
+        <div className={hasContext ? styles.contentLayout : undefined}>
+          <div className={styles.readingColumn}>
+            {/* Executive Summary Box */}
+            {(() => {
+              const summary = article.markdown.match(/^## Executive Takeaways\s*\n([\s\S]*?)(?=\n## |$)/);
+              if (!summary) return null;
+              return <div className={styles.summaryBox}>
+                <h2 className={styles.summaryTitle}>Executive Takeaways</h2>
+                <ReactMarkdown>{summary[1]}</ReactMarkdown>
+              </div>;
+            })()}
 
-        {/* Article Body */}
-        <div className={styles.articleBody}>
-          <ReactMarkdown>{article.markdown.replace(/^## Executive Takeaways\s*\n[\s\S]*?(?=\n## |$)/, "").trim()}</ReactMarkdown>
+            {/* Article Body */}
+            <div className={styles.articleBody} data-testid="article-body">
+              <ReactMarkdown>{article.markdown.replace(/^## Executive Takeaways\s*\n[\s\S]*?(?=\n## |$)/, "").trim()}</ReactMarkdown>
+            </div>
+          </div>
+          {hasContext ? <ArticleContextRail article={article} /> : null}
         </div>
 
-        {/* Author Bio Footer */}
-        <footer className={styles.authorFooter}>
-          <h3 className={styles.authorBioTitle}>About the Author</h3>
-          <p className={styles.authorBioText}><strong>{article.author.name}</strong>{article.author.role ? ` · ${article.author.role}` : ""}</p>
-        </footer>
+        <div className={styles.articleEnd}>
+          {/* Author Bio Footer */}
+          <footer className={styles.authorFooter}>
+            <h3 className={styles.authorBioTitle}>About the Author</h3>
+            <p className={styles.authorBioText}><strong>{article.author.name}</strong>{article.author.role ? ` · ${article.author.role}` : ""}</p>
+          </footer>
 
-        {/* Action Callout */}
-        <div className={styles.ctaBox}>
-          <h3 className={styles.ctaTitle}>Discuss this perspective with ShiftBy</h3>
-          <p className={styles.ctaSubtitle}>
-            Explore how these principles apply to your systems, transitions, or AI initiatives.
-          </p>
-          <Link
-            className={styles.buttonPrimary}
-            href={`/contact?topic=${encodeURIComponent(article.title)}`}
-          >
-            Start a conversation →
-          </Link>
+          {/* Action Callout */}
+          <div className={styles.ctaBox}>
+            <h3 className={styles.ctaTitle}>Discuss this perspective with ShiftBy</h3>
+            <p className={styles.ctaSubtitle}>
+              Explore how these principles apply to your systems, transitions, or AI initiatives.
+            </p>
+            <Link
+              className={styles.buttonPrimary}
+              href={`/contact?topic=${encodeURIComponent(article.title)}`}
+            >
+              Start a conversation →
+            </Link>
+          </div>
         </div>
       </article>
     </div>
