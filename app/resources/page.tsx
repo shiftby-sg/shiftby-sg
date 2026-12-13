@@ -7,6 +7,7 @@ import { getAllResources, getFeaturedResource } from "@/lib/resources";
 import { availableFilters, filterResources, getResourceTaxonomy } from "@/lib/resource-taxonomy";
 
 import styles from "./resources.module.css";
+import ResourceFilterControls from "./resource-filters";
 
 export const metadata: Metadata = getPageMetadata(pageMetadataEntries.resources);
 
@@ -30,7 +31,6 @@ export default async function ResourcesHubPage({ searchParams }: { searchParams:
 
   return (
     <div className={styles.page}>
-      {/* Hero */}
       <section aria-labelledby="resources-title" className={`${styles.section} ${styles.hero}`}>
         <span className={styles.kicker}>Publications & Insights</span>
         <h1 className={styles.heroTitle} id="resources-title">
@@ -43,39 +43,19 @@ export default async function ResourcesHubPage({ searchParams }: { searchParams:
         </p>
       </section>
 
-      {/* Main Content */}
       <section aria-labelledby="publications-heading" className={styles.quietBand}>
         <div className={styles.section}>
-          {/* Featured Article */}
           {featured && !isFiltered ? (
             <article className={styles.featuredCard}>
               <div className={styles.featuredMeta}>
                 <span className={styles.categoryBadge}>{featured.category}</span>
-                <span className={styles.metaItem}>Featured Doctrine</span>
-                <span className={styles.metaItem}>•</span>
-                <span className={styles.metaItem}>{featured.readingTime}</span>
               </div>
               <h2 className={styles.featuredTitle}>
-                <Link
-                  href={`/resources/${featured.slug}`}
-                  style={{ color: "inherit", textDecoration: "none" }}
-                >
-                  {featured.title}
-                </Link>
+                <Link href={`/resources/${featured.slug}`}>{featured.title}</Link>
               </h2>
-              <p className={styles.featuredExcerpt}>{featured.excerpt}</p>
-              <div className={styles.featuredAuthor}>
-                <span>By {featured.author.name}</span>
-                <span>•</span>
-                <span>{featured.author.credential}</span>
-              </div>
-              <Link className={styles.readLink} href={`/resources/${featured.slug}`}>
-                Read doctrine essay →
-              </Link>
             </article>
           ) : null}
 
-          {/* All Articles Grid */}
           <div className={styles.sectionHeader}>
             <h2 className={styles.sectionTitle} id="publications-heading">
               Recent Publications & Research
@@ -83,59 +63,34 @@ export default async function ResourcesHubPage({ searchParams }: { searchParams:
           </div>
 
           {hasFilterChoices ? (
-            <form action="/resources" className={styles.filters} method="get" role="search">
-              <div className={styles.filterField}>
-                <label htmlFor="resource-category">Article type</label>
-                <select defaultValue={selected.category ?? ""} id="resource-category" name="category">
-                  <option value="">All types</option>
-                  {options.categories.map((item) => <option key={item.ref} value={item.ref}>{item.label}</option>)}
-                </select>
-              </div>
-              <div className={styles.filterField}>
-                <label htmlFor="resource-enterprise">Enterprise context</label>
-                <select defaultValue={selected.enterprise ?? ""} id="resource-enterprise" name="enterprise">
-                  <option value="">All labels</option>
-                  {options.enterprise.map((item) => <option key={item.ref} value={item.ref}>{item.label}</option>)}
-                </select>
-              </div>
-              <div className={styles.filterField}>
-                <label htmlFor="resource-topic">AI topic</label>
-                <select defaultValue={selected.topic ?? ""} id="resource-topic" name="topic">
-                  <option value="">All topics</option>
-                  {options.topics.map((item) => <option key={item.ref} value={item.ref}>{item.label}</option>)}
-                </select>
-              </div>
-              <button className={styles.filterButton} type="submit">Apply filters</button>
-              {isFiltered ? <Link className={styles.clearFilters} href="/resources">Clear</Link> : null}
-            </form>
+            <ResourceFilterControls options={options} selected={selected} />
           ) : null}
 
-          <div className={styles.resourcesGrid}>
+          <div className={styles.resourcesList}>
             {visibleArticles.map((article) => (
-              <Link
-                className={styles.resourceCard}
-                href={`/resources/${article.slug}`}
-                key={article.slug}
-              >
-                <div className={styles.cardTop}>
-                  <div className={styles.cardMeta}>
-                    <span className={styles.categoryBadge}>{article.category}</span>
-                    <span className={styles.metaItem}>{article.readingTime}</span>
-                  </div>
-                  <h3 className={styles.cardTitle}>{article.title}</h3>
+              <article className={styles.resourceRow} key={article.slug}>
+                <div className={styles.rowCategory}>
+                  {article.categoryRef && options.categories.some((item) => item.ref === article.categoryRef) ? (
+                    <Link className={styles.categoryBadge} href={`/resources?category=${encodeURIComponent(article.categoryRef)}`}>
+                      {article.category}
+                    </Link>
+                  ) : <span className={styles.categoryBadge}>{article.category}</span>}
+                </div>
+                <div className={styles.rowContent}>
+                  <h3 className={styles.cardTitle}><Link href={`/resources/${article.slug}`}>{article.title}</Link></h3>
                   <p className={styles.cardExcerpt}>{article.excerpt}</p>
+                  <span className={styles.metaItem}>{article.readingTime}</span>
                 </div>
-                <div>
-                  <span className={styles.readLink}>Read article →</span>
-                </div>
-              </Link>
+                <Link className={styles.readLink} href={`/resources/${article.slug}`} aria-label={`Read ${article.title}`}>
+                  Read article →
+                </Link>
+              </article>
             ))}
           </div>
           {isFiltered && visibleArticles.length === 0 ? <p className={styles.emptyState}>No Articles match these filters.</p> : null}
         </div>
       </section>
 
-      {/* Bottom CTA */}
       <section aria-labelledby="resources-cta-title" className={styles.ctaSection}>
         <h2 className={styles.ctaTitle} id="resources-cta-title">
           Apply these principles to your operational challenges
