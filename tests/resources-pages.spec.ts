@@ -15,15 +15,25 @@ test("the hub keeps one featured Article and ordered editorial rows", async ({ p
   await expect(page.locator("article").first()).toContainText(articles[0][1]);
   const rows = page.locator("article:has(h3)");
   const hrefs = await rows.locator("h3 a").evaluateAll((links) => links.map((link) => link.getAttribute("href")));
-  const knownPositions = articles.slice(1).map(([slug]) => hrefs.indexOf(`/resources/${slug}`));
+  const recentOrder = [articles[5], articles[6], articles[4], articles[1], articles[2], articles[3]];
+  const knownPositions = recentOrder.map(([slug]) => hrefs.indexOf(`/resources/${slug}`));
   expect(knownPositions.every((index) => index >= 0)).toBe(true);
   expect(knownPositions).toEqual([...knownPositions].sort((a, b) => a - b));
   for (const [slug, title] of articles.slice(1)) {
     await expect(rows.locator(`h3 a[href="/resources/${slug}"]`)).toHaveText(title);
   }
+  await expect(page.getByText(/Showing 1–\d+ of \d+ Articles/)).toBeVisible();
   await expect(rows.filter({ has: page.locator('h3 a[href="/resources/what-a-recovered-ai-recommendation-can-and-cannot-explain-about-a-decision"]') }).locator("p")).toHaveText(
     "A recovered AI recommendation can help explain the circumstances of a past decision: the conditions at the time, assumptions reflected in the recommendation, or an option it proposed."
   );
+});
+
+test("invalid or unnecessary page numbers return to the canonical first page", async ({ page }) => {
+  for (const query of ["page=1", "page=0", "page=999999", "page=invalid"]) {
+    await page.goto(`/resources?${query}`);
+    await expect(page).toHaveURL(/\/resources$/);
+    await expect(page.getByText(/Showing 1–\d+ of \d+ Articles/)).toBeVisible();
+  }
 });
 
 test("published filters update immediately and match by refs", async ({ page }) => {

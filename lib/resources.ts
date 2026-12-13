@@ -34,6 +34,20 @@ export interface ResourceArticle {
   audiences?: { primary: string; supporting: string[] };
 }
 
+export interface ResourceSummary {
+  slug: string;
+  title: string;
+  publishDate: string;
+  category: string;
+  categoryRef?: string;
+  readingTime: string;
+  featured: boolean;
+  order: number;
+  excerpt: string;
+  semanticPath: { labelRef?: string }[];
+  aiTopics: { labelRef?: string }[];
+}
+
 const directory = process.env.SHIFTBY_TEST_RESOURCES_DIRECTORY ?? path.join(process.cwd(), "content", "resources");
 const monthYear = /^(January|February|March|April|May|June|July|August|September|October|November|December) \d{4}$/;
 const isoDate = /^\d{4}-\d{2}-\d{2}$/;
@@ -191,6 +205,29 @@ export function loadResourcesFromDirectory(sourceDirectory: string): ResourceArt
 
 export function getAllResources(): ResourceArticle[] { return loadResourcesFromDirectory(directory); }
 export function getFeaturedResource(): ResourceArticle | undefined { return getAllResources().find((article) => article.featured); }
-export function getResourceBySlug(slug: string): ResourceArticle | undefined { return getAllResources().find((article) => article.slug === slug); }
+export function toResourceSummary(article: ResourceArticle): ResourceSummary {
+  return {
+    slug: article.slug,
+    title: article.title,
+    publishDate: article.publishDate,
+    category: article.category ?? "Article",
+    categoryRef: article.categoryRef,
+    readingTime: article.readingTime,
+    featured: article.featured,
+    order: article.order,
+    excerpt: article.excerpt,
+    semanticPath: article.semanticPath.map((node) => ({ labelRef: node.labelRef })),
+    aiTopics: article.aiTopics.map((topic) => ({ labelRef: topic.labelRef }))
+  };
+}
+export function loadResourceBySlugFromDirectory(sourceDirectory: string, slug: string): ResourceArticle | undefined {
+  if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) return undefined;
+  const filePath = path.join(sourceDirectory, `${slug}.md`);
+  if (!fs.existsSync(filePath)) return undefined;
+  const article = loadFile(filePath);
+  if (article.slug !== slug) throw new Error(`${slug}.md: slug must match the Markdown filename`);
+  return article;
+}
+export function getResourceBySlug(slug: string): ResourceArticle | undefined { return loadResourceBySlugFromDirectory(directory, slug); }
 export function getResourcesByCategory(category: string): ResourceArticle[] { return getAllResources().filter((article) => article.category === category); }
 export function getAllCategories(): string[] { return Array.from(new Set(getAllResources().map((article) => article.category || "Article"))); }

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import type { ResourceFilters, TaxonomyLabel } from "@/lib/resource-taxonomy";
+import { resourcesHref } from "@/lib/resource-urls";
 
 import styles from "./resources.module.css";
 
@@ -28,11 +29,7 @@ export default function ResourceFilterControls({ options, selected }: { options:
     const next = { ...current, [key]: value || undefined };
     setCurrent(next);
     if (value && (key === "enterprise" || key === "topic")) setShowMore(true);
-    const query = new URLSearchParams();
-    if (next.category) query.set("category", next.category);
-    if (next.enterprise) query.set("enterprise", next.enterprise);
-    if (next.topic) query.set("topic", next.topic);
-    router.push(query.size ? `/resources?${query.toString()}` : "/resources", { scroll: false });
+    router.push(resourcesHref(next), { scroll: false });
   }
 
   const isFiltered = Boolean(current.category || current.enterprise || current.topic);

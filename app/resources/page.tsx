@@ -1,21 +1,25 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
 import { pageMetadataEntries } from "@/content/discoverability";
 import { getPageMetadata } from "@/lib/metadata";
-import { getAllResources, getFeaturedResource } from "@/lib/resources";
+import { getResourceSummaries } from "@/lib/resource-index";
+import { newestFirst, paginateResources, parseResourcePage, RESOURCE_PAGE_SIZE } from "@/lib/resource-pagination";
 import { availableFilters, filterResources, getResourceTaxonomy } from "@/lib/resource-taxonomy";
+import { resourcesHref } from "@/lib/resource-urls";
 
 import styles from "./resources.module.css";
 import ResourceFilterControls from "./resource-filters";
+import ResourcePagination from "./resource-pagination";
 
 export const metadata: Metadata = getPageMetadata(pageMetadataEntries.resources);
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 export default async function ResourcesHubPage({ searchParams }: { searchParams: SearchParams }) {
-  const allArticles = getAllResources();
-  const featured = getFeaturedResource();
+  const allArticles = getResourceSummaries();
+  const featured = allArticles.find((article) => article.featured);
   const options = availableFilters(allArticles, getResourceTaxonomy());
   const query = await searchParams;
   const selected = {
@@ -24,9 +28,14 @@ export default async function ResourcesHubPage({ searchParams }: { searchParams:
     topic: typeof query.topic === "string" && options.topics.some((item) => item.ref === query.topic) ? query.topic : undefined
   };
   const isFiltered = Boolean(selected.category || selected.enterprise || selected.topic);
-  const visibleArticles = isFiltered
+  const matchingArticles = isFiltered
     ? filterResources(allArticles, selected)
     : allArticles.filter((article) => article.slug !== featured?.slug);
+  const sortedArticles = newestFirst(matchingArticles);
+  const totalPages = Math.max(1, Math.ceil(sortedArticles.length / RESOURCE_PAGE_SIZE));
+  const page = parseResourcePage(query.page, totalPages);
+  if (page === null || (query.page !== undefined && page === 1)) redirect(resourcesHref(selected));
+  const { items: visibleArticles, total, start, end } = paginateResources(sortedArticles, page);
   const hasFilterChoices = options.categories.length + options.enterprise.length + options.topics.length > 0;
 
   return (
@@ -45,7 +54,7 @@ export default async function ResourcesHubPage({ searchParams }: { searchParams:
 
       <section aria-labelledby="publications-heading" className={styles.quietBand}>
         <div className={styles.section}>
-          {featured && !isFiltered ? (
+          {featured && !isFiltered && page === 1 ? (
             <article className={styles.featuredCard}>
               <div className={styles.featuredMeta}>
                 <span className={styles.categoryBadge}>{featured.category}</span>
@@ -66,12 +75,16 @@ export default async function ResourcesHubPage({ searchParams }: { searchParams:
             <ResourceFilterControls options={options} selected={selected} />
           ) : null}
 
+          <p aria-live="polite" className={styles.resultsCount}>
+            {total === 0 ? "0 Articles" : `Showing ${start}–${end} of ${total} ${total === 1 ? "Article" : "Articles"}`}
+          </p>
+
           <div className={styles.resourcesList}>
             {visibleArticles.map((article) => (
               <article className={styles.resourceRow} key={article.slug}>
                 <div className={styles.rowCategory}>
                   {article.categoryRef && options.categories.some((item) => item.ref === article.categoryRef) ? (
-                    <Link className={styles.categoryBadge} href={`/resources?category=${encodeURIComponent(article.categoryRef)}`}>
+                    <Link className={styles.categoryBadge} href={resourcesHref({ category: article.categoryRef })}>
                       {article.category}
                     </Link>
                   ) : <span className={styles.categoryBadge}>{article.category}</span>}
@@ -88,6 +101,7 @@ export default async function ResourcesHubPage({ searchParams }: { searchParams:
             ))}
           </div>
           {isFiltered && visibleArticles.length === 0 ? <p className={styles.emptyState}>No Articles match these filters.</p> : null}
+          {totalPages > 1 ? <ResourcePagination current={page} filters={selected} totalPages={totalPages} /> : null}
         </div>
       </section>
 

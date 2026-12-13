@@ -3,13 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "tsx scripts/generate-resource-index.ts",
     "dev": "next dev",
     "test:validation": "node tests/validation/run-validation-suite.mjs",
-    "test:resources": "tsx --test tests/resources-loader.test.mjs",
+    "test:resources": "tsx --test tests/resources-loader.test.mjs tests/resource-pagination.test.mjs",
+    "prebuild": "tsx scripts/generate-resource-index.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
     "test:e2e": "playwright test",
+    "pretypecheck": "tsx scripts/generate-resource-index.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

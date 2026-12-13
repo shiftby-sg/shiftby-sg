@@ -6,9 +6,9 @@ import ReactMarkdown from "react-markdown";
 import { fallbackSiteUrl } from "@/content/discoverability";
 import {
   type ResourceArticle,
-  getAllResources,
   getResourceBySlug
 } from "@/lib/resources";
+import { getResourceSummaries } from "@/lib/resource-index";
 
 import styles from "./article.module.css";
 
@@ -88,7 +88,7 @@ function ArticleContextRail({ article }: { article: ResourceArticle }) {
 }
 
 export async function generateStaticParams() {
-  const articles = getAllResources();
+  const articles = getResourceSummaries();
   return articles.map((article) => ({
     slug: article.slug
   }));

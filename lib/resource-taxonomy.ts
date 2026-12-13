@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import type { ResourceArticle } from "./resources";
+import type { ResourceSummary } from "./resources";
 
 export interface TaxonomyLabel { ref: string; label: string }
 export interface SemanticTaxonomyLabel extends TaxonomyLabel { typeRef: string; type: string }
@@ -14,6 +14,7 @@ export interface ResourceTaxonomy {
   aiTopicLabels: TaxonomyLabel[];
 }
 export interface ResourceFilters { category?: string; enterprise?: string; topic?: string }
+type FilterableResource = Pick<ResourceSummary, "categoryRef" | "semanticPath" | "aiTopics">;
 
 const cataloguePath = process.env.SHIFTBY_TEST_TAXONOMY_FILE ??
   path.join(process.cwd(), "content", "taxonomy", "article-labels.json");
@@ -64,7 +65,7 @@ export function getResourceTaxonomy(): ResourceTaxonomy | null {
   return loadResourceTaxonomyFromFile(cataloguePath);
 }
 
-export function availableFilters(articles: ResourceArticle[], catalogue: ResourceTaxonomy | null) {
+export function availableFilters(articles: FilterableResource[], catalogue: ResourceTaxonomy | null) {
   if (!catalogue) return { categories: [], enterprise: [], topics: [] };
   const categoryRefs = new Set(articles.map((article) => article.categoryRef));
   const enterpriseRefs = new Set(articles.flatMap((article) => article.semanticPath.map((node) => node.labelRef)));
@@ -76,7 +77,7 @@ export function availableFilters(articles: ResourceArticle[], catalogue: Resourc
   };
 }
 
-export function filterResources(articles: ResourceArticle[], filters: ResourceFilters): ResourceArticle[] {
+export function filterResources<T extends FilterableResource>(articles: T[], filters: ResourceFilters): T[] {
   return articles.filter((article) =>
     (!filters.category || article.categoryRef === filters.category) &&
     (!filters.enterprise || article.semanticPath.some((node) => node.labelRef === filters.enterprise)) &&
