@@ -6,24 +6,75 @@ const articles = [
   ["rag-retrieval-vs-answer-grounding", "Retrieval Quality vs. Answer Grounding in Enterprise RAG Systems"],
   ["investigations-in-context-drift", "Investigations in Context Drift: Lessons from UnifyPlane, CanonLens, and Inspiral"],
   ["what-a-recovered-ai-recommendation-can-and-cannot-explain-about-a-decision", "What a Recovered AI Recommendation Can—and Cannot—Explain About a Decision"],
-  ["when-a-decision-record-survives-but-its-context-is-scattered", "When a decision record survives but its context is scattered"]
+  ["when-a-decision-record-survives-but-its-context-is-scattered", "When a decision record survives but its context is scattered"],
+  ["why-a-record-s-status-matters-after-you-find-it", "Why a Record’s Status Matters After You Find It"]
 ] as const;
 
-test("the hub keeps one featured Article and five ordered cards", async ({ page }) => {
+test("the hub keeps one featured Article and ordered editorial rows", async ({ page }) => {
   await page.goto("/resources");
   await expect(page.locator("article").first()).toContainText(articles[0][1]);
-  const cards = page.locator("a:has(h3)");
-  await expect(cards).toHaveCount(5);
-  for (const [index, [slug, title]] of articles.slice(1).entries()) {
-    await expect(cards.nth(index)).toHaveAttribute("href", `/resources/${slug}`);
-    await expect(cards.nth(index)).toContainText(title);
+  const rows = page.locator("article:has(h3)");
+  const hrefs = await rows.locator("h3 a").evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+  const knownPositions = articles.slice(1).map(([slug]) => hrefs.indexOf(`/resources/${slug}`));
+  expect(knownPositions.every((index) => index >= 0)).toBe(true);
+  expect(knownPositions).toEqual([...knownPositions].sort((a, b) => a - b));
+  for (const [slug, title] of articles.slice(1)) {
+    await expect(rows.locator(`h3 a[href="/resources/${slug}"]`)).toHaveText(title);
   }
-  await expect(cards.nth(3).locator("p")).toHaveText(
+  await expect(rows.filter({ has: page.locator('h3 a[href="/resources/what-a-recovered-ai-recommendation-can-and-cannot-explain-about-a-decision"]') }).locator("p")).toHaveText(
     "A recovered AI recommendation can help explain the circumstances of a past decision: the conditions at the time, assumptions reflected in the recommendation, or an option it proposed."
   );
 });
 
-test("all six Article routes render on desktop and mobile", async ({ page }) => {
+test("published filters update immediately and match by refs", async ({ page }) => {
+  await page.goto("/resources");
+  const rows = page.locator("article:has(h3)");
+  const initialCount = await rows.count();
+  expect(initialCount).toBeGreaterThanOrEqual(articles.length - 1);
+  await expect(page.locator("#resource-category option[value='explainer']")).toHaveText("Explainer");
+  await expect(page.locator("#resource-category option[value='article']")).toHaveCount(0);
+  await page.locator("#resource-enterprise").selectOption("TYPE-003:knowledge-fragmentation");
+  await expect(page.getByRole("heading", { name: "Why a Record’s Status Matters After You Find It" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: articles[1][1] })).toHaveCount(0);
+  await page.locator("#resource-topic").selectOption("TYPE-017:temporal-context");
+  await expect(page).toHaveURL(/enterprise=TYPE-003%3Aknowledge-fragmentation.*topic=TYPE-017%3Atemporal-context/);
+  await expect(page.getByRole("heading", { name: "Why a Record’s Status Matters After You Find It" })).toBeVisible();
+  await page.locator("#resource-category").selectOption("explainer");
+  await expect(page).toHaveURL(/category=explainer/);
+  await expect(page.getByRole("heading", { name: "Why a Record’s Status Matters After You Find It" })).toBeVisible();
+  await expect(rows.locator('a[href="/resources?category=explainer"]')).toHaveCount(await rows.count());
+  await expect(page.locator("article:not(:has(h3))")).toHaveCount(0);
+  await page.getByRole("button", { name: "Clear all" }).click();
+  await expect(rows).toHaveCount(initialCount);
+});
+
+test("mobile featured title and advanced filters stay readable", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/resources");
+  const title = page.locator("article").first().getByRole("heading");
+  expect((await title.boundingBox())!.width).toBeGreaterThan(250);
+  await expect(page.locator("#resource-enterprise")).toBeHidden();
+  await page.getByRole("button", { name: "More filters" }).click();
+  await expect(page.locator("#resource-enterprise")).toBeVisible();
+  expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
+test("an advanced selection stays visible after narrowing the viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/resources");
+  await page.locator("#resource-enterprise").selectOption("TYPE-014:organizational-memory");
+  await expect(page).toHaveURL(/enterprise=TYPE-014%3Aorganizational-memory/);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator("#resource-enterprise")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Fewer filters" })).toHaveAttribute("aria-expanded", "true");
+  await page.getByRole("button", { name: "Clear all" }).click();
+  await expect(page).toHaveURL(/\/resources$/);
+  await page.goBack();
+  await expect(page.locator("#resource-enterprise")).toBeVisible();
+  await expect(page.locator("#resource-enterprise")).toHaveValue("TYPE-014:organizational-memory");
+});
+
+test("all Article routes render on desktop and mobile", async ({ page }) => {
   for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     for (const [index, [slug, title]] of articles.entries()) {

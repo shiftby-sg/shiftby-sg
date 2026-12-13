@@ -31,21 +31,45 @@ test("fixture Article displays reviewed metadata without changing its content", 
 
 test("catalogue filters use refs and hide unknown refs", async ({ page }) => {
   await page.goto("/resources");
-  await expect(page.getByRole("link", { name: /Fixture context Article/ })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Fixture legacy Article/ })).toBeVisible();
+  const rows = page.locator("article:has(h3)");
+  await expect(rows).toHaveCount(2);
   await expect(page.locator("#resource-category option[value=explainer]")).toHaveText("Explainer");
   await expect(page.locator("#resource-enterprise option[value='TYPE-014:organizational-memory']")).toHaveText("Organizational Memory");
   await expect(page.locator("#resource-topic option[value='TYPE-017:human-ai-accountability']")).toHaveText("Human–AI Accountability");
   await expect(page.locator("#resource-topic option[value='TYPE-017:future-topic']")).toHaveCount(0);
   await page.locator("#resource-category").selectOption("explainer");
+  await expect(page).toHaveURL(/category=explainer/);
+  await expect(rows).toHaveCount(1);
   await page.locator("#resource-enterprise").selectOption("TYPE-014:organizational-memory");
   await page.locator("#resource-topic").selectOption("TYPE-017:human-ai-accountability");
-  await page.getByRole("button", { name: "Apply filters" }).click();
-  await expect(page.locator("a:has(h3)")).toHaveCount(1);
-  await expect(page.locator("a:has(h3)")).toContainText("Fixture context Article");
+  await expect(page).toHaveURL(/topic=TYPE-017%3Ahuman-ai-accountability/);
+  await expect(rows).toHaveCount(1);
+  await expect(rows).toContainText("Fixture context Article");
+  await page.getByRole("button", { name: "Clear all" }).click();
+  await expect(page).toHaveURL(/\/resources$/);
+  await expect(rows).toHaveCount(2);
+  await page.goBack();
+  await expect(page.locator("#resource-topic")).toHaveValue("TYPE-017:human-ai-accountability");
   await page.goto("/resources?category=unknown-ref");
-  await expect(page.locator("a:has(h3)")).toHaveCount(2);
+  await expect(rows).toHaveCount(2);
+  await expect(page.locator("#resource-category")).toHaveValue("");
+  await page.goto("/resources");
+  await rows.nth(0).getByRole("link", { name: "Explainer" }).click();
+  await expect(page).toHaveURL(/category=explainer/);
+  await expect(rows).toHaveCount(1);
   await page.goto("/resources/fixture-legacy-article");
   await expect(page.getByRole("complementary", { name: "Article context" })).toHaveCount(0);
   await expect(page.getByTestId("article-body")).toContainText("An older Article without reviewed labels.");
+});
+
+test("mobile filters disclose advanced choices without overflow", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/resources?enterprise=TYPE-014%3Aorganizational-memory");
+  const more = page.getByRole("button", { name: "Fewer filters" });
+  await expect(more).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("#resource-enterprise")).toBeVisible();
+  await more.click();
+  await expect(page.locator("#resource-enterprise")).toBeHidden();
+  await expect(page.locator("#resource-category")).toBeVisible();
+  expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBeLessThanOrEqual(390);
 });
