@@ -11,6 +11,7 @@ import {
   getResourceBySlug,
   loadResourcesFromDirectory
 } from "../lib/resources.ts";
+import { availableFilters, filterResources, loadResourceTaxonomyFromFile } from "../lib/resource-taxonomy.ts";
 
 const source = path.join(process.cwd(), "content", "resources");
 const slugs = [
@@ -49,6 +50,37 @@ test("all four slugs retain their order, dates, content, and featured placement"
     assert.ok(article.markdown.length > 1000);
   }
   assert.equal(getResourceBySlug("unknown-article"), undefined);
+});
+
+test("published Article retains its ordered editorial context and exact body digest", () => {
+  const article = getResourceBySlug("when-a-decision-record-survives-but-its-context-is-scattered");
+  assert.ok(article);
+  assert.equal(article.title, "When a decision record survives but its context is scattered");
+  assert.equal(article.publishDate, "2026-12-13");
+  assert.equal(article.author.name, "Ananda Krishna Marri");
+  assert.equal(article.contentDigest, "456fd6f3c6fc2ee4fbcbcc38e09d128f16f64a022d75c3613ea22d1d49594286");
+  assert.deepEqual(article.semanticPath, [
+    { type: "Enterprise Capability", label: "Organizational Memory", relationshipToNext: "ADDRESSES", directionToNext: "outgoing" },
+    { type: "Problem", label: "Decision Context Loss" }
+  ]);
+  assert.deepEqual(article.aiTopics, [
+    { label: "Human–AI Accountability", role: "primary" },
+    { label: "AI Output Authority", role: "supporting" }
+  ]);
+  assert.equal(article.purpose, "Explain");
+  assert.deepEqual(article.audiences, {
+    primary: "Knowledge Management Leader",
+    supporting: ["Records Management Practitioner", "Governance Practitioner"]
+  });
+});
+
+test("legacy Article has no editorial context fields", () => {
+  const article = getResourceBySlug("enterprise-understanding-beyond-artifacts");
+  assert.ok(article);
+  assert.deepEqual(article.semanticPath, []);
+  assert.deepEqual(article.aiTopics, []);
+  assert.equal(article.purpose, undefined);
+  assert.equal(article.audiences, undefined);
 });
 
 test("duplicate slugs fail before a filename mismatch", (t) => {
@@ -130,4 +162,50 @@ ${body}
   assert.equal(article.markdown, "A body paragraph.");
   fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(digest, `"${"0".repeat(64)}"`));
   assert.throws(() => loadResourcesFromDirectory(directory), /contentDigest does not match/);
+});
+
+test("reviewed frontmatter and catalogue use ordered paths and stable refs", () => {
+  const articles = loadResourcesFromDirectory(path.join(process.cwd(), "tests", "fixtures", "resources"));
+  const catalogue = loadResourceTaxonomyFromFile(path.join(process.cwd(), "tests", "fixtures", "article-labels.json"));
+  assert.ok(catalogue);
+  const populated = articles.find((article) => article.slug === "fixture-context-article");
+  const legacy = articles.find((article) => article.slug === "fixture-legacy-article");
+  assert.ok(populated && legacy);
+  assert.equal(populated.category, "Explainer");
+  assert.equal(populated.categoryRef, "explainer");
+  assert.equal(populated.editorialCategoryVersion, "article-editorial-categories-v1");
+  assert.equal(populated.labelTaxonomyVersion, "article-label-taxonomy-v1");
+  assert.deepEqual(populated.semanticPath.map((node) => [node.typeRef, node.labelRef]), [
+    ["TYPE-014", "TYPE-014:organizational-memory"],
+    ["TYPE-003", "TYPE-003:decision-context-loss"]
+  ]);
+  assert.equal(populated.semanticPath[0].relationshipToNext, "ADDRESSES");
+  assert.equal(populated.semanticPath[0].directionToNext, "outgoing");
+  assert.deepEqual(populated.aiTopics.map((topic) => [topic.labelRef, topic.role]), [
+    ["TYPE-017:human-ai-accountability", "primary"],
+    ["TYPE-017:ai-output-authority", "supporting"],
+    ["TYPE-017:future-topic", "supporting"]
+  ]);
+  assert.equal(legacy.categoryRef, undefined);
+  assert.deepEqual(legacy.semanticPath, []);
+  const options = availableFilters(articles, catalogue);
+  assert.deepEqual(options.categories.map((item) => item.ref), ["explainer"]);
+  assert.deepEqual(options.enterprise.map((item) => item.ref), [
+    "TYPE-014:organizational-memory", "TYPE-003:decision-context-loss"
+  ]);
+  assert.deepEqual(options.topics.map((item) => item.ref), [
+    "TYPE-017:human-ai-accountability", "TYPE-017:ai-output-authority"
+  ]);
+  assert.deepEqual(filterResources(articles, { category: "explainer", enterprise: "TYPE-014:organizational-memory", topic: "TYPE-017:ai-output-authority" }).map((article) => article.slug), ["fixture-context-article"]);
+  assert.deepEqual(filterResources(articles, { category: "Explainer" }), []);
+  assert.deepEqual(filterResources(articles, { category: "article" }), []);
+  assert.deepEqual(filterResources(articles, {}).map((article) => article.slug), ["fixture-context-article", "fixture-legacy-article"]);
+});
+
+test("missing catalogue hides filter choices without affecting Articles", () => {
+  const articles = loadResourcesFromDirectory(path.join(process.cwd(), "tests", "fixtures", "resources"));
+  const catalogue = loadResourceTaxonomyFromFile(path.join(process.cwd(), "tests", "fixtures", "missing.json"));
+  assert.equal(catalogue, null);
+  assert.deepEqual(availableFilters(articles, catalogue), { categories: [], enterprise: [], topics: [] });
+  assert.equal(articles.length, 2);
 });
