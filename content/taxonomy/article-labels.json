@@ -1,0 +1,366 @@
+{
+  "version": "shiftby-resource-taxonomy-v1",
+  "labelTaxonomyVersion": "article-label-taxonomy-v1",
+  "semanticTypeCatalogueVersion": "stage3-semantic-types-v1",
+  "editorialCategoryVersion": "article-editorial-categories-v1",
+  "semanticLabels": [
+    {
+      "ref": "TYPE-001:knowledge-continuity",
+      "typeRef": "TYPE-001",
+      "type": "Proposition",
+      "label": "Knowledge Continuity"
+    },
+    {
+      "ref": "TYPE-001:decision-context",
+      "typeRef": "TYPE-001",
+      "type": "Proposition",
+      "label": "Decision Context"
+    },
+    {
+      "ref": "TYPE-001:evidence-limits",
+      "typeRef": "TYPE-001",
+      "type": "Proposition",
+      "label": "Evidence Limits"
+    },
+    {
+      "ref": "TYPE-002:documented-practice",
+      "typeRef": "TYPE-002",
+      "type": "Claim",
+      "label": "Documented Practice"
+    },
+    {
+      "ref": "TYPE-002:observed-outcome",
+      "typeRef": "TYPE-002",
+      "type": "Claim",
+      "label": "Observed Outcome"
+    },
+    {
+      "ref": "TYPE-002:stated-responsibility",
+      "typeRef": "TYPE-002",
+      "type": "Claim",
+      "label": "Stated Responsibility"
+    },
+    {
+      "ref": "TYPE-003:knowledge-fragmentation",
+      "typeRef": "TYPE-003",
+      "type": "Problem",
+      "label": "Knowledge Fragmentation"
+    },
+    {
+      "ref": "TYPE-003:decision-context-loss",
+      "typeRef": "TYPE-003",
+      "type": "Problem",
+      "label": "Decision Context Loss"
+    },
+    {
+      "ref": "TYPE-003:process-inconsistency",
+      "typeRef": "TYPE-003",
+      "type": "Problem",
+      "label": "Process Inconsistency"
+    },
+    {
+      "ref": "TYPE-004:context-preservation",
+      "typeRef": "TYPE-004",
+      "type": "Need",
+      "label": "Context Preservation"
+    },
+    {
+      "ref": "TYPE-004:reliable-access",
+      "typeRef": "TYPE-004",
+      "type": "Need",
+      "label": "Reliable Access"
+    },
+    {
+      "ref": "TYPE-004:clear-ownership",
+      "typeRef": "TYPE-004",
+      "type": "Need",
+      "label": "Clear Ownership"
+    },
+    {
+      "ref": "TYPE-005:source-currency",
+      "typeRef": "TYPE-005",
+      "type": "Condition",
+      "label": "Source Currency"
+    },
+    {
+      "ref": "TYPE-005:policy-scope",
+      "typeRef": "TYPE-005",
+      "type": "Condition",
+      "label": "Policy Scope"
+    },
+    {
+      "ref": "TYPE-005:human-approval",
+      "typeRef": "TYPE-005",
+      "type": "Condition",
+      "label": "Human Approval"
+    },
+    {
+      "ref": "TYPE-006:technology-risk",
+      "typeRef": "TYPE-006",
+      "type": "Risk",
+      "label": "Technology Risk"
+    },
+    {
+      "ref": "TYPE-006:operational-risk",
+      "typeRef": "TYPE-006",
+      "type": "Risk",
+      "label": "Operational Risk"
+    },
+    {
+      "ref": "TYPE-006:governance-risk",
+      "typeRef": "TYPE-006",
+      "type": "Risk",
+      "label": "Governance Risk"
+    },
+    {
+      "ref": "TYPE-007:reduced-rework",
+      "typeRef": "TYPE-007",
+      "type": "Outcome",
+      "label": "Reduced Rework"
+    },
+    {
+      "ref": "TYPE-007:better-continuity",
+      "typeRef": "TYPE-007",
+      "type": "Outcome",
+      "label": "Better Continuity"
+    },
+    {
+      "ref": "TYPE-007:clearer-accountability",
+      "typeRef": "TYPE-007",
+      "type": "Outcome",
+      "label": "Clearer Accountability"
+    },
+    {
+      "ref": "TYPE-009:executive-leaders",
+      "typeRef": "TYPE-009",
+      "type": "Audience",
+      "label": "Executive Leaders"
+    },
+    {
+      "ref": "TYPE-009:knowledge-managers",
+      "typeRef": "TYPE-009",
+      "type": "Audience",
+      "label": "Knowledge Managers"
+    },
+    {
+      "ref": "TYPE-009:risk-teams",
+      "typeRef": "TYPE-009",
+      "type": "Audience",
+      "label": "Risk Teams"
+    },
+    {
+      "ref": "TYPE-010:storage-equals-understanding",
+      "typeRef": "TYPE-010",
+      "type": "Misconception",
+      "label": "Storage Equals Understanding"
+    },
+    {
+      "ref": "TYPE-010:records-prove-current-truth",
+      "typeRef": "TYPE-010",
+      "type": "Misconception",
+      "label": "Records Prove Current Truth"
+    },
+    {
+      "ref": "TYPE-010:ai-output-is-authoritative",
+      "typeRef": "TYPE-010",
+      "type": "Misconception",
+      "label": "AI Output Is Authoritative"
+    },
+    {
+      "ref": "TYPE-011:what-still-applies",
+      "typeRef": "TYPE-011",
+      "type": "Question",
+      "label": "What Still Applies?"
+    },
+    {
+      "ref": "TYPE-011:who-is-accountable",
+      "typeRef": "TYPE-011",
+      "type": "Question",
+      "label": "Who Is Accountable?"
+    },
+    {
+      "ref": "TYPE-011:what-does-evidence-support",
+      "typeRef": "TYPE-011",
+      "type": "Question",
+      "label": "What Does the Evidence Support?"
+    },
+    {
+      "ref": "TYPE-012:adoption-decision",
+      "typeRef": "TYPE-012",
+      "type": "Decision",
+      "label": "Adoption Decision"
+    },
+    {
+      "ref": "TYPE-012:escalation-decision",
+      "typeRef": "TYPE-012",
+      "type": "Decision",
+      "label": "Escalation Decision"
+    },
+    {
+      "ref": "TYPE-012:publication-decision",
+      "typeRef": "TYPE-012",
+      "type": "Decision",
+      "label": "Publication Decision"
+    },
+    {
+      "ref": "TYPE-013:knowledge-management",
+      "typeRef": "TYPE-013",
+      "type": "Enterprise Domain",
+      "label": "Knowledge Management"
+    },
+    {
+      "ref": "TYPE-013:operations",
+      "typeRef": "TYPE-013",
+      "type": "Enterprise Domain",
+      "label": "Operations"
+    },
+    {
+      "ref": "TYPE-013:ai-governance",
+      "typeRef": "TYPE-013",
+      "type": "Enterprise Domain",
+      "label": "AI Governance"
+    },
+    {
+      "ref": "TYPE-014:organizational-memory",
+      "typeRef": "TYPE-014",
+      "type": "Enterprise Capability",
+      "label": "Organizational Memory"
+    },
+    {
+      "ref": "TYPE-014:evidence-retrieval",
+      "typeRef": "TYPE-014",
+      "type": "Enterprise Capability",
+      "label": "Evidence Retrieval"
+    },
+    {
+      "ref": "TYPE-014:human-review",
+      "typeRef": "TYPE-014",
+      "type": "Enterprise Capability",
+      "label": "Human Review"
+    },
+    {
+      "ref": "TYPE-015:accountability",
+      "typeRef": "TYPE-015",
+      "type": "Concern Family",
+      "label": "Accountability"
+    },
+    {
+      "ref": "TYPE-015:resilience",
+      "typeRef": "TYPE-015",
+      "type": "Concern Family",
+      "label": "Resilience"
+    },
+    {
+      "ref": "TYPE-015:trust",
+      "typeRef": "TYPE-015",
+      "type": "Concern Family",
+      "label": "Trust"
+    },
+    {
+      "ref": "TYPE-016:record",
+      "typeRef": "TYPE-016",
+      "type": "Subject Kind",
+      "label": "Record"
+    },
+    {
+      "ref": "TYPE-016:policy",
+      "typeRef": "TYPE-016",
+      "type": "Subject Kind",
+      "label": "Policy"
+    },
+    {
+      "ref": "TYPE-016:ai-system",
+      "typeRef": "TYPE-016",
+      "type": "Subject Kind",
+      "label": "AI System"
+    }
+  ],
+  "aiTopicLabels": [
+    {
+      "ref": "TYPE-017:retrieval",
+      "label": "Retrieval"
+    },
+    {
+      "ref": "TYPE-017:embeddings",
+      "label": "Embeddings"
+    },
+    {
+      "ref": "TYPE-017:vector-storage",
+      "label": "Vector Storage"
+    },
+    {
+      "ref": "TYPE-017:ai-memory",
+      "label": "AI Memory"
+    },
+    {
+      "ref": "TYPE-017:temporal-context",
+      "label": "Temporal Context"
+    },
+    {
+      "ref": "TYPE-017:durable-execution",
+      "label": "Durable Execution"
+    },
+    {
+      "ref": "TYPE-017:ai-agents",
+      "label": "AI Agents"
+    },
+    {
+      "ref": "TYPE-017:agentic-workflows",
+      "label": "Agentic Workflows"
+    },
+    {
+      "ref": "TYPE-017:grounding",
+      "label": "Grounding"
+    },
+    {
+      "ref": "TYPE-017:ai-security",
+      "label": "AI Security"
+    },
+    {
+      "ref": "TYPE-017:ai-governance",
+      "label": "AI Governance"
+    },
+    {
+      "ref": "TYPE-017:human-ai-accountability",
+      "label": "Human–AI Accountability"
+    },
+    {
+      "ref": "TYPE-017:ai-output-authority",
+      "label": "AI Output Authority"
+    },
+    {
+      "ref": "TYPE-017:knowledge-graphs",
+      "label": "Knowledge Graphs"
+    },
+    {
+      "ref": "TYPE-017:ai-search",
+      "label": "AI Search"
+    }
+  ],
+  "editorialCategories": [
+    {
+      "ref": "article",
+      "label": "Article"
+    },
+    {
+      "ref": "explainer",
+      "label": "Explainer"
+    },
+    {
+      "ref": "executive-brief",
+      "label": "Executive Brief"
+    },
+    {
+      "ref": "technical-architecture",
+      "label": "Technical Architecture"
+    },
+    {
+      "ref": "research-investigation",
+      "label": "Research Investigation"
+    },
+    {
+      "ref": "doctrine-essay",
+      "label": "Doctrine Essay"
+    }
+  ]
+}
