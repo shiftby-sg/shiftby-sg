@@ -22,7 +22,7 @@ function ArticleContextRail({ article, lineage }: { article: ResourceArticle; li
   return (
     <aside aria-label="Article context" className={styles.contextRail}>
       <h2 className={styles.contextTitle}>Article context</h2>
-      {lineage ? <ArticleLineageView lineage={lineage} /> : null}
+      {lineage ? <ArticleLineageView lineage={lineage} semanticPath={article.semanticPath} /> : null}
       {article.hasEditorialCategory ? (
         <section className={styles.contextGroup}>
           <h3 className={styles.contextLabel}>Article type</h3>

@@ -74,6 +74,19 @@ test("published Article retains its ordered editorial context and exact body dig
   });
 });
 
+test("AI accountability Article links its one public passage to the selected Problem", () => {
+  const article = getResourceBySlug("when-ai-enabled-work-goes-wrong-who-can-act-and-on-what-evidence");
+  assert.ok(article?.lineage);
+  assert.deepEqual(article.lineage.capabilityNames, [{
+    id: "227EF766-E67D-4318-9BF6-04777A991059", name: "Human AI Accountability"
+  }]);
+  assert.deepEqual(article.lineage.passages, [{
+    id: "6bf2e1ff45f9cbd74efddb1993a0d08207196d30cf1afe831306c6bd5a307f48",
+    sourceID: "0DA89A90-E2A7-487A-BEE4-EE55563B109A",
+    objectID: "A23BBF33-FAE7-4014-891E-0B698A2F6157"
+  }]);
+});
+
 test("legacy Article has no editorial context fields", () => {
   const article = getResourceBySlug("enterprise-understanding-beyond-artifacts");
   assert.ok(article);
@@ -205,6 +218,17 @@ test("Article lineage companion is loaded only when it matches the reviewed Arti
   assert.throws(() => loadResourcesFromDirectory(directory), /unsupported public field meaningObjects/);
   fs.writeFileSync(file, JSON.stringify({ ...companion, passages: [{ id: "passage-fixture-1", sourceID: "another-source" }] }));
   assert.throws(() => loadResourcesFromDirectory(directory), /passages must be unique and belong to the source/);
+  fs.writeFileSync(file, JSON.stringify({ ...companion, capabilityNames: [{ id: "other-capability", name: "Wrong" }] }));
+  assert.throws(() => loadResourcesFromDirectory(directory), /capability names must match capability IDs exactly/);
+  fs.writeFileSync(file, JSON.stringify({ ...companion, passages: [{ id: "passage-fixture-1", sourceID: "source-fixture-1", objectID: "unrelated-object" }] }));
+  assert.throws(() => loadResourcesFromDirectory(directory), /passage object ID must be a connected non-capability relationship endpoint/);
+  fs.writeFileSync(file, JSON.stringify({ ...companion, passages: [{ id: "passage-fixture-1", sourceID: "source-fixture-1", objectID: "capability-fixture-1" }] }));
+  assert.throws(() => loadResourcesFromDirectory(directory), /passage object ID must be a connected non-capability relationship endpoint/);
+  fs.writeFileSync(file, JSON.stringify({ ...companion, passages: [
+    { id: "passage-fixture-1", sourceID: "source-fixture-1", objectID: "problem-fixture-1" },
+    { id: "passage-fixture-2", sourceID: "source-fixture-1" }
+  ] }));
+  assert.throws(() => loadResourcesFromDirectory(directory), /object-linked public extract must contain only its primary passage/);
   fs.writeFileSync(file, JSON.stringify({ ...companion, cluster: { ...companion.cluster, selectedObjectIDs: ["capability-fixture-1"] } }));
   assert.throws(() => loadResourcesFromDirectory(directory), /unsupported public field selectedObjectIDs/);
   fs.writeFileSync(file, JSON.stringify({ ...companion, capabilityIDs: ["unrelated-capability"] }));
