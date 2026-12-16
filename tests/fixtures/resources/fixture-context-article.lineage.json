@@ -19,5 +19,9 @@
   "relationships": [
     { "id": "relationship-fixture-1", "fromObjectID": "capability-fixture-1", "predicate": "addresses", "toObjectID": "problem-fixture-1" }
   ],
-  "passages": [{ "id": "passage-fixture-1", "sourceID": "source-fixture-1" }]
+  "passages": [
+    { "id": "passage-fixture-1", "sourceID": "source-fixture-1" },
+    { "id": "passage-fixture-2", "sourceID": "source-fixture-1" },
+    { "id": "passage-fixture-3", "sourceID": "source-fixture-1" }
+  ]
 }

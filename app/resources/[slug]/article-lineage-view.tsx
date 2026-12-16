@@ -40,10 +40,6 @@ export default function ArticleLineageView({ lineage }: { lineage: PublicArticle
               <dd><span className={styles.referenceID}>{lineage.article.id}</span> · {lineage.article.version}</dd>
             </div>
             <div className={styles.lineageRow}>
-              <dt>Body digest</dt>
-              <dd><code className={styles.digest}>{lineage.article.contentDigest}</code></dd>
-            </div>
-            <div className={styles.lineageRow}>
               <dt>Selected capability</dt>
               <dd>{lineage.capabilityIDs.map((id) => <span className={styles.referenceLine} key={id}>{id}</span>)}</dd>
             </div>
@@ -64,7 +60,15 @@ export default function ArticleLineageView({ lineage }: { lineage: PublicArticle
             ) : null}
             <div className={styles.lineageRow}>
               <dt>Passage references</dt>
-              <dd>{lineage.passages.map((passage) => <span className={styles.referenceLine} key={passage.id}>{passage.id}</span>)}</dd>
+              <dd>
+                {lineage.passages.length} selected {lineage.passages.length === 1 ? "passage" : "passages"}
+                <details className={styles.passageDetails}>
+                  <summary>Show passage IDs</summary>
+                  <ol className={styles.passageIds}>
+                    {lineage.passages.map((passage) => <li key={passage.id}><code>{passage.id}</code></li>)}
+                  </ol>
+                </details>
+              </dd>
             </div>
             <div className={styles.lineageRow}>
               <dt>Source system</dt>
