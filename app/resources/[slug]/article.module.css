@@ -210,6 +210,14 @@
   font-weight: 400;
 }
 
+.passageExcerpt {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
 .passageDetails summary {
   width: fit-content;
   color: var(--color-accent);

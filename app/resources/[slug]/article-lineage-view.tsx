@@ -65,7 +65,9 @@ export default function ArticleLineageView({ lineage, semanticPath }: {
             <div className={styles.lineageRow}>
               <dt>{lineage.passages.length === 1 && lineage.passages[0].objectID ? "Primary Problem passage" : "Passage references"}</dt>
               <dd>
-                {lineage.passages.length === 1 && lineage.passages[0].objectID
+                {lineage.passages.length === 1 && lineage.passages[0].excerpt ? (
+                  <p className={styles.passageExcerpt}>“{lineage.passages[0].excerpt}”</p>
+                ) : lineage.passages.length === 1 && lineage.passages[0].objectID
                   ? "One passage linked to the selected Problem"
                   : `${lineage.passages.length} selected ${lineage.passages.length === 1 ? "passage" : "passages"}`}
                 <details className={styles.passageDetails}>

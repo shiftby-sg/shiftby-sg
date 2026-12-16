@@ -8,5 +8,5 @@ export interface PublicArticleLineage {
   capabilityNames?: { id: string; name: string }[];
   cluster: { id: string };
   relationships: { id: string; fromObjectID: string; predicate: string; toObjectID: string }[];
-  passages: { id: string; sourceID: string; objectID?: string }[];
+  passages: { id: string; sourceID: string; objectID?: string; excerpt?: string }[];
 }
