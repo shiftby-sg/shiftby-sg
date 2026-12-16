@@ -105,7 +105,7 @@ export default function ArticleLineageView({ lineage, semanticPath }: {
               </details></dd>
             </div>
           </dl>
-          <p className={styles.lineageNote}>A linked Problem passage does not by itself support every claim in this Article.</p>
+          <p className={styles.lineageNote}><strong>About this Article’s lineage.</strong> These references identify the source, selected capability, relationship, and Problem passage used in its development. They provide traceability, not independent verification of every claim.</p>
         </div>
       </dialog>
     </section>
