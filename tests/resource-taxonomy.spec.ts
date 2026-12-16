@@ -45,7 +45,15 @@ test("lineage references open without exposing internal review details", async (
   await expect(dialog).toContainText("cluster-fixture-1");
   await expect(dialog).toContainText("relationship-fixture-1");
   await expect(dialog).toContainText("capability-fixture-1 → addresses → problem-fixture-1");
-  await expect(dialog).toContainText("passage-fixture-1");
+  await expect(dialog).not.toContainText("Body digest");
+  await expect(dialog).not.toContainText("2a730d27a6910190392135892ff364241a23df3482763777d04294671b1a7cbe");
+  await expect(dialog).toContainText("3 selected passages");
+  const passageDetails = dialog.locator("details");
+  await expect(passageDetails).not.toHaveAttribute("open");
+  await passageDetails.locator("summary").click();
+  await expect(passageDetails).toHaveAttribute("open", "");
+  await expect(passageDetails).toContainText("passage-fixture-1");
+  await expect(passageDetails).toContainText("passage-fixture-3");
   await expect(dialog).toContainText("Fixture Source System");
   await expect(dialog).toContainText("Fixture Source Record");
   await expect(dialog.getByRole("link", { name: /example.com\/fixture-source/ })).toHaveAttribute("href", "https://example.com/fixture-source");

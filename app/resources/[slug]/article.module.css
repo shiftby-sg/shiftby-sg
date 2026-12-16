@@ -203,10 +203,27 @@
   font-weight: 400;
 }
 
-.digest {
-  font-size: 0.75rem;
+.passageDetails {
+  margin-top: 0.5rem;
+  color: var(--color-ink-muted);
+  font-size: 0.8125rem;
   font-weight: 400;
+}
+
+.passageDetails summary {
+  width: fit-content;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.passageIds {
+  margin: 0.75rem 0 0;
+  padding-left: 1.25rem;
   overflow-wrap: anywhere;
+}
+
+.passageIds li + li {
+  margin-top: 0.5rem;
 }
 
 .lineageNote {
