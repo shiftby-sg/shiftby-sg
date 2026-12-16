@@ -226,6 +226,11 @@
   margin-top: 0.5rem;
 }
 
+.technicalReferences p {
+  margin: 0.75rem 0 0;
+  overflow-wrap: anywhere;
+}
+
 .lineageNote {
   margin: 1.5rem 0 0;
   color: var(--color-ink-muted);

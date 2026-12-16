@@ -56,7 +56,7 @@ export function loadArticleLineage(
   catch { throw new Error(`${file}: invalid Article lineage JSON`); }
 
   try {
-    const root = object(raw, "lineage", ["schemaVersion", "article", "system", "source", "capabilityIDs", "cluster", "relationships", "passages"]);
+    const root = object(raw, "lineage", ["schemaVersion", "article", "system", "source", "capabilityIDs", "capabilityNames", "cluster", "relationships", "passages"]);
     if (root.schemaVersion !== "shiftby-public-article-lineage-v1") {
       throw new Error("lineage.schemaVersion must be shiftby-public-article-lineage-v1");
     }
@@ -93,6 +93,16 @@ export function loadArticleLineage(
     }
 
     const capabilityIDs = ids(root.capabilityIDs, "lineage.capabilityIDs", true);
+    const capabilityNames = root.capabilityNames === undefined ? undefined : list(root.capabilityNames, "lineage.capabilityNames").map((value, index) => {
+      const location = `lineage.capabilityNames[${index}]`;
+      const item = object(value, location, ["id", "name"]);
+      return { id: text(item.id, `${location}.id`), name: text(item.name, `${location}.name`) };
+    });
+    if (capabilityNames && (capabilityNames.length !== capabilityIDs.length ||
+        new Set(capabilityNames.map((item) => item.id)).size !== capabilityNames.length ||
+        capabilityNames.some((item) => !capabilityIDs.includes(item.id)))) {
+      throw new Error("lineage capability names must match capability IDs exactly");
+    }
     const clusterValue = object(root.cluster, "lineage.cluster", ["id"]);
     const cluster = { id: text(clusterValue.id, "lineage.cluster.id") };
 
@@ -138,17 +148,26 @@ export function loadArticleLineage(
 
     const passages = list(root.passages, "lineage.passages").map((value, index) => {
       const location = `lineage.passages[${index}]`;
-      const item = object(value, location, ["id", "sourceID"]);
-      return { id: text(item.id, `${location}.id`), sourceID: text(item.sourceID, `${location}.sourceID`) };
+      const item = object(value, location, ["id", "sourceID", "objectID"]);
+      return { id: text(item.id, `${location}.id`), sourceID: text(item.sourceID, `${location}.sourceID`),
+        ...(item.objectID === undefined ? {} : { objectID: text(item.objectID, `${location}.objectID`) }) };
     });
     if (!passages.length || new Set(passages.map((item) => item.id)).size !== passages.length ||
         passages.some((item) => item.sourceID !== source.id)) {
       throw new Error("lineage passages must be unique and belong to the source");
     }
+    if (passages.some((item) => item.objectID &&
+        (!connected.has(item.objectID) || capabilityIDs.includes(item.objectID)))) {
+      throw new Error("lineage passage object ID must be a connected non-capability relationship endpoint");
+    }
+    if (passages.some((item) => item.objectID) &&
+        (passages.length !== 1 || !passages[0].objectID)) {
+      throw new Error("lineage object-linked public extract must contain only its primary passage");
+    }
 
     return {
       schemaVersion: "shiftby-public-article-lineage-v1",
-      article: identity, system, source, capabilityIDs, cluster, relationships, passages
+      article: identity, system, source, capabilityIDs, capabilityNames, cluster, relationships, passages
     };
   } catch (error) {
     throw new Error(`${file}: ${error instanceof Error ? error.message : String(error)}`);
