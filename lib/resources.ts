@@ -3,6 +3,9 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 
 import matter from "gray-matter";
+import { loadArticleLineage } from "./article-lineage";
+import type { PublicArticleLineage } from "./public-article-lineage";
+import { isPublicSourceURL } from "./public-source-url";
 
 export interface ResourceArticle {
   slug: string;
@@ -21,6 +24,11 @@ export interface ResourceArticle {
   excerpt: string;
   markdown: string;
   contentDigest?: string;
+  lineage?: PublicArticleLineage;
+  sourceID?: string;
+  systemID?: string;
+  systemName?: string;
+  webURL?: string;
   semanticPath: {
     type: string;
     typeRef?: string;
@@ -62,6 +70,13 @@ function string(data: Record<string, unknown>, key: string, file: string, fallba
 function optionalString(data: Record<string, unknown>, key: string, file: string): string | undefined {
   if (data[key] === undefined || data[key] === null || data[key] === "") return undefined;
   return string(data, key, file);
+}
+
+function optionalSourceURL(data: Record<string, unknown>, file: string): string | undefined {
+  const value = optionalString(data, "webURL", file);
+  if (!value) return undefined;
+  if (!isPublicSourceURL(value)) throw new Error(`${file}: webURL must be a canonical public http or https URL without credentials, query, or fragment`);
+  return value;
 }
 
 function optionalContext(data: Record<string, unknown>, file: string): Pick<ResourceArticle, "semanticPath" | "aiTopics" | "purpose" | "audiences"> {
@@ -166,9 +181,28 @@ function loadFile(filePath: string): ResourceArticle {
     firstParagraph?.replace(/^[-*+]\s+/, "").replace(/[*_\[\]()>#`]/g, "").trim().slice(0, 240) ??
     title;
   const editorialCategory = optionalString(data, "category", file);
+  const provenance = {
+    sourceID: optionalString(data, "sourceID", file),
+    systemID: optionalString(data, "systemID", file),
+    systemName: optionalString(data, "systemName", file),
+    webURL: optionalSourceURL(data, file),
+  };
+  const articleID = optionalString(data, "articleID", file);
+  const articleVersion = optionalString(data, "articleVersion", file);
+  const hasLineageIdentity = Boolean(articleID || articleVersion || provenance.sourceID || provenance.systemID || provenance.systemName || provenance.webURL);
+  if (hasLineageIdentity && (!articleID || !articleVersion || !contentDigest || !provenance.sourceID ||
+      !provenance.systemID || !provenance.systemName || !provenance.webURL)) {
+    throw new Error(`${file}: public lineage requires articleID, articleVersion, contentDigest, sourceID, systemID, systemName, and webURL`);
+  }
+  const lineage = loadArticleLineage(path.dirname(filePath), slug, {
+    id: articleID, version: articleVersion, title, contentDigest, ...provenance
+  });
+  if (hasLineageIdentity && !lineage) throw new Error(`${file}: public lineage companion is required`);
   return {
     slug, title, publishDate, markdown, excerpt,
     ...optionalContext(data, file),
+    ...provenance,
+    lineage,
     contentDigest: contentDigest ?? computedDigest,
     subtitle: optionalString(data, "subtitle", file),
     category: editorialCategory ?? "Article",
@@ -188,8 +222,14 @@ function loadFile(filePath: string): ResourceArticle {
 }
 
 export function loadResourcesFromDirectory(sourceDirectory: string): ResourceArticle[] {
-  const files = fs.readdirSync(sourceDirectory).filter((file) => file.endsWith(".md")).sort();
+  const entries = fs.readdirSync(sourceDirectory);
+  const files = entries.filter((file) => file.endsWith(".md")).sort();
   if (!files.length) throw new Error(`${sourceDirectory}: no Article Markdown files found`);
+  for (const companion of entries.filter((file) => file.endsWith(".lineage.json"))) {
+    if (!files.includes(companion.slice(0, -".lineage.json".length) + ".md")) {
+      throw new Error(`${companion}: public lineage companion has no matching Markdown Article`);
+    }
+  }
   const articles = files.map((file) => loadFile(path.join(sourceDirectory, file)));
   const slugs = new Set<string>();
   for (const article of articles) {

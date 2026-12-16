@@ -29,6 +29,45 @@ test("fixture Article displays reviewed metadata without changing its content", 
   expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBeLessThanOrEqual(390);
 });
 
+test("lineage references open without exposing internal review details", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/resources/fixture-context-article");
+  const trigger = page.getByRole("button", { name: "View source references" });
+  await expect(trigger).toBeVisible();
+  const rail = page.getByRole("complementary", { name: "Article context" });
+  await expect(rail.locator("h3").first()).toHaveText("Article sources");
+  await expect(rail.locator("h3").nth(1)).toHaveText("Article type");
+  await trigger.click();
+  const dialog = page.getByRole("dialog", { name: "Source references" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toContainText("article-fixture-1 · v1");
+  await expect(dialog).toContainText("capability-fixture-1");
+  await expect(dialog).toContainText("cluster-fixture-1");
+  await expect(dialog).toContainText("relationship-fixture-1");
+  await expect(dialog).toContainText("capability-fixture-1 → addresses → problem-fixture-1");
+  await expect(dialog).toContainText("passage-fixture-1");
+  await expect(dialog).toContainText("Fixture Source System");
+  await expect(dialog).toContainText("Fixture Source Record");
+  await expect(dialog.getByRole("link", { name: /example.com\/fixture-source/ })).toHaveAttribute("href", "https://example.com/fixture-source");
+  await expect(dialog).not.toContainText("Fixture Proposal");
+  await expect(dialog).not.toContainText("Fixture capability statement.");
+  await expect(dialog).not.toContainText("passed");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await trigger.click();
+  await expect(dialog).toBeVisible();
+  expect(await dialog.evaluate((element) => Math.round(element.getBoundingClientRect().width))).toBe(390);
+  expect(await page.locator("body").evaluate((body) => body.scrollWidth)).toBeLessThanOrEqual(390);
+  await dialog.getByRole("button", { name: "Close lineage references" }).click();
+  await expect(dialog).toBeHidden();
+
+  await page.goto("/resources/fixture-legacy-article");
+  await expect(page.getByRole("button", { name: "View source references" })).toHaveCount(0);
+});
+
 test("catalogue filters use refs and hide unknown refs", async ({ page }) => {
   await page.goto("/resources");
   const rows = page.locator("article:has(h3)");

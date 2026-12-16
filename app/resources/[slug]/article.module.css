@@ -64,6 +64,170 @@
   line-height: 1.4;
 }
 
+.sourceLink {
+  color: var(--color-accent);
+  font-size: 1rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.lineageIntro {
+  margin: 0 0 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+
+.lineageTrigger {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
+  font: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+  cursor: pointer;
+}
+
+.lineageTrigger:hover,
+.lineageTrigger:focus-visible {
+  text-decoration-thickness: 2px;
+}
+
+.lineageDialog {
+  position: fixed;
+  inset: 0 0 0 auto;
+  width: min(28rem, 100vw);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  border-left: 1px solid var(--color-line);
+  background: #fff;
+  color: var(--color-ink);
+  box-shadow: -0.5rem 0 2rem rgb(15 17 24 / 7%);
+}
+
+.lineageDialog::backdrop {
+  background: rgb(15 17 24 / 18%);
+}
+
+.lineageDialogInner {
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.lineageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.lineageHeader h2 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.lineageHeader p {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.lineageClose {
+  padding: 0.1rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-ink-muted);
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.lineageClose:hover,
+.lineageClose:focus-visible {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.lineageList {
+  margin: 0 0 1.5rem;
+}
+
+.lineageRow {
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.lineageRow dt {
+  margin-bottom: 0.4rem;
+  color: var(--color-ink-muted);
+  font-size: 0.875rem;
+}
+
+.lineageRow dd {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.referenceLine,
+.referenceMeta,
+.relationshipDetail {
+  display: block;
+}
+
+.referenceLine + .referenceLine {
+  margin-top: 0.5rem;
+}
+
+.referenceMeta,
+.relationshipDetail {
+  color: var(--color-ink-muted);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.digest {
+  font-size: 0.75rem;
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.lineageNote {
+  margin: 1.5rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 40rem) {
+  .lineageDialog {
+    width: 100vw;
+    border-left: 0;
+    box-shadow: none;
+  }
+
+  .lineageDialogInner {
+    padding: calc(1.5rem + env(safe-area-inset-top)) 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
+  }
+}
+
 .semanticPath,
 .contextList {
   display: grid;

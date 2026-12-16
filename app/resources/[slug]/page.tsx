@@ -9,17 +9,20 @@ import {
   getResourceBySlug
 } from "@/lib/resources";
 import { getResourceSummaries } from "@/lib/resource-index";
+import type { PublicArticleLineage } from "@/lib/public-article-lineage";
 
 import styles from "./article.module.css";
+import ArticleLineageView from "./article-lineage-view";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-function ArticleContextRail({ article }: { article: ResourceArticle }) {
+function ArticleContextRail({ article, lineage }: { article: ResourceArticle; lineage?: PublicArticleLineage }) {
   return (
     <aside aria-label="Article context" className={styles.contextRail}>
       <h2 className={styles.contextTitle}>Article context</h2>
+      {lineage ? <ArticleLineageView lineage={lineage} /> : null}
       {article.hasEditorialCategory ? (
         <section className={styles.contextGroup}>
           <h3 className={styles.contextLabel}>Article type</h3>
@@ -81,6 +84,12 @@ function ArticleContextRail({ article }: { article: ResourceArticle }) {
               </li>
             ))}
           </ul>
+        </section>
+      ) : null}
+      {article.systemName && article.webURL ? (
+        <section className={styles.contextGroup}>
+          <h3 className={styles.contextLabel}>Original source</h3>
+          <a className={styles.sourceLink} href={article.webURL} target="_blank" rel="noopener noreferrer">{article.systemName} ↗</a>
         </section>
       ) : null}
     </aside>
@@ -164,8 +173,9 @@ export default async function ResourceArticlePage({ params }: PageProps) {
     },
     mainEntityOfPage: pageUrl
   };
+  const publicLineage = article.lineage;
   const hasContext = Boolean(article.categoryRef && article.hasEditorialCategory) || article.semanticPath.length > 0 || article.aiTopics.length > 0
-    || Boolean(article.purpose) || Boolean(article.audiences);
+    || Boolean(article.purpose) || Boolean(article.audiences) || Boolean(article.systemName && article.webURL) || Boolean(publicLineage);
 
   return (
     <div className={styles.articleWrapper} data-article-context={hasContext ? "" : undefined}>
@@ -216,7 +226,7 @@ export default async function ResourceArticlePage({ params }: PageProps) {
               <ReactMarkdown>{article.markdown.replace(/^## Executive Takeaways\s*\n[\s\S]*?(?=\n## |$)/, "").trim()}</ReactMarkdown>
             </div>
           </div>
-          {hasContext ? <ArticleContextRail article={article} /> : null}
+          {hasContext ? <ArticleContextRail article={article} lineage={publicLineage} /> : null}
         </div>
 
         <div className={styles.articleEnd}>

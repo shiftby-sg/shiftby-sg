@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "shiftby-public-article-lineage-v1",
+  "article": {
+    "id": "article-fixture-1",
+    "version": "v1",
+    "slug": "fixture-context-article",
+    "title": "Fixture context Article",
+    "contentDigest": "2a730d27a6910190392135892ff364241a23df3482763777d04294671b1a7cbe"
+  },
+  "system": { "id": "system-fixture-1", "name": "Fixture Source System" },
+  "source": {
+    "id": "source-fixture-1",
+    "name": "Fixture Source Record",
+    "systemID": "system-fixture-1",
+    "webURL": "https://example.com/fixture-source"
+  },
+  "capabilityIDs": ["capability-fixture-1"],
+  "cluster": { "id": "cluster-fixture-1" },
+  "relationships": [
+    { "id": "relationship-fixture-1", "fromObjectID": "capability-fixture-1", "predicate": "addresses", "toObjectID": "problem-fixture-1" }
+  ],
+  "passages": [{ "id": "passage-fixture-1", "sourceID": "source-fixture-1" }]
+}
