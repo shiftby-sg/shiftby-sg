@@ -65,7 +65,9 @@ export default function ArticleLineageView({ lineage, semanticPath }: {
             <div className={styles.lineageRow}>
               <dt>{lineage.passages.length === 1 && lineage.passages[0].objectID ? "Primary Problem passage" : "Passage references"}</dt>
               <dd>
-                {lineage.passages.length === 1 && lineage.passages[0].objectID
+                {lineage.passages.length === 1 && lineage.passages[0].excerpt ? (
+                  <p className={styles.passageExcerpt}>“{lineage.passages[0].excerpt}”</p>
+                ) : lineage.passages.length === 1 && lineage.passages[0].objectID
                   ? "One passage linked to the selected Problem"
                   : `${lineage.passages.length} selected ${lineage.passages.length === 1 ? "passage" : "passages"}`}
                 <details className={styles.passageDetails}>
@@ -105,7 +107,7 @@ export default function ArticleLineageView({ lineage, semanticPath }: {
               </details></dd>
             </div>
           </dl>
-          <p className={styles.lineageNote}>A linked Problem passage does not by itself support every claim in this Article.</p>
+          <p className={styles.lineageNote}><strong>About this Article’s lineage.</strong> These references identify the source, selected capability, relationship, and Problem passage used in its development. They provide traceability, not independent verification of every claim.</p>
         </div>
       </dialog>
     </section>

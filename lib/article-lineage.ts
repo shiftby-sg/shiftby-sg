@@ -148,9 +148,14 @@ export function loadArticleLineage(
 
     const passages = list(root.passages, "lineage.passages").map((value, index) => {
       const location = `lineage.passages[${index}]`;
-      const item = object(value, location, ["id", "sourceID", "objectID"]);
+      const item = object(value, location, ["id", "sourceID", "objectID", "excerpt"]);
+      const excerpt = item.excerpt === undefined ? undefined : text(item.excerpt, `${location}.excerpt`);
+      if (excerpt && (excerpt.length > 240 || /[\r\n]/.test(excerpt))) {
+        throw new Error(`${location}.excerpt must be a short single-line source quotation`);
+      }
       return { id: text(item.id, `${location}.id`), sourceID: text(item.sourceID, `${location}.sourceID`),
-        ...(item.objectID === undefined ? {} : { objectID: text(item.objectID, `${location}.objectID`) }) };
+        ...(item.objectID === undefined ? {} : { objectID: text(item.objectID, `${location}.objectID`) }),
+        ...(excerpt === undefined ? {} : { excerpt }) };
     });
     if (!passages.length || new Set(passages.map((item) => item.id)).size !== passages.length ||
         passages.some((item) => item.sourceID !== source.id)) {
