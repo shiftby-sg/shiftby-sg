@@ -83,6 +83,21 @@ test("legacy Article has no editorial context fields", () => {
   assert.equal(article.audiences, undefined);
 });
 
+test("source provenance requires a complete public companion without changing legacy Articles", (t) => {
+  const directory = fixture(t);
+  const file = path.join(directory, `${slugs[0]}.md`);
+  const original = fs.readFileSync(file, "utf8");
+  fs.writeFileSync(file, original.replace(/^---\n/, `---\nsourceID: "source-1"\nsystemID: "system-1"\nsystemName: "Shiftby.sg"\nwebURL: "https://www.shiftby.sg/capabilities/organizational-memory"\n`));
+  assert.throws(() => loadResourcesFromDirectory(directory), /public lineage requires/);
+  assert.equal(getResourceBySlug(slugs[1])?.webURL, undefined);
+  fs.writeFileSync(file, original.replace(/^---\n/, `---\nwebURL: "javascript:alert(1)"\n`));
+  assert.throws(() => loadResourcesFromDirectory(directory), /webURL must be a canonical public http or https URL/);
+  for (const url of ["http://127.0.0.1/source", "https://internal.local/source", "https://example.com/source?token=secret", "https://example.com/source#private"]) {
+    fs.writeFileSync(file, original.replace(/^---\n/, `---\nwebURL: "${url}"\n`));
+    assert.throws(() => loadResourcesFromDirectory(directory), /webURL must be a canonical public http or https URL/);
+  }
+});
+
 test("duplicate slugs fail before a filename mismatch", (t) => {
   const directory = fixture(t);
   const duplicate = fs.readFileSync(path.join(directory, `${slugs[0]}.md`), "utf8")
@@ -162,6 +177,55 @@ ${body}
   assert.equal(article.markdown, "A body paragraph.");
   fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(digest, `"${"0".repeat(64)}"`));
   assert.throws(() => loadResourcesFromDirectory(directory), /contentDigest does not match/);
+});
+
+test("Article lineage companion is loaded only when it matches the reviewed Article", (t) => {
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), "shiftby-lineage-"));
+  t.after(() => fs.rmSync(directory, { recursive: true }));
+  const slug = "fixture-context-article";
+  const markdownFile = path.join(directory, `${slug}.md`);
+  const file = path.join(directory, `${slug}.lineage.json`);
+  const fixtureDirectory = path.join(process.cwd(), "tests", "fixtures", "resources");
+  const markdown = fs.readFileSync(path.join(fixtureDirectory, `${slug}.md`), "utf8");
+  const companion = JSON.parse(fs.readFileSync(path.join(fixtureDirectory, `${slug}.lineage.json`), "utf8"));
+  fs.writeFileSync(markdownFile, markdown);
+  fs.writeFileSync(file, JSON.stringify(companion));
+  assert.equal(loadResourcesFromDirectory(directory)[0].lineage?.article.id, "article-fixture-1");
+  fs.rmSync(file);
+  assert.throws(() => loadResourcesFromDirectory(directory), /public lineage companion is required/);
+  fs.writeFileSync(file, JSON.stringify({ ...companion, article: { ...companion.article, contentDigest: "0".repeat(64) } }));
+  assert.throws(() => loadResourcesFromDirectory(directory), /Article identity does not match/);
+  fs.writeFileSync(file, JSON.stringify({ ...companion, article: { ...companion.article, id: "another-article" } }));
+  assert.throws(() => loadResourcesFromDirectory(directory), /Article identity does not match/);
+  fs.writeFileSync(file, JSON.stringify({ ...companion, article: { ...companion.article, version: "v2" } }));
+  assert.throws(() => loadResourcesFromDirectory(directory), /Article identity does not match/);
+  fs.writeFileSync(file, JSON.stringify({ ...companion, article: { ...companion.article, slug: "another-slug" } }));
+  assert.throws(() => loadResourcesFromDirectory(directory), /Article identity does not match/);
+  fs.writeFileSync(file, JSON.stringify({ ...companion, meaningObjects: [{ statement: "private" }] }));
+  assert.throws(() => loadResourcesFromDirectory(directory), /unsupported public field meaningObjects/);
+  fs.writeFileSync(file, JSON.stringify({ ...companion, passages: [{ id: "passage-fixture-1", sourceID: "another-source" }] }));
+  assert.throws(() => loadResourcesFromDirectory(directory), /passages must be unique and belong to the source/);
+  fs.writeFileSync(file, JSON.stringify({ ...companion, cluster: { ...companion.cluster, selectedObjectIDs: ["capability-fixture-1"] } }));
+  assert.throws(() => loadResourcesFromDirectory(directory), /unsupported public field selectedObjectIDs/);
+  fs.writeFileSync(file, JSON.stringify({ ...companion, capabilityIDs: ["unrelated-capability"] }));
+  assert.throws(() => loadResourcesFromDirectory(directory), /capability ID has no listed relationship/);
+  fs.writeFileSync(file, JSON.stringify({ ...companion, relationships: [
+    ...companion.relationships,
+    { id: "unrelated-relationship", fromObjectID: "unrelated-a", predicate: "relates to", toObjectID: "unrelated-b" }
+  ] }));
+  assert.throws(() => loadResourcesFromDirectory(directory), /relationship is disconnected from the named capabilities/);
+  fs.writeFileSync(file, JSON.stringify({ ...companion, relationships: [] }));
+  assert.throws(() => loadResourcesFromDirectory(directory), /must include a directed relationship/);
+  fs.writeFileSync(file, JSON.stringify({ ...companion, source: { ...companion.source, webURL: "https://example.com/source?token=secret" } }));
+  assert.throws(() => loadResourcesFromDirectory(directory), /canonical public http or https URL/);
+  fs.writeFileSync(file, JSON.stringify({ ...companion, source: { ...companion.source, name: null } }));
+  assert.throws(() => loadResourcesFromDirectory(directory), /lineage.source.name must be a non-empty trimmed string/);
+  fs.writeFileSync(file, JSON.stringify(companion));
+  fs.writeFileSync(markdownFile, markdown.replace('articleVersion: "v1"', 'articleVersion: "v2"'));
+  assert.throws(() => loadResourcesFromDirectory(directory), /Article identity does not match/);
+  fs.writeFileSync(markdownFile, markdown);
+  fs.writeFileSync(path.join(directory, "orphan.lineage.json"), JSON.stringify(companion));
+  assert.throws(() => loadResourcesFromDirectory(directory), /has no matching Markdown Article/);
 });
 
 test("reviewed frontmatter and catalogue use ordered paths and stable refs", () => {
