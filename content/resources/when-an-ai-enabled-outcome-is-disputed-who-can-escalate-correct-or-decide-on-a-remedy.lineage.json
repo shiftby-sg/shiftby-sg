@@ -1,0 +1,48 @@
+{
+  "article": {
+    "contentDigest": "f4c4810df0c069d19c97359b530158270d9b290f4cda2e127852365a07a69515",
+    "id": "article-run-2da6992bb1334ec4a680aca4f89673d2",
+    "slug": "when-an-ai-enabled-outcome-is-disputed-who-can-escalate-correct-or-decide-on-a-remedy",
+    "title": "When an AI-enabled outcome is disputed: Who can escalate, correct, or decide on a remedy?",
+    "version": "v2"
+  },
+  "capabilityIDs": [
+    "227EF766-E67D-4318-9BF6-04777A991059"
+  ],
+  "cluster": {
+    "id": "F26746AA-A10F-412A-B9C1-E026BEA38756"
+  },
+  "passages": [
+    {
+      "id": "77b2c65d9c4b23c58ff0ae9d6263c98045a1cc123859591ae33be30935af8348",
+      "sourceID": "0DA89A90-E2A7-487A-BEE4-EE55563B109A"
+    },
+    {
+      "id": "0e3a1ce3b56ee71e32b59a1ac413e7b28d29820c6c528059a78a78599f05669b",
+      "sourceID": "0DA89A90-E2A7-487A-BEE4-EE55563B109A"
+    },
+    {
+      "id": "6bf2e1ff45f9cbd74efddb1993a0d08207196d30cf1afe831306c6bd5a307f48",
+      "sourceID": "0DA89A90-E2A7-487A-BEE4-EE55563B109A"
+    }
+  ],
+  "relationships": [
+    {
+      "fromObjectID": "227EF766-E67D-4318-9BF6-04777A991059",
+      "id": "02029429-E062-47E6-A107-DF051FE8A2B0",
+      "predicate": "ADDRESSES",
+      "toObjectID": "A23BBF33-FAE7-4014-891E-0B698A2F6157"
+    }
+  ],
+  "schemaVersion": "shiftby-public-article-lineage-v1",
+  "source": {
+    "id": "0DA89A90-E2A7-487A-BEE4-EE55563B109A",
+    "name": "Human AI Accountability",
+    "systemID": "37941BBE-5B2A-4399-B2E1-4E9520D42473",
+    "webURL": "https://www.shiftby.sg/capabilities/human-ai-accountability"
+  },
+  "system": {
+    "id": "37941BBE-5B2A-4399-B2E1-4E9520D42473",
+    "name": "Shiftby.sg"
+  }
+}
