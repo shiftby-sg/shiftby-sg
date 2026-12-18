@@ -1,0 +1,44 @@
+{
+  "article": {
+    "contentDigest": "df97aa583a452b200e91309fbc2b3e2ff89b6c791a0c66214bea71976b7eb32c",
+    "id": "article-run-4aae6d9a618b4a9ea005e0363049b049",
+    "slug": "why-bounded-ai-treats-resource-allowance-as-part-of-the-assignment",
+    "title": "Why Bounded AI treats resource allowance as part of the assignment",
+    "version": "v1"
+  },
+  "capabilityIDs": [
+    "08922CAB-A070-418A-8A07-D8F77FB1154E"
+  ],
+  "cluster": {
+    "id": "70394283-ACA8-4B88-A140-577262A9A766"
+  },
+  "passages": [
+    {
+      "id": "3088ef08f76c3df7a02bc6ec5f6efd89c831b08a69f32dfb18ed2261f49dea11",
+      "sourceID": "21D1E071-084C-4BA7-9319-A3CB47074EB1"
+    },
+    {
+      "id": "e14dc6c7022c140763b299416957bf448e04f4b2ca8b495faf8cd4e8dc7a1503",
+      "sourceID": "21D1E071-084C-4BA7-9319-A3CB47074EB1"
+    }
+  ],
+  "relationships": [
+    {
+      "fromObjectID": "08922CAB-A070-418A-8A07-D8F77FB1154E",
+      "id": "DCC23AA4-900D-4D62-97D5-1CF2C91268F3",
+      "predicate": "HAS_CLAIM",
+      "toObjectID": "0EE86683-6CFE-4846-B053-9F446023D8EB"
+    }
+  ],
+  "schemaVersion": "shiftby-public-article-lineage-v1",
+  "source": {
+    "id": "21D1E071-084C-4BA7-9319-A3CB47074EB1",
+    "name": "Bounded AI",
+    "systemID": "37941BBE-5B2A-4399-B2E1-4E9520D42473",
+    "webURL": "https://www.shiftby.sg/capabilities/bounded-ai"
+  },
+  "system": {
+    "id": "37941BBE-5B2A-4399-B2E1-4E9520D42473",
+    "name": "Shiftby.sg"
+  }
+}
