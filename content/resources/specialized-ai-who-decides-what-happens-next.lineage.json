@@ -1,0 +1,44 @@
+{
+  "article": {
+    "contentDigest": "570caf1ca5444d2376aaa588b17dfc9369ec0058a1ecfb7c92da789b1edfe765",
+    "id": "article-run-28abc5d517d54cb39eae022777a34e1b",
+    "slug": "specialized-ai-who-decides-what-happens-next",
+    "title": "Specialized AI: Who Decides What Happens Next?",
+    "version": "v1"
+  },
+  "capabilityIDs": [
+    "08922CAB-A070-418A-8A07-D8F77FB1154E"
+  ],
+  "cluster": {
+    "id": "8D6D21F5-F2EA-4C8F-A575-F5AAD9B59EA8"
+  },
+  "passages": [
+    {
+      "id": "3088ef08f76c3df7a02bc6ec5f6efd89c831b08a69f32dfb18ed2261f49dea11",
+      "sourceID": "21D1E071-084C-4BA7-9319-A3CB47074EB1"
+    },
+    {
+      "id": "b4d25a31c0a584d2f0b9d344e1197b932d1ead933713e4abd2266170fa6e4e46",
+      "sourceID": "21D1E071-084C-4BA7-9319-A3CB47074EB1"
+    }
+  ],
+  "relationships": [
+    {
+      "fromObjectID": "08922CAB-A070-418A-8A07-D8F77FB1154E",
+      "id": "63015CEC-E55F-409E-9356-1443B4E7E24C",
+      "predicate": "APPLIES_UNDER",
+      "toObjectID": "43861A76-0E1D-4D45-9745-DCC9A9FF2D14"
+    }
+  ],
+  "schemaVersion": "shiftby-public-article-lineage-v1",
+  "source": {
+    "id": "21D1E071-084C-4BA7-9319-A3CB47074EB1",
+    "name": "Bounded AI",
+    "systemID": "37941BBE-5B2A-4399-B2E1-4E9520D42473",
+    "webURL": "https://www.shiftby.sg/capabilities/bounded-ai"
+  },
+  "system": {
+    "id": "37941BBE-5B2A-4399-B2E1-4E9520D42473",
+    "name": "Shiftby.sg"
+  }
+}
