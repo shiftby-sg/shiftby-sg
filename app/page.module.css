@@ -335,6 +335,44 @@
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
 }
 
+.inspiral > .sectionCopy {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.inspiral > .inspiralVisual {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+}
+
+.inspiral > .textAction {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: start;
+  margin-top: 1.75rem;
+}
+
+.inspiralIllustration {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.inspiralSubheading {
+  margin: 1.5rem 0 0;
+  color: var(--color-ink);
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  line-height: 1.25;
+}
+
+.inspiralDetail {
+  margin: 1.1rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: clamp(1.0625rem, 1.55vw, 1.25rem);
+  line-height: 1.55;
+}
+
 .scopeLine {
   margin: 1.25rem 0 0;
   padding: 0.95rem 1.1rem;
@@ -470,6 +508,18 @@
   .inspiralVisual {
     width: min(100%, 38rem);
     justify-self: center;
+  }
+
+  .inspiral > .sectionCopy,
+  .inspiral > .inspiralVisual,
+  .inspiral > .textAction {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .inspiral > .textAction {
+    justify-self: start;
+    margin-top: 0;
   }
 
   .challenge,

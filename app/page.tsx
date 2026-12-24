@@ -143,6 +143,35 @@ export default function HomePage() {
         </picture>
       </section>
 
+      <section aria-labelledby="inspiral-title" className={`${styles.section} ${styles.inspiral}`} id="inspiral-in-practice">
+        <div className={styles.sectionCopy}>
+          <p className={styles.eyebrow}>From capabilities to implementation</p>
+          <h2 className={styles.heading} id="inspiral-title">Not just an approach. A working architecture.</h2>
+          <h3 className={styles.inspiralSubheading}>Introducing Inspiral</h3>
+          <p className={styles.lead}>
+            Developed by ShiftBy, Inspiral applies selected aspects of our three organizational capabilities in a working architecture.
+          </p>
+          <p className={styles.inspiralDetail}>
+            It serves as our technology backbone for knowledge development and reuse, and a working reference for our enterprise architecture advisory.
+          </p>
+        </div>
+        <div className={styles.inspiralVisual}>
+          <Image
+            alt="Inspiral's Organizational Memory illustration shows sources, connected meanings and knowledge clusters, with source-linked context supporting knowledge use by people, applications and AI agents."
+            className={styles.inspiralIllustration}
+            decoding="async"
+            height={614}
+            loading="lazy"
+            src="/images/shiftby-viewport06-inspiral.svg"
+            unoptimized
+            width={726}
+          />
+        </div>
+        <a className={styles.textAction} href="https://inspiral.dev/" rel="noopener noreferrer" target="_blank">
+          Explore Inspiral <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+
       <section aria-labelledby="services-title" className={`${styles.section} ${styles.services}`} id="services">
         <div className={styles.sectionCopy}>
           <p className={styles.eyebrow}>Focused advisory</p>
@@ -156,25 +185,6 @@ export default function HomePage() {
         </div>
         <p className={styles.governanceNote}>Governance by Design applies across all three services.</p>
         <Link className={styles.textAction} href="/services">Explore services <span aria-hidden="true">→</span></Link>
-      </section>
-
-      <section aria-labelledby="inspiral-title" className={`${styles.section} ${styles.inspiral}`} id="inspiral-in-practice">
-        <div className={styles.inspiralVisual}>
-          <KnowledgeIllustration variant="practice" />
-        </div>
-        <div className={styles.sectionCopy}>
-          <p className={styles.eyebrow}>Our approach in practice</p>
-          <h2 className={styles.heading} id="inspiral-title">We use the knowledge architecture we advise on.</h2>
-          <p className={styles.lead}>
-            ShiftBy uses Inspiral to develop qualified knowledge from its own capability sources, reuse it in ContentStudio editorial work and explore it through scoped AI conversations.
-          </p>
-          <p className={styles.scopeLine}>
-            Actual ShiftBy business use. Inspiral is our operational technology backbone and a non-commercial working solution architecture reference.
-          </p>
-          <a className={styles.textAction} href="https://inspiral.dev/contentstudio" rel="noopener noreferrer" target="_blank">
-            Explore ContentStudio <span aria-hidden="true">↗</span>
-          </a>
-        </div>
       </section>
 
       <section aria-labelledby="engagement-title" className={`${styles.section} ${styles.engagement}`} id="engagement">

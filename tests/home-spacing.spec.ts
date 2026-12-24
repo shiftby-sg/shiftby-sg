@@ -14,8 +14,8 @@ test.describe("homepage story and responsive navigation", () => {
       "Preserve existing value. Develop further value.",
       "Sustain understanding as execution changes.",
       "Beyond retrieval and generation.",
+      "Not just an approach. A working architecture.",
       "Architecture advisory for your business requirement.",
-      "We use the knowledge architecture we advise on.",
       "Start with your business requirement."
     ];
     for (const heading of headings) await expect(page.getByRole("heading", { level: 2, name: heading })).toBeVisible();
@@ -82,7 +82,7 @@ test.describe("homepage story and responsive navigation", () => {
     }
 
     const illustrations = page.locator("svg.knowledge-illustration");
-    await expect(illustrations).toHaveCount(2);
+    await expect(illustrations).toHaveCount(1);
     const accessibility = await illustrations.evaluateAll((items) => items.map((svg) => ({
       role: svg.getAttribute("role"),
       labelledBy: svg.getAttribute("aria-labelledby"),
@@ -96,7 +96,7 @@ test.describe("homepage story and responsive navigation", () => {
       expect(item.description).toBeTruthy();
       expect(item.title).not.toBe(item.description);
     }
-    await expect(page.locator("svg.knowledge-illustration title")).toHaveCount(2);
+    await expect(page.locator("svg.knowledge-illustration title")).toHaveCount(1);
     await expect(page.locator("svg.knowledge-illustration[aria-hidden='true']")).toHaveCount(0);
     await expect(page.getByRole("img", { name: /Research, operations and decisions represent years of enterprise investment/ })).toBeVisible();
     await expect(page.getByRole("img", { name: /Research, operations and decisions represent prior enterprise investment/ })).toBeVisible();
@@ -110,6 +110,18 @@ test.describe("homepage story and responsive navigation", () => {
     await expect(governance.getByText("Qualified knowledge, bounded AI execution and accountable decisions.", { exact: true })).toBeVisible();
     await expect(governance.getByRole("img", { name: /Capabilities in practice: Organizational Memory develops qualified knowledge/ })).toBeVisible();
     await expect(governance.getByRole("link")).toHaveCount(0);
+    const inspiral = page.locator("#inspiral-in-practice");
+    await expect(inspiral.getByText("From capabilities to implementation", { exact: true })).toBeVisible();
+    await expect(inspiral.getByRole("heading", { name: "Not just an approach. A working architecture." })).toBeVisible();
+    await expect(inspiral.getByRole("heading", { level: 3, name: "Introducing Inspiral" })).toBeVisible();
+    await expect(inspiral.getByText("Developed by ShiftBy, Inspiral applies selected aspects of our three organizational capabilities in a working architecture.", { exact: true })).toBeVisible();
+    await expect(inspiral.getByText("It serves as our technology backbone for knowledge development and reuse, and a working reference for our enterprise architecture advisory.", { exact: true })).toBeVisible();
+    await expect(inspiral.getByRole("img", { name: /Inspiral's Organizational Memory illustration shows sources/ })).toBeVisible();
+    await expect(inspiral.getByRole("link", { name: /Explore Inspiral/ })).toHaveAttribute("href", "https://inspiral.dev/");
+    await expect(inspiral.getByRole("link", { name: /Explore ContentStudio/ })).toHaveCount(0);
+    const order = await page.locator("main section").evaluateAll((sections) => sections.map((section) => section.id));
+    expect(order.indexOf("governance")).toBeLessThan(order.indexOf("inspiral-in-practice"));
+    expect(order.indexOf("inspiral-in-practice")).toBeLessThan(order.indexOf("services"));
     const capabilities = page.locator("#capabilities");
     await expect(capabilities.getByText("Our approach", { exact: true })).toBeVisible();
     await expect(capabilities.getByText("Three complementary organizational capabilities help enterprises preserve understanding, establish boundaries for AI work and sustain accountability.", { exact: true })).toBeVisible();

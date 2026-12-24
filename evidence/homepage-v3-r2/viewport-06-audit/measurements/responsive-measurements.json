@@ -1,0 +1,162 @@
+{
+  "route": "/",
+  "section": "#inspiral-in-practice",
+  "asset": "shiftby-viewport06-inspiral.svg",
+  "copy": {
+    "eyebrow": "From capabilities to implementation",
+    "heading": "Not just an approach. A working architecture.",
+    "subheading": "Introducing Inspiral",
+    "supporting1": "Developed by ShiftBy, Inspiral applies selected aspects of our three organizational capabilities in a working architecture.",
+    "supporting2": "It serves as our technology backbone for knowledge development and reuse, and a working reference for our enterprise architecture advisory.",
+    "cta": "https://inspiral.dev/"
+  },
+  "checks": [
+    {
+      "viewport": "320x844",
+      "sectionWidth": 252,
+      "sectionHeight": 916.734375,
+      "imageWidth": 252,
+      "imageHeight": 213.109375,
+      "currentSrc": "http://127.0.0.1:3000/images/shiftby-viewport06-inspiral.svg",
+      "bodyWidth": 320,
+      "viewportWidth": 320,
+      "overflow": false,
+      "sections": [
+        "",
+        "enterprise-challenge",
+        "business-value",
+        "capabilities",
+        "governance",
+        "inspiral-in-practice",
+        "services",
+        "engagement"
+      ]
+    },
+    {
+      "viewport": "375x667",
+      "sectionWidth": 299,
+      "sectionHeight": 850.109375,
+      "imageWidth": 299,
+      "imageHeight": 252.859375,
+      "currentSrc": "http://127.0.0.1:3000/images/shiftby-viewport06-inspiral.svg",
+      "bodyWidth": 375,
+      "viewportWidth": 375,
+      "overflow": false,
+      "sections": [
+        "",
+        "enterprise-challenge",
+        "business-value",
+        "capabilities",
+        "governance",
+        "inspiral-in-practice",
+        "services",
+        "engagement"
+      ]
+    },
+    {
+      "viewport": "390x844",
+      "sectionWidth": 314,
+      "sectionHeight": 863.796875,
+      "imageWidth": 314,
+      "imageHeight": 265.546875,
+      "currentSrc": "http://127.0.0.1:3000/images/shiftby-viewport06-inspiral.svg",
+      "bodyWidth": 390,
+      "viewportWidth": 390,
+      "overflow": false,
+      "sections": [
+        "",
+        "enterprise-challenge",
+        "business-value",
+        "capabilities",
+        "governance",
+        "inspiral-in-practice",
+        "services",
+        "engagement"
+      ]
+    },
+    {
+      "viewport": "440x956",
+      "sectionWidth": 364,
+      "sectionHeight": 888.921875,
+      "imageWidth": 364,
+      "imageHeight": 307.84375,
+      "currentSrc": "http://127.0.0.1:3000/images/shiftby-viewport06-inspiral.svg",
+      "bodyWidth": 440,
+      "viewportWidth": 440,
+      "overflow": false,
+      "sections": [
+        "",
+        "enterprise-challenge",
+        "business-value",
+        "capabilities",
+        "governance",
+        "inspiral-in-practice",
+        "services",
+        "engagement"
+      ]
+    },
+    {
+      "viewport": "768x1024",
+      "sectionWidth": 666.546875,
+      "sectionHeight": 1008.15625,
+      "imageWidth": 608,
+      "imageHeight": 514.203125,
+      "currentSrc": "http://127.0.0.1:3000/images/shiftby-viewport06-inspiral.svg",
+      "bodyWidth": 768,
+      "viewportWidth": 768,
+      "overflow": false,
+      "sections": [
+        "",
+        "enterprise-challenge",
+        "business-value",
+        "capabilities",
+        "governance",
+        "inspiral-in-practice",
+        "services",
+        "engagement"
+      ]
+    },
+    {
+      "viewport": "1440x900",
+      "sectionWidth": 1160,
+      "sectionHeight": 886.375,
+      "imageWidth": 550.578125,
+      "imageHeight": 465.625,
+      "currentSrc": "http://127.0.0.1:3000/images/shiftby-viewport06-inspiral.svg",
+      "bodyWidth": 1440,
+      "viewportWidth": 1440,
+      "overflow": false,
+      "sections": [
+        "",
+        "enterprise-challenge",
+        "business-value",
+        "capabilities",
+        "governance",
+        "inspiral-in-practice",
+        "services",
+        "engagement"
+      ]
+    },
+    {
+      "viewport": "1920x1080",
+      "sectionWidth": 1160,
+      "sectionHeight": 895.984375,
+      "imageWidth": 545.640625,
+      "imageHeight": 461.453125,
+      "currentSrc": "http://127.0.0.1:3000/images/shiftby-viewport06-inspiral.svg",
+      "bodyWidth": 1920,
+      "viewportWidth": 1920,
+      "overflow": false,
+      "sections": [
+        "",
+        "enterprise-challenge",
+        "business-value",
+        "capabilities",
+        "governance",
+        "inspiral-in-practice",
+        "services",
+        "engagement"
+      ]
+    }
+  ]
+}
