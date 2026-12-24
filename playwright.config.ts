@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const port = Number(process.env.PLAYWRIGHT_PORT ?? 3001);
+const port = Number(process.env.PLAYWRIGHT_PORT ?? 3005);
 const fixtureMode = process.env.SHIFTBY_TEST_FIXTURE === "1";
 const paginationMode = process.env.SHIFTBY_TEST_PAGINATION === "1";
 
@@ -17,7 +17,7 @@ export default defineConfig({
   webServer: {
     command: `npm run dev -- --hostname 127.0.0.1 --port ${port}`,
     url: `http://127.0.0.1:${port}`,
-    reuseExistingServer: !process.env.PLAYWRIGHT_PORT,
+    reuseExistingServer: false,
     env: fixtureMode ? {
       SHIFTBY_TEST_RESOURCES_DIRECTORY: `${process.cwd()}/tests/fixtures/resources`,
       SHIFTBY_TEST_TAXONOMY_FILE: `${process.cwd()}/tests/fixtures/article-labels.json`

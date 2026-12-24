@@ -10,19 +10,20 @@ export const siteTitle = "ShiftBy";
 export const siteTagline = "Execution changes. Understanding preserves confidence.";
 
 export const siteDescription =
-  "ShiftBy is an executive advisory practice focused on preserving understanding, accountability, and confidence as execution becomes distributed across people, systems, suppliers, automation, and AI.";
+  "ShiftBy helps enterprises preserve, develop and apply organizational understanding through enterprise knowledge architecture, AI solution design and Governance by Design.";
 
 export const primaryNavLinks: RouteDefinition[] = [
   { href: "/capabilities", label: "Capabilities", status: "live" },
   { href: "/services", label: "Services", status: "live" },
-  { href: "/resources", label: "Resources", status: "live" },
-  { href: "/perspective", label: "Perspective", status: "live" },
+  { href: "/#governance", label: "Governance", status: "preview" },
+  { href: "/#business-value", label: "Business Value", status: "preview" },
+  { href: "/resources", label: "Insights", status: "live" },
   { href: "/about", label: "About", status: "live" }
 ];
 
 export const contactCta: RouteDefinition = {
   href: "/contact",
-  label: "Start a conversation",
+  label: "Let's Talk",
   status: "live",
   isAction: true
 };
