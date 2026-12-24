@@ -69,23 +69,28 @@ export default function HomePage() {
       </section>
 
       <section aria-labelledby="value-title" className={`${styles.section} ${styles.value}`} id="business-value">
-        <div className={styles.valueVisual}>
-          <KnowledgeIllustration variant="reuse" />
-        </div>
         <div className={styles.sectionCopy}>
-          <p className={styles.eyebrow}>Business value &amp; opportunity</p>
-          <h2 className={styles.heading} id="value-title">Make more of the knowledge you already have.</h2>
-          <p className={styles.lead}>Reuse prior work. Explore new questions. Keep evidence and responsibilities visible.</p>
+          <p className={styles.eyebrow}>The business opportunity</p>
+          <h2 className={styles.heading} id="value-title">Preserve existing value. Develop further value.</h2>
+          <p className={styles.lead}>Build on applicable prior work, reduce unnecessary reconstruction, support better-informed decisions and explore new opportunities.</p>
           <p className={styles.bodyCopy}>
-            A scientist can revisit earlier formulation research when exploring a new product question. Retained evidence can inform the next investigation; the scientist still determines whether it applies and what further testing is needed.
+            Potential business contributions, not guaranteed outcomes.
           </p>
-          <ul className={styles.outcomes} aria-label="Potential outcomes">
-            <li>Reuse prior research</li>
-            <li>Reduce unnecessary reconstruction</li>
-            <li>Support dependable decisions</li>
-            <li>Discover further opportunities</li>
-          </ul>
-          <Link className={styles.textAction} href="/#capabilities">Explore how capabilities support this work <span aria-hidden="true">→</span></Link>
+        </div>
+        <div className={styles.valueVisual}>
+          <picture>
+            <source media="(min-width: 1024px)" srcSet="/images/shiftby-viewport03-desktop.svg" />
+            <Image
+              alt="Research, operations and decisions represent prior enterprise investment. Where supported and applicable, relevant knowledge and context can help people reuse prior work, reduce unnecessary reconstruction, support better-informed decisions and explore new opportunities. These are potential contributions, not guarantees."
+              className={styles.valueIllustration}
+              decoding="async"
+              height={330}
+              loading="lazy"
+              src="/images/shiftby-viewport03-mobile.svg"
+              unoptimized
+              width={350}
+            />
+          </picture>
         </div>
       </section>
 

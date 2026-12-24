@@ -102,6 +102,12 @@
   min-width: 0;
 }
 
+.valueIllustration {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .heading {
   margin: 0;
   color: var(--color-ink);
@@ -534,6 +540,19 @@
     line-height: 1.5;
   }
 
+  .value {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    gap: 1.5rem;
+    padding: 2rem 1.25rem 2.5rem;
+  }
+
+  .valueVisual {
+    width: 100%;
+    max-width: none;
+    justify-self: center;
+  }
+
   .challengeVisual {
     width: 100%;
     max-width: none;
@@ -573,6 +592,11 @@
   }
 
   .challenge {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+  }
+
+  .value {
     width: 100vw;
     margin-inline: calc(50% - 50vw);
   }
