@@ -98,7 +98,7 @@ test.describe("homepage story and responsive navigation", () => {
     }
     await expect(page.locator("svg.knowledge-illustration title")).toHaveCount(5);
     await expect(page.locator("svg.knowledge-illustration[aria-hidden='true']")).toHaveCount(0);
-    await expect(page.getByRole("img", { name: /Research, operations and decisions represent prior enterprise investment/ })).toBeVisible();
+    await expect(page.getByRole("img", { name: /Research, operations and decisions represent years of enterprise investment/ })).toBeVisible();
     await expect(page.getByText("The enterprise reality", { exact: true })).toBeVisible();
     await expect(page.getByText("Knowledge exists. Understanding is scattered.", { exact: true })).toHaveCount(0);
   });

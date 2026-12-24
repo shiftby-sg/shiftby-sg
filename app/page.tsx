@@ -55,10 +55,10 @@ export default function HomePage() {
           <picture>
             <source media="(min-width: 1024px)" srcSet="/images/shiftby-viewport02-desktop.svg" />
             <Image
-              alt="Research, operations and decisions represent prior enterprise investment. Fragmented context can leave people reconstructing context while AI agents need relevant context, creating repeated effort, decision risk and unexplored opportunities."
+              alt="Research, operations and decisions represent years of enterprise investment. When relevant understanding is fragmented, people may need to recover context and AI agents also need relevant context for their assigned work. Inadequate context can contribute to repeated effort, decision risk and missed opportunities."
               className={styles.challengeIllustration}
               decoding="async"
-              height={326}
+              height={330}
               loading="lazy"
               src="/images/shiftby-viewport02-mobile.svg"
               unoptimized
