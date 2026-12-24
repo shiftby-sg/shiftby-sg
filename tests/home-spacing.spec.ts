@@ -10,7 +10,7 @@ test.describe("homepage story and responsive navigation", () => {
     await expect(page.getByText("Execution changes. Understanding preserves confidence.", { exact: true }).first()).toBeVisible();
 
     const headings = [
-      "Knowledge exists. Understanding is scattered.",
+      "An existing knowledge problem. A new urgency.",
       "Make more of the knowledge you already have.",
       "Three capabilities. One enterprise outcome.",
       "Design for opportunity. Build in responsibility.",
@@ -82,7 +82,7 @@ test.describe("homepage story and responsive navigation", () => {
     }
 
     const illustrations = page.locator("svg.knowledge-illustration");
-    await expect(illustrations).toHaveCount(6);
+    await expect(illustrations).toHaveCount(5);
     const accessibility = await illustrations.evaluateAll((items) => items.map((svg) => ({
       role: svg.getAttribute("role"),
       labelledBy: svg.getAttribute("aria-labelledby"),
@@ -96,8 +96,11 @@ test.describe("homepage story and responsive navigation", () => {
       expect(item.description).toBeTruthy();
       expect(item.title).not.toBe(item.description);
     }
-    await expect(page.locator("svg.knowledge-illustration title")).toHaveCount(6);
+    await expect(page.locator("svg.knowledge-illustration title")).toHaveCount(5);
     await expect(page.locator("svg.knowledge-illustration[aria-hidden='true']")).toHaveCount(0);
+    await expect(page.getByRole("img", { name: /Research, operations and decisions represent prior enterprise investment/ })).toBeVisible();
+    await expect(page.getByText("The enterprise reality", { exact: true })).toBeVisible();
+    await expect(page.getByText("Knowledge exists. Understanding is scattered.", { exact: true })).toHaveCount(0);
   });
 
   test("moves focus into the mobile navigation and keeps it contained", async ({ page }) => {

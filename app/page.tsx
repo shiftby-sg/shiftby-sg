@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 
 import { pageMetadataEntries } from "@/content/discoverability";
@@ -44,14 +45,26 @@ export default function HomePage() {
 
       <section aria-labelledby="challenge-title" className={`${styles.section} ${styles.challenge}`} id="enterprise-challenge">
         <div className={styles.sectionCopy}>
-          <p className={styles.eyebrow}>The enterprise challenge</p>
-          <h2 className={styles.heading} id="challenge-title">Knowledge exists. Understanding is scattered.</h2>
+          <p className={styles.eyebrow}>The enterprise reality</p>
+          <h2 className={styles.heading} id="challenge-title">An existing knowledge problem. A new urgency.</h2>
           <p className={styles.lead}>
-            Across systems, teams and partners, people rebuild context for the next task — and may miss opportunities hidden in prior work.
+            Enterprises invest years in developing knowledge. As AI joins people in business execution, fragmented understanding can lead to repeated work, poorly informed decisions and missed opportunities.
           </p>
         </div>
         <div className={styles.challengeVisual}>
-          <KnowledgeIllustration variant="fragmented" />
+          <picture>
+            <source media="(min-width: 1024px)" srcSet="/images/shiftby-viewport02-desktop.svg" />
+            <Image
+              alt="Research, operations and decisions represent prior enterprise investment. Fragmented context can leave people reconstructing context while AI agents need relevant context, creating repeated effort, decision risk and unexplored opportunities."
+              className={styles.challengeIllustration}
+              decoding="async"
+              height={326}
+              loading="lazy"
+              src="/images/shiftby-viewport02-mobile.svg"
+              unoptimized
+              width={350}
+            />
+          </picture>
         </div>
       </section>
 

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 326" width="350" height="326" role="img" aria-labelledby="title desc">
+  <title id="title">Enterprise knowledge and fragmented understanding</title>
+  <desc id="desc">Research, operations and decisions represent prior enterprise investment. When relevant context is fragmented, people and AI agents may need to reconstruct it. Potential consequences include repeated effort, decision risk and unexplored opportunities.</desc>
+  <style>
+    text{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;fill:#24263b;text-anchor:middle} .heading{font-size:14px;font-weight:650}.label{font-size:12px;font-weight:600}.small{font-size:11px}.doc{fill:#f5f3fb;stroke:#7368b8;stroke-width:1.4}.ink{fill:none;stroke:#7368b8;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.link{fill:none;stroke:#8b90a4;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}.uncertain{stroke-dasharray:4 4}.risk{fill:#faf5ed;stroke:#b58a50;stroke-width:1.2}.riskline{fill:none;stroke:#b58a50;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+  <text class="heading" x="175" y="17">Years of enterprise investment</text>
+  <g transform="translate(0 0)">
+    <rect class="doc" x="43" y="29" width="54" height="43" rx="4"/><path class="ink" d="M53 40h34m-34 9h34m-34 9h23"/><text class="label" x="70" y="89">Research</text>
+    <rect class="doc" x="148" y="29" width="54" height="43" rx="4"/><path class="ink" d="M158 40h34m-34 9h34m-34 9h23"/><text class="label" x="175" y="89">Operations</text>
+    <rect class="doc" x="253" y="29" width="54" height="43" rx="4"/><path class="ink" d="M263 40h34m-34 9h34m-34 9h23"/><text class="label" x="280" y="89">Decisions</text>
+  </g>
+  <path class="link uncertain" d="M70 97v11h105m0-11v24m105-24v11H175"/>
+  <rect class="risk" x="59" y="121" width="232" height="32" rx="6"/><text class="heading" x="175" y="141">Fragmented understanding</text>
+  <path class="link uncertain" d="M175 153v13H87v12m88-12h88v12"/>
+    <g><circle class="ink" cx="87" cy="187" r="8"/><path class="ink" d="M71 210v-4q16-18 32 0v4"/><text class="label" x="87" y="227">People</text><text class="small" x="87" y="242">Reconstruct context</text></g>
+  <g><rect class="doc" x="249" y="178" width="28" height="28" rx="6"/><path class="ink" d="M263 178v-6m-6 27h12"/><circle cx="257" cy="189" r="2" fill="#7368b8"/><circle cx="269" cy="189" r="2" fill="#7368b8"/><text class="label" x="263" y="227">AI agents</text><text class="small" x="263" y="242">Need relevant context</text></g>
+  <path class="riskline" d="M87 249v9h176v-9M175 258v9"/>
+  <text class="small" x="175" y="279">Potential business consequences</text>
+  <g><rect class="risk" x="3" y="288" width="110" height="35" rx="5"/><text class="label" x="58" y="302">Repeated<tspan x="58" dy="13">effort</tspan></text></g>
+  <g><rect class="risk" x="120" y="288" width="110" height="35" rx="5"/><text class="label" x="175" y="309">Decision risk</text></g>
+  <g><rect class="risk" x="237" y="288" width="110" height="35" rx="5"/><text class="label" x="292" y="302">Unexplored<tspan x="292" dy="13">opportunities</tspan></text></g>
+</svg>
