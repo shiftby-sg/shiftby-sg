@@ -12,7 +12,7 @@ test.describe("homepage story and responsive navigation", () => {
     const headings = [
       "An existing knowledge problem. A new urgency.",
       "Preserve existing value. Develop further value.",
-      "Three capabilities. One enterprise outcome.",
+      "Sustain understanding as execution changes.",
       "Design for opportunity. Build in responsibility.",
       "Architecture advisory for your business requirement.",
       "We use the knowledge architecture we advise on.",
@@ -82,7 +82,7 @@ test.describe("homepage story and responsive navigation", () => {
     }
 
     const illustrations = page.locator("svg.knowledge-illustration");
-    await expect(illustrations).toHaveCount(4);
+    await expect(illustrations).toHaveCount(3);
     const accessibility = await illustrations.evaluateAll((items) => items.map((svg) => ({
       role: svg.getAttribute("role"),
       labelledBy: svg.getAttribute("aria-labelledby"),
@@ -96,13 +96,22 @@ test.describe("homepage story and responsive navigation", () => {
       expect(item.description).toBeTruthy();
       expect(item.title).not.toBe(item.description);
     }
-    await expect(page.locator("svg.knowledge-illustration title")).toHaveCount(4);
+    await expect(page.locator("svg.knowledge-illustration title")).toHaveCount(3);
     await expect(page.locator("svg.knowledge-illustration[aria-hidden='true']")).toHaveCount(0);
     await expect(page.getByRole("img", { name: /Research, operations and decisions represent years of enterprise investment/ })).toBeVisible();
     await expect(page.getByRole("img", { name: /Research, operations and decisions represent prior enterprise investment/ })).toBeVisible();
     await expect(page.getByText("The enterprise reality", { exact: true })).toBeVisible();
     await expect(page.getByText("The business opportunity", { exact: true })).toBeVisible();
     await expect(page.getByText("Potential business contributions, not guaranteed outcomes.", { exact: true })).toBeVisible();
+    const capabilities = page.locator("#capabilities");
+    await expect(capabilities.getByText("Our approach", { exact: true })).toBeVisible();
+    await expect(capabilities.getByText("Three complementary organizational capabilities help enterprises preserve understanding, establish boundaries for AI work and sustain accountability.", { exact: true })).toBeVisible();
+    await expect(capabilities.getByRole("link", { name: "Explore our capabilities" })).toHaveAttribute("href", "/capabilities");
+    await expect(capabilities.getByRole("img", { name: /Three complementary organizational capabilities support Enterprise Understanding/ })).toBeVisible();
+    await expect(capabilities.getByText("Organizational capabilities", { exact: true })).toHaveCount(0);
+    await expect(capabilities.getByText("Three capabilities. One enterprise outcome.", { exact: true })).toHaveCount(0);
+    await expect(capabilities.locator(".capability")).toHaveCount(0);
+    await expect(capabilities.locator("svg.knowledge-illustration")).toHaveCount(0);
     await expect(page.getByText(/earlier formulation research/i)).toHaveCount(0);
     await expect(page.getByRole("link", { name: /Explore how capabilities support this work/ })).toHaveCount(0);
     await expect(page.getByText("Knowledge exists. Understanding is scattered.", { exact: true })).toHaveCount(0);

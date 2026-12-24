@@ -211,11 +211,32 @@
   max-width: 48rem;
 }
 
-.capabilities > svg {
-  grid-column: 1 / -1;
-  width: min(100%, 48rem);
-  justify-self: center;
-  margin-top: -1rem;
+.capabilities > .sectionCopy {
+  grid-column: 1;
+  grid-row: 1;
+  max-width: 43rem;
+}
+
+.capabilities > .capabilitiesVisual {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 0;
+  align-self: center;
+}
+
+.capabilitiesIllustration {
+  display: block;
+  width: min(100%, 40rem);
+  height: auto;
+  margin-inline: auto;
+}
+
+.capabilities > .textAction {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: start;
+  align-self: start;
+  margin-top: -3rem;
 }
 
 .capabilityList {
@@ -256,7 +277,6 @@
   font-size: 0.97rem;
 }
 
-.capabilities > .textAction,
 .services > .textAction {
   justify-self: start;
   margin-top: 0.25rem;
@@ -566,7 +586,19 @@
     grid-template-columns: 1fr;
   }
 
-  .capabilities > svg {
+  .capabilities > .sectionCopy,
+  .capabilities > .capabilitiesVisual {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .capabilities > .sectionCopy {
+    max-width: 43rem;
+  }
+
+  .capabilities > .textAction {
+    grid-column: 1;
+    grid-row: 3;
     margin-top: 0;
   }
 

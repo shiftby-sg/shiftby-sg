@@ -96,19 +96,28 @@ export default function HomePage() {
 
       <section aria-labelledby="capabilities-title" className={`${styles.section} ${styles.capabilities}`} id="capabilities">
         <div className={styles.sectionCopy}>
-          <p className={styles.eyebrow}>Organizational capabilities</p>
-          <h2 className={styles.heading} id="capabilities-title">Three capabilities. One enterprise outcome.</h2>
+          <p className={styles.eyebrow}>Our approach</p>
+          <h2 className={styles.heading} id="capabilities-title">Sustain understanding as execution changes.</h2>
           <p className={styles.lead}>
-            Enterprise Understanding depends on continuity of understanding, appropriate AI boundaries and accountable human responsibility.
+            Three complementary organizational capabilities help enterprises preserve understanding, establish boundaries for AI work and sustain accountability.
           </p>
         </div>
-        <KnowledgeIllustration variant="capabilities" />
-        <div className={styles.capabilityList}>
-          <Capability href="/capabilities/organizational-memory" title="Organizational Memory" summary="Retain context." />
-          <Capability href="/capabilities/bounded-ai" title="Bounded AI" summary="Bound AI work." />
-          <Capability href="/capabilities/human-ai-accountability" title="Human–AI Accountability" summary="Retain human authority." />
+        <div className={styles.capabilitiesVisual}>
+          <picture>
+            <source media="(min-width: 1024px)" srcSet="/images/shiftby-viewport04-desktop.svg" />
+            <Image
+              alt="Three complementary organizational capabilities support Enterprise Understanding through change: Organizational Memory maintains continuity, Bounded AI aims to reduce drift, and Human–AI Accountability sustains responsibility and authority."
+              className={styles.capabilitiesIllustration}
+              decoding="async"
+              height={310}
+              loading="lazy"
+              src="/images/shiftby-viewport04-mobile.svg"
+              unoptimized
+              width={350}
+            />
+          </picture>
         </div>
-        <Link className={styles.textAction} href="/capabilities">Explore the capabilities <span aria-hidden="true">→</span></Link>
+        <Link className={styles.textAction} href="/capabilities">Explore our capabilities <span aria-hidden="true">→</span></Link>
       </section>
 
       <section aria-labelledby="governance-title" className={`${styles.section} ${styles.governance}`} id="governance">
@@ -177,10 +186,6 @@ export default function HomePage() {
       </section>
     </div>
   );
-}
-
-function Capability({ href, title, summary }: { href: string; title: string; summary: string }) {
-  return <article className={styles.capability}><h3><Link href={href}>{title}</Link></h3><p>{summary}</p></article>;
 }
 
 function Service({ title, description }: { title: string; description: string }) {
