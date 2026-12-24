@@ -1,0 +1,41 @@
+{
+  "route": "/",
+  "captured": "2026-12-24",
+  "assetRevalidation": {
+    "viewport04DesktopSha1": "a0f895ac1b729ab9f54f28effe44027261d93fec",
+    "viewport04MobileSha1": "aa83513b8bea99320390cc2f39f4a0aada813f50",
+    "viewport03DesktopSha256": "ae5a8f83081c2619b162d34254b5a56814bf9c994f4f5014a5a3dec1a2b9e7eb",
+    "viewport03MobileSha256": "268200f88a1470356c7db37d7372419caeaee82d1b35a7ae5235f220fac9f10b",
+    "viewport03ChangedFromPrevious": true,
+    "viewport04ChangedFromPrevious": true
+  },
+  "viewports": {
+    "1280x800": { "headerHeight": 73, "sections": { "enterpriseChallenge": [40, 801, 1200, 790.34], "businessValue": [60, 1591.34, 1160, 788.34], "capabilities": [60, 2379.69, 1160, 749.09], "governance": [40, 3128.78, 1200, 661.97] }, "documentWidth": 1280, "overflow": false },
+    "1440x900": { "headerHeight": 73, "sections": { "enterpriseChallenge": [120, 809, 1200, 811.03], "businessValue": [140, 1620.03, 1160, 809.03], "capabilities": [140, 2429.06, 1160, 770.14], "governance": [120, 3199.2, 1200, 694.27] }, "documentWidth": 1440, "overflow": false },
+    "1920x1080": { "headerHeight": 73, "sections": { "enterpriseChallenge": [360, 809, 1200, 806.08], "businessValue": [380, 1615.08, 1160, 804.08], "capabilities": [380, 2419.16, 1160, 765.53], "governance": [360, 3184.69, 1200, 700.95] }, "documentWidth": 1920, "overflow": false },
+    "320x844": { "headerHeight": 73, "sections": { "enterpriseChallenge": [0, 777.56, 320, 655.08], "businessValue": [0, 1432.64, 320, 670.16], "capabilities": [0, 2102.8, 320, 656.39], "governance": [34, 2759.19, 252, 774.39] }, "illustrationWidths": { "enterpriseChallenge": 280, "businessValue": 280, "capabilities": 280 }, "gutter": 20, "documentWidth": 320, "overflow": false },
+    "375x667": { "headerHeight": 73, "sections": { "enterpriseChallenge": [0, 748.75, 375, 648.13], "businessValue": [0, 1396.88, 375, 690.33], "capabilities": [0, 2087.2, 375, 648], "governance": [38, 2735.2, 299, 725.09] }, "illustrationWidths": { "enterpriseChallenge": 335, "businessValue": 335, "capabilities": 335 }, "gutter": 20, "documentWidth": 375, "overflow": false },
+    "390x844": { "headerHeight": 73, "sections": { "enterpriseChallenge": [0, 758.39, 390, 665.06], "businessValue": [0, 1423.45, 390, 705.48], "capabilities": [0, 2128.94, 390, 662.3], "governance": [38, 2791.23, 314, 736.23] }, "illustrationWidths": { "enterpriseChallenge": 350, "businessValue": 350, "capabilities": 350 }, "gutter": 20, "documentWidth": 390, "overflow": false },
+    "440x956": { "headerHeight": 73, "sections": { "enterpriseChallenge": [0, 772.95, 440, 690.05], "businessValue": [0, 1463, 440, 735.45], "capabilities": [0, 2198.45, 440, 685.86], "governance": [38, 2884.31, 364, 780.75] }, "illustrationWidths": { "enterpriseChallenge": 400, "businessValue": 400, "capabilities": 396 }, "gutter": 22, "documentWidth": 440, "overflow": false },
+    "768x1024": { "headerHeight": 73, "sections": { "enterpriseChallenge": [30.72, 919.63, 706.55, 919.09], "businessValue": [50.72, 1838.72, 666.55, 934.73], "capabilities": [50.72, 2773.45, 666.55, 464.09], "governance": [30.72, 3237.55, 706.55, 850.89] }, "documentWidth": 768, "overflow": false }
+  },
+  "performanceColdLoads": {
+    "deployment": "local development server at http://127.0.0.1:3000 (same target for all three runs; not compared directly with shared preview)",
+    "browser": "Lighthouse 13.8.0 / headless Chromium",
+    "settings": "performance category only, default Lighthouse throttling, identical cold-load command and flags",
+    "runs": [
+      { "score": 74, "lcpMs": 1280.4162, "cls": 0, "tbtMs": 1486, "fcpMs": 1280.4162 },
+      { "score": 84, "lcpMs": 1055.744, "cls": 0, "tbtMs": 640, "fcpMs": 1055.744 },
+      { "score": 82, "lcpMs": 1055.0152, "cls": 0, "tbtMs": 721, "fcpMs": 1055.0152 }
+    ],
+    "median": { "score": 82, "lcpMs": 1055.744, "cls": 0, "tbtMs": 721, "fcpMs": 1055.744 },
+    "ranges": { "score": [74, 84], "lcpMs": [1055.0152, 1280.4162], "tbtMs": [640, 1486] },
+    "interpretation": "The 74–84 score and 640–1486ms TBT spread shows run-to-run lab variability. This does not establish a regression against the earlier shared-preview score of 100 because the deployment and environment differ."
+  },
+  "notes": [
+    "Consecutive section gaps were 0px at all measured sizes; transitions are content-driven with adjacent section borders/padding.",
+    "Viewport 04 mobile CTA-to-illustration gap measured 24px at 320/390/440.",
+    "At 768px the shared tablet breakpoint remains two-column for Viewport 04 while using the mobile SVG source; CUA review found readable labels and a natural transition, with no demonstrated usability defect.",
+    "The revised V04 asset removes the branching spine and renders equal-status capability rows with a neutral complementary-contributions label."
+  ]
+}

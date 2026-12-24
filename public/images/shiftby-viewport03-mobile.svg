@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="350" height="330" viewBox="0 0 350 330" role="img" aria-labelledby="title desc">
 <title id="title">Preserve existing value. Develop further value.</title>
-<desc id="desc">Research, operations and decisions represent prior enterprise investment. Where relevant knowledge and context are supported and applicable, they can help people reuse prior work, reduce unnecessary reconstruction, support informed decisions and explore further questions and opportunities. These are potential contributions, not guaranteed outcomes; review, testing and new evidence remain necessary where applicable.</desc>
+<desc id="desc">Research, operations and decisions represent prior enterprise investment. Where relevant knowledge and context are supported and applicable, they can help people reuse prior work, reduce unnecessary reconstruction, support informed decisions and explore further questions and opportunities. Dotted branches indicate potential contributions, not guaranteed outcomes; review, testing and new evidence remain necessary where applicable.</desc>
 <style>
 text{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;fill:#252638;text-anchor:middle}
 .heading{font-size:13px;font-weight:700}.label{font-size:12px;font-weight:650}.small{font-size:11.5px;font-weight:400}
@@ -12,7 +12,7 @@ text{font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,san
 <rect x="38" y="118" width="274" height="48" rx="6" class="doc"/>
 <text x="175" y="137" class="heading">Relevant knowledge and context</text>
 <text x="175" y="153" class="small">Where supported and applicable</text>
-<path d="M175 166 V181 H87 V194 M175 181 H263 V194" class="link"/>
+<path d="M175 166 V173 M175 186 V189 H87 V194 M175 189 H263 V194" fill="none" stroke="#786bb7" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="0.8 3.6"/><text x="175" y="183" style="font-size:10.5px;font-weight:600;fill:#6556a5">Potential contributions</text>
 <rect x="5" y="194" width="164" height="131" rx="7" class="reuse"/>
 <rect x="181" y="194" width="164" height="131" rx="7" class="discover"/>
 <text x="87" y="212" class="label">Preserve existing value</text>
