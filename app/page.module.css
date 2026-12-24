@@ -571,6 +571,13 @@
     padding: 2rem 1.25rem 2.5rem;
   }
 
+  .capabilities {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    gap: 1.5rem;
+    padding: 2rem clamp(1.25rem, 5vw, 1.5rem) 2.5rem;
+  }
+
   .valueVisual {
     width: 100%;
     max-width: none;
@@ -625,6 +632,12 @@
 @media (max-width: 360px) {
   .section {
     width: min(100% - 2rem, 78rem);
+  }
+
+  .capabilities {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    padding-inline: 1.25rem;
   }
 
   .challenge {
