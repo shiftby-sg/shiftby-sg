@@ -371,6 +371,23 @@
   stroke-width: 2;
 }
 
+.home :global(.knowledge-illustration .capability-label),
+.home :global(.knowledge-illustration .output-label) {
+  fill: var(--color-ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.home :global(.knowledge-illustration .capability-detail) {
+  font-size: 17px;
+}
+
+.home :global(.knowledge-illustration .governance-icon) {
+  fill: var(--color-accent);
+  font-size: 30px;
+  font-weight: 700;
+}
+
 @media (min-width: 1200px) {
   .heroVisual {
     transform: scale(1.06);

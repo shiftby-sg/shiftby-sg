@@ -1,60 +1,48 @@
 type Variant = "hero" | "fragmented" | "reuse" | "capabilities" | "governance" | "practice";
 
-const descriptions: Record<Variant, string> = {
-  hero: "Enterprise records retain their context and can support reuse and further discovery.",
-  fragmented: "Records are held across systems, teams and partners, making context harder to reconstruct.",
-  reuse: "Earlier formulation research informs a new question while a scientist evaluates its relevance.",
-  capabilities: "Three complementary organizational capabilities support Enterprise Understanding.",
-  governance: "Knowledge, AI work and human decisions remain connected to evidence, quality and authority.",
-  practice: "A qualified knowledge object can inform distinct editorial work and scoped exploration."
+type IllustrationCopy = { title: string; description: string };
+
+const copy: Record<Variant, IllustrationCopy> = {
+  hero: { title: "Enterprise records retain context", description: "Existing enterprise records retain meaning, support responsible reuse and open further questions." },
+  fragmented: { title: "Understanding is distributed", description: "Systems, teams and partners hold different pieces of context, so the next task begins with reconstruction." },
+  reuse: { title: "Prior research informs a new investigation", description: "Earlier formulation research informs a new product question while a scientist evaluates applicability and testing needs." },
+  capabilities: { title: "Three organizational capabilities", description: "Organizational Memory, Bounded AI and Human–AI Accountability work together to support Enterprise Understanding." },
+  governance: { title: "Governance connects evidence, AI work and human decisions", description: "Evidence and quality inform AI work while legitimate human authority remains visible in decisions." },
+  practice: { title: "Qualified knowledge supports distinct work", description: "A qualified knowledge foundation supports ContentStudio editorial work and scoped AI conversations." }
 };
 
 export function KnowledgeIllustration({ variant }: { variant: Variant }) {
-  const title = descriptions[variant];
+  const { title, description } = copy[variant];
+  const titleId = `illustration-${variant}-title`;
+  const descriptionId = `illustration-${variant}-description`;
   return (
-    <svg className={`knowledge-illustration knowledge-illustration--${variant}`} viewBox="0 0 560 360" role="img" aria-labelledby={`illustration-${variant}-title illustration-${variant}-description`} xmlns="http://www.w3.org/2000/svg">
-      <title id={`illustration-${variant}-title`}>{title}</title>
-      <desc id={`illustration-${variant}-description`}>{title}</desc>
-      <defs>
-        <linearGradient id={`context-${variant}`} x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0" stopColor="var(--color-accent-soft)" />
-          <stop offset="1" stopColor="#fff" />
-        </linearGradient>
-      </defs>
-      <g className="illustration-lines" fill="none" stroke="var(--color-line)" strokeWidth="2">
-        <path d="M112 178 C170 178 172 178 221 178" />
-        <path d="M337 178 C386 178 385 104 443 104" />
-        <path d="M337 178 C386 178 385 252 443 252" />
-      </g>
-      <g className="record-stack">
-        <rect x="40" y="100" width="112" height="142" rx="18" fill="#fff" stroke="var(--color-line)" strokeWidth="2" />
-        <rect x="54" y="115" width="112" height="142" rx="18" fill="#fff" stroke="var(--color-line)" strokeWidth="2" />
-        <rect x="68" y="130" width="112" height="142" rx="18" fill="var(--color-surface-strong)" stroke="var(--color-accent)" strokeWidth="2" />
-        <path d="M87 158h48M87 174h62M87 190h42" stroke="var(--color-ink-soft)" strokeWidth="5" strokeLinecap="round" />
-        <circle cx="94" cy="222" r="8" fill="var(--color-accent)" />
-        <path d="M110 222h34" stroke="var(--color-accent)" strokeWidth="3" strokeLinecap="round" />
-        <text x="16" y="305">Research + decisions</text>
-      </g>
-      <g className="context-object">
-        <rect x="210" y="111" width="138" height="134" rx="28" fill={`url(#context-${variant})`} stroke="var(--color-accent)" strokeWidth="2" />
-        <circle cx="279" cy="154" r="19" fill="var(--color-accent-soft)" stroke="var(--color-accent)" strokeWidth="2" />
-        <circle cx="279" cy="154" r="5" fill="var(--color-accent)" />
-        <path d="M249 190h60M259 207h40" stroke="var(--color-ink-muted)" strokeWidth="5" strokeLinecap="round" />
-        <text x="210" y="277">Meaning + context</text>
-      </g>
-      <g className="opportunity-node">
-        <circle cx="455" cy="104" r="35" fill="#fff" stroke="var(--color-accent)" strokeWidth="2" />
-        <path d="M444 105h22M455 94v22" stroke="var(--color-accent)" strokeWidth="3" strokeLinecap="round" />
-        <text x="409" y="158">Reuse</text>
-        <circle cx="455" cy="252" r="35" fill="#fff" stroke="var(--color-line)" strokeWidth="2" />
-        <path d="M440 260l11-18 8 12 11-18" fill="none" stroke="var(--color-accent)" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-        <text x="385" y="307">{variant === "reuse" ? "Evaluate + test" : "Further questions"}</text>
-      </g>
-      {variant === "fragmented" ? <g className="fragment-tags"><rect x="18" y="35" width="98" height="32" rx="16" /><rect x="229" y="35" width="82" height="32" rx="16" /><rect x="429" y="35" width="98" height="32" rx="16" /><text x="34" y="56">Systems</text><text x="245" y="56">Teams</text><text x="445" y="56">Partners</text></g> : null}
-      {variant === "reuse" ? <g className="scientist"><circle cx="455" cy="241" r="6" fill="var(--color-accent)" /><path d="M440 265c2-11 8-16 15-16s13 5 15 16" fill="none" stroke="var(--color-accent)" strokeWidth="3" strokeLinecap="round" /></g> : null}
-      {variant === "capabilities" ? <g className="capability-points"><circle cx="235" cy="82" r="9" /><circle cx="279" cy="72" r="9" /><circle cx="323" cy="82" r="9" /></g> : null}
-      {variant === "governance" ? <g className="governance-points"><circle cx="279" cy="88" r="13" /><path d="M279 101v25M251 126h56" stroke="var(--color-accent)" strokeWidth="2" /></g> : null}
-      {variant === "practice" ? <g className="practice-label"><rect x="211" y="90" width="138" height="22" rx="11" fill="var(--color-accent-soft)" /><text x="235" y="106">Qualified knowledge</text></g> : null}
+    <svg aria-labelledby={`${titleId} ${descriptionId}`} className={`knowledge-illustration knowledge-illustration--${variant}`} role="img" viewBox="0 0 560 360" xmlns="http://www.w3.org/2000/svg">
+      <title id={titleId}>{title}</title><desc id={descriptionId}>{description}</desc>
+      {variant === "hero" ? <HeroVisual /> : null}
+      {variant === "fragmented" ? <FragmentedVisual /> : null}
+      {variant === "reuse" ? <ReuseVisual /> : null}
+      {variant === "capabilities" ? <CapabilitiesVisual /> : null}
+      {variant === "governance" ? <GovernanceVisual /> : null}
+      {variant === "practice" ? <PracticeVisual /> : null}
     </svg>
   );
 }
+
+function HeroVisual() { return <><path d="M160 180H222M340 180C390 180 388 105 444 105M340 180C390 180 388 255 444 255" fill="none" stroke="var(--color-line)" strokeWidth="2" /><RecordCard x={48} y={112} label="Existing records" /><ContextCard x={222} y={112} label="Retained meaning" /><OpportunityNode x={456} label="Reuse" /><OpportunityNode x={456} label="Further questions" muted /></>; }
+
+function FragmentedVisual() { return <><g className="fragment-tags"><rect fill="var(--color-accent-soft)" height="34" rx="17" width="104" x="24" y="28" /><rect fill="var(--color-accent-soft)" height="34" rx="17" width="104" x="228" y="28" /><rect fill="var(--color-accent-soft)" height="34" rx="17" width="104" x="432" y="28" /><text x="43" y="50">Systems</text><text x="249" y="50">Teams</text><text x="449" y="50">Partners</text></g><g fill="none" stroke="var(--color-line)" strokeDasharray="7 7" strokeWidth="2"><path d="M76 150C126 185 166 205 226 216" /><path d="M280 150V216" /><path d="M484 150C434 185 394 205 334 216" /></g><SourceCard x={20} y={102} label="Record" /><SourceCard x={224} y={102} label="Decision" /><SourceCard x={428} y={102} label="System" /><rect fill="var(--color-surface-strong)" height="92" rx="22" stroke="var(--color-accent)" strokeWidth="2" width="170" x="195" y="216" /><path d="M222 248h42M222 266h86" stroke="var(--color-ink-soft)" strokeLinecap="round" strokeWidth="5" /><text x="213" y="294">Context to rebuild</text></>; }
+
+function ReuseVisual() { return <><RecordCard x={28} y={112} label="Earlier research" /><path d="M168 182H244" fill="none" markerEnd="url(#reuse-arrow)" stroke="var(--color-accent)" strokeWidth="3" /><defs><marker id="reuse-arrow" markerHeight="7" markerWidth="7" orient="auto" refX="6" refY="3.5"><path d="M0 0L7 3.5L0 7z" fill="var(--color-accent)" /></marker></defs><circle cx="300" cy="180" fill="var(--color-accent-soft)" r="58" stroke="var(--color-accent)" strokeWidth="2" /><circle cx="300" cy="180" fill="none" r="22" stroke="var(--color-accent)" strokeWidth="5" /><path d="M316 196l24 24" stroke="var(--color-accent)" strokeLinecap="round" strokeWidth="6" /><text textAnchor="middle" x="300" y="274">Evaluate relevance</text><rect fill="#fff" height="120" rx="20" stroke="var(--color-line)" strokeWidth="2" width="126" x="408" y="116" /><path d="M432 150h64M432 168h42" stroke="var(--color-ink-soft)" strokeLinecap="round" strokeWidth="5" /><circle cx="434" cy="204" fill="var(--color-accent)" r="8" /><path d="M452 204h48" stroke="var(--color-accent)" strokeWidth="3" /><text textAnchor="middle" x="471" y="274">New investigation</text></>; }
+
+function CapabilitiesVisual() { const cards: Array<[number, string[], string[]]> = [[42, ["Organizational", "Memory"], ["Retain context."]], [204, ["Bounded AI"], ["Bound AI work."]], [366, ["Human–AI", "Accountability"], ["Retain human", "authority."]]]; return <><path d="M82 88V130M280 88V130M478 88V130" stroke="var(--color-accent)" strokeWidth="2" />{cards.map(([x, title, detail]) => <g key={title.join("-")}><circle cx={x + 56} cy="72" fill="var(--color-accent)" r="12" /><rect fill="var(--color-surface-strong)" height="146" rx="18" stroke="var(--color-accent)" strokeWidth="2" width="150" x={x} y="130" /><text className="capability-label" x={x + 15} y="168">{title.map((line, index) => <tspan key={line} x={x + 15} dy={index === 0 ? 0 : 18}>{line}</tspan>)}</text><path d={`M${x + 15} 204h92`} stroke="var(--color-ink-soft)" strokeWidth="4" /><text className="capability-detail" x={x + 15} y="238">{detail.map((line, index) => <tspan key={line} x={x + 15} dy={index === 0 ? 0 : 18}>{line}</tspan>)}</text></g>)}<text x="165" y="320">One Enterprise Understanding outcome</text></>; }
+
+function GovernanceVisual() { return <><path d="M74 180H484" stroke="var(--color-line)" strokeWidth="2" /><GovernanceNode x={92} label="Evidence" icon="▤" /><GovernanceNode x={280} label="AI work" icon="◇" /><GovernanceNode x={468} label="Human decisions" icon="✓" /><path d="M92 252V294M280 252V294M468 252V294" stroke="var(--color-accent)" strokeWidth="2" /><text x="42" y="328">Visible responsibility across the work</text></>; }
+
+function PracticeVisual() { return <><rect fill="var(--color-accent-soft)" height="62" rx="31" stroke="var(--color-accent)" strokeWidth="2" width="212" x="174" y="42" /><text className="practice-label" x="220" y="79">Qualified knowledge</text><path d="M280 104V160M280 160C230 190 172 206 110 226M280 160C330 190 388 206 450 226" fill="none" stroke="var(--color-line)" strokeWidth="2" /><OutputCard x={22} label="ContentStudio" detail="Editorial work" /><OutputCard x={366} label="Scoped AI" detail="Further questions" /><circle cx="280" cy="180" fill="#fff" r="23" stroke="var(--color-accent)" strokeWidth="2" /><path d="M268 180h24M280 168v24" stroke="var(--color-accent)" strokeWidth="3" /><text x="206" y="328">One foundation, distinct uses</text></>; }
+
+function RecordCard({ x, y, label }: { x: number; y: number; label: string }) { return <g><rect fill="#fff" height="142" rx="18" stroke="var(--color-line)" strokeWidth="2" width="112" x={x} y={y} /><path d={`M${x + 20} ${y + 44}h52M${x + 20} ${y + 62}h66M${x + 20} ${y + 80}h42`} stroke="var(--color-ink-soft)" strokeLinecap="round" strokeWidth="5" /><circle cx={x + 27} cy={y + 112} fill="var(--color-accent)" r="8" /><path d={`M${x + 43} ${y + 112}h34`} stroke="var(--color-accent)" strokeWidth="3" /><text x={x - 10} y={y + 178}>{label}</text></g>; }
+function SourceCard({ x, y, label }: { x: number; y: number; label: string }) { return <g><rect fill="#fff" height="110" rx="16" stroke="var(--color-line)" strokeWidth="2" width="104" x={x} y={y} /><path d={`M${x + 18} ${y + 34}h58M${x + 18} ${y + 52}h42M${x + 18} ${y + 70}h55`} stroke="var(--color-ink-soft)" strokeLinecap="round" strokeWidth="4" /><text x={x + 14} y={y + 145}>{label}</text></g>; }
+function ContextCard({ x, y, label }: { x: number; y: number; label: string }) { return <g><rect fill="var(--color-accent-soft)" height="136" rx="24" stroke="var(--color-accent)" strokeWidth="2" width="118" x={x} y={y} /><circle cx={x + 59} cy={y + 43} fill="#fff" r="17" stroke="var(--color-accent)" strokeWidth="2" /><circle cx={x + 59} cy={y + 43} fill="var(--color-accent)" r="5" /><path d={`M${x + 30} ${y + 82}h58M${x + 40} ${y + 100}h38`} stroke="var(--color-ink-muted)" strokeLinecap="round" strokeWidth="5" /><text x={x - 8} y={y + 170}>{label}</text></g>; }
+function OpportunityNode({ x, label, muted = false }: { x: number; label: string; muted?: boolean }) { const top = label === "Reuse"; return <g><circle cx={x} cy={top ? 105 : 255} fill="#fff" r="35" stroke={muted ? "var(--color-line)" : "var(--color-accent)"} strokeWidth="2" /><path d={top ? `M${x - 11} 105h22M${x} 94v22` : `M${x - 15} 263l11-18 8 12 11-18`} fill="none" stroke="var(--color-accent)" strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" /><text textAnchor="middle" x={x} y={top ? 159 : 314}>{label}</text></g>; }
+function GovernanceNode({ x, label, icon }: { x: number; label: string; icon: string }) { return <g><circle cx={x} cy="180" fill="var(--color-accent-soft)" r="52" stroke="var(--color-accent)" strokeWidth="2" /><text className="governance-icon" textAnchor="middle" x={x} y="194">{icon}</text><text textAnchor="middle" x={x} y="260">{label}</text></g>; }
+function OutputCard({ x, label, detail }: { x: number; label: string; detail: string }) { return <g><rect fill="#fff" height="94" rx="18" stroke="var(--color-line)" strokeWidth="2" width="172" x={x} y="226" /><text className="output-label" x={x + 18} y="260">{label}</text><text x={x + 18} y="288">{detail}</text></g>; }

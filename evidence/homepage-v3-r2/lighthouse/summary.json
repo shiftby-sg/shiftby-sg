@@ -1,0 +1,103 @@
+{
+  "environment": {
+    "server": "next start",
+    "url": "http://127.0.0.1:3405/",
+    "browser": "Chromium headless",
+    "lighthouseVersion": "13.8.0",
+    "runsPerProfile": 3
+  },
+  "runs": [
+    {
+      "file": "desktop-1.json",
+      "lighthouseVersion": "13.8.0",
+      "fetchTime": "2026-12-24T13:14:11.816Z",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": 283.1699,
+      "cls": 0,
+      "fcp": 283.1699
+    },
+    {
+      "file": "desktop-2.json",
+      "lighthouseVersion": "13.8.0",
+      "fetchTime": "2026-12-24T13:14:17.446Z",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": 283.2934,
+      "cls": 0,
+      "fcp": 283.2934
+    },
+    {
+      "file": "desktop-3.json",
+      "lighthouseVersion": "13.8.0",
+      "fetchTime": "2026-12-24T13:14:23.203Z",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": 282.6063,
+      "cls": 0,
+      "fcp": 282.6063
+    },
+    {
+      "file": "mobile-1.json",
+      "lighthouseVersion": "13.8.0",
+      "fetchTime": "2026-12-24T13:13:55.296Z",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": 1053.7824,
+      "cls": 0,
+      "fcp": 1053.7824
+    },
+    {
+      "file": "mobile-2.json",
+      "lighthouseVersion": "13.8.0",
+      "fetchTime": "2026-12-24T13:14:00.808Z",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": 1053.4776,
+      "cls": 0,
+      "fcp": 1053.4776
+    },
+    {
+      "file": "mobile-3.json",
+      "lighthouseVersion": "13.8.0",
+      "fetchTime": "2026-12-24T13:14:06.297Z",
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": 1053.9359,
+      "cls": 0,
+      "fcp": 1053.9359
+    }
+  ],
+  "median": {
+    "mobile": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": 1053.7824,
+      "cls": 0,
+      "fcp": 1053.7824
+    },
+    "desktop": {
+      "performance": 100,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcp": 283.1699,
+      "cls": 0,
+      "fcp": 283.1699
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "generatedAt": "2026-12-24T13:14:53.792Z",
+  "items": [
+    {
+      "file": "components/home/knowledge-illustration.tsx",
+      "bytes": 9899
+    },
+    {
+      "file": "app/page.module.css",
+      "bytes": 10141
+    },
+    {
+      "file": "app/opengraph-image.tsx",
+      "bytes": 1482
+    },
+    {
+      "file": "lib/metadata.ts",
+      "bytes": 2458
+    },
+    {
+      "file": "lib/structured-data.ts",
+      "bytes": 2391
+    },
+    {
+      "file": "components/global-header.tsx",
+      "bytes": 5470
+    },
+    {
+      "file": "tests/home-spacing.spec.ts",
+      "bytes": 7556
+    },
+    {
+      "file": "evidence/homepage-v3-r2/screenshots/home-1440x900.png",
+      "bytes": 1349583
+    },
+    {
+      "file": "evidence/homepage-v3-r2/screenshots/home-1920x1080.png",
+      "bytes": 1429861
+    },
+    {
+      "file": "evidence/homepage-v3-r2/screenshots/home-320x844.png",
+      "bytes": 789180
+    },
+    {
+      "file": "evidence/homepage-v3-r2/screenshots/home-375x667.png",
+      "bytes": 828437
+    },
+    {
+      "file": "evidence/homepage-v3-r2/screenshots/home-390x844.png",
+      "bytes": 832667
+    },
+    {
+      "file": "evidence/homepage-v3-r2/screenshots/home-440x956.png",
+      "bytes": 879738
+    },
+    {
+      "file": "evidence/homepage-v3-r2/screenshots/home-768x1024.png",
+      "bytes": 1043953
+    },
+    {
+      "file": "evidence/homepage-v3-r2/screenshots/mobile-navigation-open.png",
+      "bytes": 31324
+    },
+    {
+      "file": "evidence/homepage-v3-r2/lighthouse/desktop-1.json",
+      "bytes": 760229
+    },
+    {
+      "file": "evidence/homepage-v3-r2/lighthouse/desktop-2.json",
+      "bytes": 760263
+    },
+    {
+      "file": "evidence/homepage-v3-r2/lighthouse/desktop-3.json",
+      "bytes": 760291
+    },
+    {
+      "file": "evidence/homepage-v3-r2/lighthouse/mobile-1.json",
+      "bytes": 706335
+    },
+    {
+      "file": "evidence/homepage-v3-r2/lighthouse/mobile-2.json",
+      "bytes": 705648
+    },
+    {
+      "file": "evidence/homepage-v3-r2/lighthouse/mobile-3.json",
+      "bytes": 705843
+    },
+    {
+      "file": "evidence/homepage-v3-r2/lighthouse/summary.json",
+      "bytes": 1602
+    }
+  ]
+}

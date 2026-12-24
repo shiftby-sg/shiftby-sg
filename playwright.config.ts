@@ -28,6 +28,14 @@ export default defineConfig({
     {
       name: "chromium",
       use: { ...devices["Desktop Chrome"] }
+    },
+    {
+      name: "webkit",
+      use: { ...devices["Desktop Safari"] }
+    },
+    {
+      name: "firefox",
+      use: { ...devices["Desktop Firefox"] }
     }
   ]
 });

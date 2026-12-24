@@ -20,6 +20,7 @@ export function GlobalHeader() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuToggle = useRef<HTMLButtonElement>(null);
+  const mobileNav = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setIsMenuOpen(false);
@@ -27,10 +28,27 @@ export function GlobalHeader() {
 
   useEffect(() => {
     if (!isMenuOpen) return;
+    const drawer = mobileNav.current;
+    const getFocusable = () => Array.from(drawer?.querySelectorAll<HTMLElement>('a, button, [tabindex]:not([tabindex="-1"])') ?? []);
+    getFocusable()[0]?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setIsMenuOpen(false);
         menuToggle.current?.focus();
+        return;
+      }
+      if (event.key === "Tab") {
+        const focusable = getFocusable();
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
     document.addEventListener("keydown", onKeyDown);
@@ -83,7 +101,7 @@ export function GlobalHeader() {
       </div>
 
       {isMenuOpen ? (
-        <nav aria-label="Mobile Navigation" className={styles.mobileDrawer} id="mobile-navigation">
+        <nav ref={mobileNav} aria-label="Mobile Navigation" className={styles.mobileDrawer} id="mobile-navigation">
           <div className={styles.mobileCapabilityGroup}>
             <Link aria-current={pathname.startsWith("/capabilities") ? "page" : undefined} className={styles.mobileNavLink} href="/capabilities" onClick={() => setIsMenuOpen(false)}>Capabilities</Link>
             <div className={styles.mobileCapabilityLinks}>

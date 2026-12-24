@@ -61,4 +61,78 @@ test.describe("homepage story and responsive navigation", () => {
     await expect(page.getByText("7 structured, fixed-boundary services")).toHaveCount(0);
     await expect(page.getByText("Within 48 hours")).toHaveCount(0);
   });
+
+  test("keeps claims and illustration accessibility aligned", async ({ page }) => {
+    await page.goto("/");
+    const body = await page.locator("body").innerText();
+    const html = await page.content();
+    const metadata = await page.locator("head").evaluate((head) => Array.from(head.querySelectorAll("meta, link, title")).map((node) => node.outerHTML).join("\n"));
+    const schema = await page.locator('script[type="application/ld+json"]').textContent();
+    const publicSurfaces = `${body}\n${html}\n${metadata}\n${schema ?? ""}`.toLowerCase();
+    for (const retiredClaim of [
+      "models cannot drift",
+      "eliminate hallucination",
+      "guaranteed legitimate authority",
+      "AI cannot infer what humans lost",
+      "30-minute diagnostic",
+      "Within 48 hours",
+      "seven standalone services"
+    ]) {
+      expect(publicSurfaces).not.toContain(retiredClaim.toLowerCase());
+    }
+
+    const illustrations = page.locator("svg.knowledge-illustration");
+    await expect(illustrations).toHaveCount(6);
+    const accessibility = await illustrations.evaluateAll((items) => items.map((svg) => ({
+      role: svg.getAttribute("role"),
+      labelledBy: svg.getAttribute("aria-labelledby"),
+      title: svg.querySelector("title")?.textContent,
+      description: svg.querySelector("desc")?.textContent
+    })));
+    for (const item of accessibility) {
+      expect(item.role).toBe("img");
+      expect(item.labelledBy).toBeTruthy();
+      expect(item.title).toBeTruthy();
+      expect(item.description).toBeTruthy();
+      expect(item.title).not.toBe(item.description);
+    }
+    await expect(page.locator("svg.knowledge-illustration title")).toHaveCount(6);
+    await expect(page.locator("svg.knowledge-illustration[aria-hidden='true']")).toHaveCount(0);
+  });
+
+  test("moves focus into the mobile navigation and keeps it contained", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await page.getByRole("button", { name: "Open navigation menu" }).click();
+    const mobileNav = page.getByRole("navigation", { name: "Mobile Navigation" });
+    await expect(mobileNav.getByRole("link", { name: "Capabilities" })).toBeFocused();
+    await page.keyboard.press("Shift+Tab");
+    await expect(mobileNav.getByRole("link", { name: "Let's Talk" })).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeFocused();
+  });
+
+  test("publishes the approved metadata and three-service schema", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /https:\/\/shiftby\.sg\/?$/);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /opengraph-image/);
+    const schema = await page.locator('script[type="application/ld+json"]').textContent();
+    const parsed = JSON.parse(schema ?? "{}");
+    const serviceNames = parsed["@graph"].filter((item: { [key: string]: unknown }) => item["@type"] === "Service").map((item: { name: string }) => item.name);
+    expect(serviceNames).toEqual([
+      "Enterprise Knowledge & Context Architecture",
+      "AI & Agentic Solution Architecture",
+      "AI Governance & Quality Architecture"
+    ]);
+  });
+
+  test("keeps local and preview surfaces out of search indexing", async ({ page, request }) => {
+    await page.goto("/");
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    const robots = await request.get("/robots.txt");
+    expect(robots.ok()).toBeTruthy();
+    const robotsText = await robots.text();
+    expect(robotsText).toContain("Disallow: /");
+    expect(robotsText).not.toContain("Sitemap:");
+  });
 });
