@@ -122,20 +122,22 @@ export default function HomePage() {
 
       <section aria-labelledby="governance-title" className={`${styles.section} ${styles.governance}`} id="governance">
         <div className={styles.sectionCopy}>
-          <p className={styles.eyebrow}>Governance by Design</p>
-          <h2 className={styles.heading} id="governance-title">Design for business value. Build in responsibility.</h2>
+          <p className={styles.eyebrow}>Capabilities in Practice</p>
+          <h2 className={styles.heading} id="governance-title">Beyond retrieval and generation.</h2>
+          <h3 className={styles.governanceSubheading}>Governance by Design</h3>
           <p className={styles.lead}>
-            Consider business purpose, knowledge, AI work and technology responsibilities together from the beginning.
+            Qualified knowledge, bounded AI execution and accountable decisions.
           </p>
         </div>
         <picture className={styles.governanceVisual}>
-          <source media="(min-width: 901px)" srcSet="/images/shiftby-viewport05-desktop.svg" />
+          <source media="(max-width: 359px)" srcSet="/images/shiftby-viewport05-capabilities-narrow-v2.svg" />
+          <source media="(min-width: 901px)" srcSet="/images/shiftby-viewport05-capabilities-desktop-v2.svg" />
           <img
-            alt="Governance throughout design considers business purpose and authority, knowledge and evidence, application and AI responsibilities and boundaries, and secure technology operations. Risk, compliance and assurance cut across all four architectural responsibilities."
+            alt="Capabilities in practice: Organizational Memory develops qualified knowledge, Bounded AI manages bounded execution and Human–AI Accountability supports accountable decisions, with Governance by Design as the supporting architectural principle."
             className={styles.governanceIllustration}
-            height={340}
+            height={304}
             loading="lazy"
-            src="/images/shiftby-viewport05-mobile.svg"
+            src="/images/shiftby-viewport05-capabilities-mobile-v2.svg"
             width={350}
           />
         </picture>

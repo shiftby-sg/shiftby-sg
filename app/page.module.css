@@ -301,6 +301,13 @@
   height: auto;
 }
 
+.governanceSubheading {
+  margin: 1.5rem 0 0;
+  color: var(--color-ink);
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  line-height: 1.25;
+}
+
 .serviceEntries {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

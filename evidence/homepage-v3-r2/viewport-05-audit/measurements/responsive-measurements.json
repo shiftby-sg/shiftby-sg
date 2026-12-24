@@ -2,16 +2,19 @@
   "route": "/",
   "section": "#governance",
   "copy": {
-    "eyebrow": "Governance by Design",
-    "heading": "Design for business value. Build in responsibility.",
-    "supporting": "Consider business purpose, knowledge, AI work and technology responsibilities together from the beginning.",
+    "eyebrow": "Capabilities in Practice",
+    "heading": "Beyond retrieval and generation.",
+    "subheading": "Governance by Design",
+    "supporting": "Qualified knowledge, bounded AI execution and accountable decisions.",
     "cta": null
   },
   "checks": [
-    { "viewport": "320x844", "sectionWidth": 320, "imageWidth": 280, "imageHeight": 272, "asset": "mobile", "overflow": false },
-    { "viewport": "390x844", "sectionWidth": 390, "imageWidth": 350, "imageHeight": 340, "asset": "mobile", "overflow": false },
-    { "viewport": "440x956", "sectionWidth": 440, "imageWidth": 400, "imageHeight": 388.5625, "asset": "mobile", "overflow": false },
-    { "viewport": "768x1024", "sectionWidth": 706.546875, "imageWidth": 640, "imageHeight": 621.703125, "asset": "mobile", "overflow": false },
-    { "viewport": "1440x900", "sectionWidth": 1200, "imageWidth": 508.546875, "imageHeight": 494.234375, "asset": "desktop", "overflow": false }
+    { "viewport": "320x844", "sectionWidth": 320, "imageWidth": 280, "imageHeight": 340, "asset": "narrow-v2", "overflow": false },
+    { "viewport": "375x844", "sectionWidth": 375, "imageWidth": 335, "imageHeight": 290.96875, "asset": "mobile-v2", "overflow": false },
+    { "viewport": "390x844", "sectionWidth": 390, "imageWidth": 350, "imageHeight": 304, "asset": "mobile-v2", "overflow": false },
+    { "viewport": "440x956", "sectionWidth": 440, "imageWidth": 400, "imageHeight": 347.421875, "asset": "mobile-v2", "overflow": false },
+    { "viewport": "768x1024", "sectionWidth": 706.546875, "imageWidth": 640, "imageHeight": 555.875, "asset": "mobile-v2", "overflow": false },
+    { "viewport": "1440x900", "sectionWidth": 1200, "imageWidth": 508.546875, "imageHeight": 441.796875, "asset": "desktop-v2", "overflow": false },
+    { "viewport": "1920x1080", "sectionWidth": 1200, "imageWidth": 504, "imageHeight": 437.84375, "asset": "desktop-v2", "overflow": false }
   ]
 }

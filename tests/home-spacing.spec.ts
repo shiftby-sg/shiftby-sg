@@ -13,7 +13,7 @@ test.describe("homepage story and responsive navigation", () => {
       "An existing knowledge problem. A new urgency.",
       "Preserve existing value. Develop further value.",
       "Sustain understanding as execution changes.",
-      "Design for business value. Build in responsibility.",
+      "Beyond retrieval and generation.",
       "Architecture advisory for your business requirement.",
       "We use the knowledge architecture we advise on.",
       "Start with your business requirement."
@@ -104,10 +104,11 @@ test.describe("homepage story and responsive navigation", () => {
     await expect(page.getByText("The business opportunity", { exact: true })).toBeVisible();
     await expect(page.getByText("Potential business contributions, not guaranteed outcomes.", { exact: true })).toBeVisible();
     const governance = page.locator("#governance");
-    await expect(governance.getByText("Governance by Design", { exact: true })).toBeVisible();
-    await expect(governance.getByRole("heading", { name: "Design for business value. Build in responsibility." })).toBeVisible();
-    await expect(governance.getByText("Consider business purpose, knowledge, AI work and technology responsibilities together from the beginning.", { exact: true })).toBeVisible();
-    await expect(governance.getByRole("img", { name: /Risk, compliance and assurance cut across all four architectural responsibilities/ })).toBeVisible();
+    await expect(governance.getByText("Capabilities in Practice", { exact: true })).toBeVisible();
+    await expect(governance.getByRole("heading", { name: "Beyond retrieval and generation." })).toBeVisible();
+    await expect(governance.getByRole("heading", { level: 3, name: "Governance by Design" })).toBeVisible();
+    await expect(governance.getByText("Qualified knowledge, bounded AI execution and accountable decisions.", { exact: true })).toBeVisible();
+    await expect(governance.getByRole("img", { name: /Capabilities in practice: Organizational Memory develops qualified knowledge/ })).toBeVisible();
     await expect(governance.getByRole("link")).toHaveCount(0);
     const capabilities = page.locator("#capabilities");
     await expect(capabilities.getByText("Our approach", { exact: true })).toBeVisible();
