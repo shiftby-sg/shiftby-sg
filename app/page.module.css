@@ -517,13 +517,26 @@
   }
 
   .challenge {
-    gap: 1.25rem;
-    padding-block: 3.25rem 3.5rem;
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    gap: 1.5rem;
+    padding-block: 2rem 2.5rem;
+  }
+
+  .challenge .heading {
+    font-size: clamp(1.875rem, 8vw, 2rem);
+    line-height: 1.16;
+  }
+
+  .challenge .lead {
+    margin-top: 1rem;
+    font-size: 1rem;
+    line-height: 1.5;
   }
 
   .challengeVisual {
     width: 100%;
-    max-width: 22rem;
+    max-width: none;
   }
 
   .outcomes {
@@ -557,6 +570,11 @@
 @media (max-width: 360px) {
   .section {
     width: min(100% - 2rem, 78rem);
+  }
+
+  .challenge {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
   }
 
   .heroTitle {
