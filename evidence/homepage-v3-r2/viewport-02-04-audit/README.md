@@ -16,7 +16,7 @@ The latest Space pages were readable through the connected Space source:
 
 ## Executive recommendation
 
-**OWNER REVIEW REQUIRED** before treating the three-view narrative as fully accepted against Storyboard R3.2. The copy discrepancy is closed as a reference-precedence issue. V03-01 is materially remediated by the verified conditional-v3 assets; V04-02 remains open only for owner confirmation that the equal-status rows and collective outcome are not read as sequence or hierarchy.
+**CONSOLIDATED BUSINESS NARRATIVE ACCEPTED** for Viewports 02–04, subject to the separate Lighthouse performance issue below. Founder approval closes the remaining V03-01 and V04-02 semantic findings. No further visual or editorial changes are authorized.
 
 These are bounded editorial/semantic issues, not a production outage. The implementation is otherwise suitable for a focused copy/visual clarification pass.
 
@@ -36,7 +36,7 @@ At desktop and mobile the DOM order is copy then illustration, the section trans
 |---|---|---|---|---|
 | “An existing knowledge problem. A new urgency.” plus the paragraph about enterprise investment, AI participation and possible repeated work, poorly informed decisions and missed opportunities | 02 | SB-DOC-002, SB-DOC-009, SB-BV-001–005, SB-BV-024–027 | “can lead to”; no prevalence, metric or guarantee | Aligned. The SVG labels Research, Operations and Decisions as investment; People and AI agents are participants needing context, not causes. |
 | “Preserve existing value. Develop further value.” plus “Potential business contributions, not guaranteed outcomes.” | 03 | SB-BV-005–009, SB-BV-024–027, SB-OM-001 | “Where supported and applicable”; “potential contributions, not guarantees” | Substantively aligned. The qualifier and conditional dotted branches are visible in both HTML and SVG. |
-| “Sustain understanding as execution changes.” and the three-capability paragraph | 04 | SB-DOC-003–006, SB-DOC-005, SB-OM-001, SB-BAI-001, SB-HAI-001 | “complementary” is present in copy and alt text | **Aligned:** the later R3.2 Viewport 04 section specifies this copy. Revised geometry reduces hierarchy risk; outcome placement remains under review (Issue V04-02). |
+| “Sustain understanding as execution changes.” and the three-capability paragraph | 04 | SB-DOC-003–006, SB-DOC-005, SB-OM-001, SB-BAI-001, SB-HAI-001 | “complementary” is present in copy and alt text | **Aligned and accepted:** the later R3.2 Viewport 04 section specifies this copy. Founder review accepts the equal-status rows and collective outcome. |
 
 ## Findings by severity
 
@@ -54,7 +54,7 @@ At desktop and mobile the DOM order is copy then illustration, the section trans
 
 **Residual risk:** The Enterprise Understanding outcome box now appears below the capability rows. That is acceptable only if rendered review reads it as a collective outcome rather than a sequence.
 
-**Disposition:** Partially resolved; keep open until the final rendered interpretation is accepted.
+**Disposition:** **Closed by founder approval.** The rendered equal-status rows and “Complementary contributions” relationship are accepted as non-hierarchical and non-sequential.
 
 ### Medium — V03-01: solid connectors may imply automatic transformation
 
@@ -62,7 +62,7 @@ At desktop and mobile the DOM order is copy then illustration, the section trans
 
 **Risk:** The visual may be read as an automatic pipeline from records to outcomes, while SB-BV-005–009 require supported relationships, current applicability, evidence, testing and legitimate decisions.
 
-**Disposition:** **Resolved pending final audit sign-off.** The conditional connector and qualification are now present in the production-named assets and rendered at mobile, tablet and desktop widths.
+**Disposition:** **Closed by founder approval.** The conditional connector and qualification are present in the production-named assets and rendered at mobile, tablet and desktop widths.
 
 ### Low — AUD-01: development toolbar is visible in CUA screenshots
 
@@ -119,12 +119,16 @@ See `measurements/responsive-measurements.json` and `screenshots/`.
 - Axe at 390×844, 768×1024 and 1440×900: no violations; the same two broader-page incomplete heuristics remain (`aria-prohibited-attr`, `color-contrast`).
 - Three identical cold-load Lighthouse runs against the same local target produced performance scores 74, 84 and 82; median 82 (range 74–84), median LCP 1.06s, median TBT 721ms (range 640–1486ms), and CLS 0 in all runs. The spread explains why one local run reported 82; it is lab variability, not a direct comparison with the earlier shared-preview score of 100.
 
+### Outstanding technical issue — Lighthouse performance
+
+The three comparable local cold-load samples produced a median performance score of 82, with a 74–84 range and TBT ranging from 640ms to 1486ms. This remains a separate technical investigation item. It does not reopen the accepted business narrative or authorize further visual/editorial changes.
+
 ## Limitations
 
 - Lighthouse could not be used against the bare preview hostname because Vercel returned its login surface; the shared preview URL was used instead. The shared preview’s intentional noindex explains the SEO score.
 - No field/CrUX data was available; performance numbers are one lab run on the shared preview, not field evidence.
-- The final V04 visual interpretation still needs owner confirmation. V03-01 has verified rendered remediation.
+- Founder approval has closed the final V04 interpretation and V03-01 remediation findings. Lighthouse performance remains separately outstanding.
 
 ## Acceptance decision
 
-**Owner review required** for strict R3.2 acceptance: confirm the residual V04 interpretation. V03-01 is remediated with verified hashes and rendered dotted connectors. The current build is stable, responsive and accessible; no Viewport 02 change is indicated.
+**Accepted for Viewports 02–04.** V03-01, V04-01 and V04-02 are closed; AUD-01 remains accepted as preview-only. Lighthouse performance remains a separate outstanding technical issue. The approved copy, illustrations, layout and responsive behavior are frozen. No Viewport 05 work or production deployment is included.
