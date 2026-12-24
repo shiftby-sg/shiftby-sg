@@ -123,16 +123,22 @@ export default function HomePage() {
       <section aria-labelledby="governance-title" className={`${styles.section} ${styles.governance}`} id="governance">
         <div className={styles.sectionCopy}>
           <p className={styles.eyebrow}>Governance by Design</p>
-          <h2 className={styles.heading} id="governance-title">Design for opportunity. Build in responsibility.</h2>
+          <h2 className={styles.heading} id="governance-title">Design for business value. Build in responsibility.</h2>
           <p className={styles.lead}>
-            Consider governance from the beginning, so people and AI can work with appropriate knowledge, quality and authority.
+            Consider business purpose, knowledge, AI work and technology responsibilities together from the beginning.
           </p>
-          <Link className={styles.textAction} href="/#services">Explore how ShiftBy can help <span aria-hidden="true">→</span></Link>
         </div>
-        <KnowledgeIllustration variant="governance" />
-        <div className={styles.governanceCues} aria-label="Governance responsibilities">
-          <span>Knowledge</span><span>AI work</span><span>Human decisions</span>
-        </div>
+        <picture className={styles.governanceVisual}>
+          <source media="(min-width: 901px)" srcSet="/images/shiftby-viewport05-desktop.svg" />
+          <img
+            alt="Governance throughout design considers business purpose and authority, knowledge and evidence, application and AI responsibilities and boundaries, and secure technology operations. Risk, compliance and assurance cut across all four architectural responsibilities."
+            className={styles.governanceIllustration}
+            height={340}
+            loading="lazy"
+            src="/images/shiftby-viewport05-mobile.svg"
+            width={350}
+          />
+        </picture>
       </section>
 
       <section aria-labelledby="services-title" className={`${styles.section} ${styles.services}`} id="services">

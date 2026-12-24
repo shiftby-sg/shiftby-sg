@@ -290,14 +290,15 @@
   border-block: 1px solid var(--color-line);
 }
 
-.governanceCues {
-  display: flex;
-  grid-column: 1 / -1;
-  justify-content: center;
-  gap: clamp(1rem, 5vw, 4rem);
-  color: var(--color-ink-muted);
-  font-size: 0.92rem;
-  font-weight: 600;
+.governanceVisual {
+  width: min(100%, 40rem);
+  justify-self: center;
+}
+
+.governanceIllustration {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 .serviceEntries {
@@ -535,8 +536,7 @@
   }
 
   .governance > .sectionCopy,
-  .governance > svg,
-  .governance > .governanceCues {
+  .governance > .governanceVisual {
     min-width: 0;
     grid-column: 1;
   }
@@ -550,6 +550,12 @@
     width: 100vw;
     margin-inline: calc(50% - 50vw);
     gap: 1.5rem;
+    padding-block: 2rem 2.5rem;
+  }
+
+  .governance {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
     padding-block: 2rem 2.5rem;
   }
 
@@ -609,15 +615,6 @@
     margin-top: 0;
   }
 
-  .governanceCues {
-    display: grid;
-    justify-content: start;
-    gap: 0.25rem;
-    grid-column: 1;
-    padding-left: 1rem;
-    border-left: 1px solid var(--color-accent);
-  }
-
   .service {
     padding-inline: 0;
   }
@@ -646,6 +643,11 @@
   }
 
   .value {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+  }
+
+  .governance {
     width: 100vw;
     margin-inline: calc(50% - 50vw);
   }

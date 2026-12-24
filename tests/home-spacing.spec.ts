@@ -13,7 +13,7 @@ test.describe("homepage story and responsive navigation", () => {
       "An existing knowledge problem. A new urgency.",
       "Preserve existing value. Develop further value.",
       "Sustain understanding as execution changes.",
-      "Design for opportunity. Build in responsibility.",
+      "Design for business value. Build in responsibility.",
       "Architecture advisory for your business requirement.",
       "We use the knowledge architecture we advise on.",
       "Start with your business requirement."
@@ -82,7 +82,7 @@ test.describe("homepage story and responsive navigation", () => {
     }
 
     const illustrations = page.locator("svg.knowledge-illustration");
-    await expect(illustrations).toHaveCount(3);
+    await expect(illustrations).toHaveCount(2);
     const accessibility = await illustrations.evaluateAll((items) => items.map((svg) => ({
       role: svg.getAttribute("role"),
       labelledBy: svg.getAttribute("aria-labelledby"),
@@ -96,13 +96,19 @@ test.describe("homepage story and responsive navigation", () => {
       expect(item.description).toBeTruthy();
       expect(item.title).not.toBe(item.description);
     }
-    await expect(page.locator("svg.knowledge-illustration title")).toHaveCount(3);
+    await expect(page.locator("svg.knowledge-illustration title")).toHaveCount(2);
     await expect(page.locator("svg.knowledge-illustration[aria-hidden='true']")).toHaveCount(0);
     await expect(page.getByRole("img", { name: /Research, operations and decisions represent years of enterprise investment/ })).toBeVisible();
     await expect(page.getByRole("img", { name: /Research, operations and decisions represent prior enterprise investment/ })).toBeVisible();
     await expect(page.getByText("The enterprise reality", { exact: true })).toBeVisible();
     await expect(page.getByText("The business opportunity", { exact: true })).toBeVisible();
     await expect(page.getByText("Potential business contributions, not guaranteed outcomes.", { exact: true })).toBeVisible();
+    const governance = page.locator("#governance");
+    await expect(governance.getByText("Governance by Design", { exact: true })).toBeVisible();
+    await expect(governance.getByRole("heading", { name: "Design for business value. Build in responsibility." })).toBeVisible();
+    await expect(governance.getByText("Consider business purpose, knowledge, AI work and technology responsibilities together from the beginning.", { exact: true })).toBeVisible();
+    await expect(governance.getByRole("img", { name: /Risk, compliance and assurance cut across all four architectural responsibilities/ })).toBeVisible();
+    await expect(governance.getByRole("link")).toHaveCount(0);
     const capabilities = page.locator("#capabilities");
     await expect(capabilities.getByText("Our approach", { exact: true })).toBeVisible();
     await expect(capabilities.getByText("Three complementary organizational capabilities help enterprises preserve understanding, establish boundaries for AI work and sustain accountability.", { exact: true })).toBeVisible();
