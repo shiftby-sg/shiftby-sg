@@ -13,87 +13,55 @@
   "checks": [
     {
       "viewport": "320x844",
-      "sectionWidth": 252,
-      "sectionHeight": 916.734375,
-      "imageWidth": 252,
-      "imageHeight": 213.109375,
-      "currentSrc": "http://127.0.0.1:3000/images/shiftby-viewport06-inspiral.svg",
+      "sectionWidth": 320,
+      "sectionHeight": 836.75,
+      "imageWidth": 280,
+      "imageHeight": 236.796875,
+      "copyToCtaGap": 284.796875,
+      "imageToCtaGap": 24,
+      "currentSrc": "",
       "bodyWidth": 320,
       "viewportWidth": 320,
-      "overflow": false,
-      "sections": [
-        "",
-        "enterprise-challenge",
-        "business-value",
-        "capabilities",
-        "governance",
-        "inspiral-in-practice",
-        "services",
-        "engagement"
-      ]
+      "overflow": false
     },
     {
       "viewport": "375x667",
-      "sectionWidth": 299,
-      "sectionHeight": 850.109375,
-      "imageWidth": 299,
-      "imageHeight": 252.859375,
-      "currentSrc": "http://127.0.0.1:3000/images/shiftby-viewport06-inspiral.svg",
+      "sectionWidth": 375,
+      "sectionHeight": 808.5625,
+      "imageWidth": 335,
+      "imageHeight": 283.3125,
+      "copyToCtaGap": 331.3125,
+      "imageToCtaGap": 24,
+      "currentSrc": "",
       "bodyWidth": 375,
       "viewportWidth": 375,
-      "overflow": false,
-      "sections": [
-        "",
-        "enterprise-challenge",
-        "business-value",
-        "capabilities",
-        "governance",
-        "inspiral-in-practice",
-        "services",
-        "engagement"
-      ]
+      "overflow": false
     },
     {
       "viewport": "390x844",
-      "sectionWidth": 314,
-      "sectionHeight": 863.796875,
-      "imageWidth": 314,
-      "imageHeight": 265.546875,
+      "sectionWidth": 390,
+      "sectionHeight": 796.828125,
+      "imageWidth": 350,
+      "imageHeight": 296,
+      "copyToCtaGap": 344,
+      "imageToCtaGap": 24,
       "currentSrc": "http://127.0.0.1:3000/images/shiftby-viewport06-inspiral.svg",
       "bodyWidth": 390,
       "viewportWidth": 390,
-      "overflow": false,
-      "sections": [
-        "",
-        "enterprise-challenge",
-        "business-value",
-        "capabilities",
-        "governance",
-        "inspiral-in-practice",
-        "services",
-        "engagement"
-      ]
+      "overflow": false
     },
     {
       "viewport": "440x956",
-      "sectionWidth": 364,
-      "sectionHeight": 888.921875,
-      "imageWidth": 364,
-      "imageHeight": 307.84375,
+      "sectionWidth": 440,
+      "sectionHeight": 821.015625,
+      "imageWidth": 400,
+      "imageHeight": 338.28125,
+      "copyToCtaGap": 386.28125,
+      "imageToCtaGap": 24,
       "currentSrc": "http://127.0.0.1:3000/images/shiftby-viewport06-inspiral.svg",
       "bodyWidth": 440,
       "viewportWidth": 440,
-      "overflow": false,
-      "sections": [
-        "",
-        "enterprise-challenge",
-        "business-value",
-        "capabilities",
-        "governance",
-        "inspiral-in-practice",
-        "services",
-        "engagement"
-      ]
+      "overflow": false
     },
     {
       "viewport": "768x1024",
@@ -101,62 +69,38 @@
       "sectionHeight": 1008.15625,
       "imageWidth": 608,
       "imageHeight": 514.203125,
-      "currentSrc": "http://127.0.0.1:3000/images/shiftby-viewport06-inspiral.svg",
+      "copyToCtaGap": 578.203125,
+      "imageToCtaGap": 32,
+      "currentSrc": "",
       "bodyWidth": 768,
       "viewportWidth": 768,
-      "overflow": false,
-      "sections": [
-        "",
-        "enterprise-challenge",
-        "business-value",
-        "capabilities",
-        "governance",
-        "inspiral-in-practice",
-        "services",
-        "engagement"
-      ]
+      "overflow": false
     },
     {
       "viewport": "1440x900",
       "sectionWidth": 1160,
-      "sectionHeight": 886.375,
+      "sectionHeight": 803.984375,
       "imageWidth": 550.578125,
       "imageHeight": 465.625,
-      "currentSrc": "http://127.0.0.1:3000/images/shiftby-viewport06-inspiral.svg",
+      "copyToCtaGap": 32,
+      "imageToCtaGap": 18,
+      "currentSrc": "",
       "bodyWidth": 1440,
       "viewportWidth": 1440,
-      "overflow": false,
-      "sections": [
-        "",
-        "enterprise-challenge",
-        "business-value",
-        "capabilities",
-        "governance",
-        "inspiral-in-practice",
-        "services",
-        "engagement"
-      ]
+      "overflow": false
     },
     {
       "viewport": "1920x1080",
       "sectionWidth": 1160,
-      "sectionHeight": 895.984375,
+      "sectionHeight": 803.984375,
       "imageWidth": 545.640625,
       "imageHeight": 461.453125,
+      "copyToCtaGap": 32,
+      "imageToCtaGap": 20.078125,
       "currentSrc": "http://127.0.0.1:3000/images/shiftby-viewport06-inspiral.svg",
       "bodyWidth": 1920,
       "viewportWidth": 1920,
-      "overflow": false,
-      "sections": [
-        "",
-        "enterprise-challenge",
-        "business-value",
-        "capabilities",
-        "governance",
-        "inspiral-in-practice",
-        "services",
-        "engagement"
-      ]
+      "overflow": false
     }
   ]
 }

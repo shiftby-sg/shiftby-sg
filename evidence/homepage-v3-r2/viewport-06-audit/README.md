@@ -5,6 +5,7 @@ Implementation evidence for the Introducing Inspiral homepage section. Viewports
 ## Scope
 
 - Placed Viewport 06 directly after `#governance` and moved the existing Focused Advisory section after it without changing that section's content or styling.
+- Refined only Viewport 06 spacing: the desktop CTA now sits 32px after the final paragraph, and mobile uses a full-width section with 20px gutters, a 24px illustration-to-CTA gap and reduced vertical padding.
 - Replaced the legacy inline Inspiral illustration and ContentStudio-specific CTA with the original locally hosted Inspiral Organizational Memory SVG.
 - Preserved `#inspiral-in-practice` and used the approved live HTML copy and `https://inspiral.dev/` destination.
 - Kept Inspiral framed as ShiftBy's technology backbone and a working architectural reference, not a commercial software product.
@@ -29,7 +30,7 @@ The SVG parses successfully. It contains no scripts, external images, external f
 
 Playwright measured the section at 320×844, 375×667, 390×844, 440×956, 768×1024, 1440×900 and 1920×1080. The local asset was selected at every width, the section sequence was `Viewport 05 → Viewport 06 → Focused Advisory`, and no horizontal overflow occurred. Screenshots in `screenshots/` are captured from the local development build.
 
-At 320px, the source artwork's smaller labels are visible but necessarily compact; no crop, distortion or alternate artwork was introduced. The CTA follows the illustration in document order and continues below the initial viewport where the section's natural content height requires scrolling.
+At 320px, 390px and 440px, the source artwork's smaller labels remain visible and readable at the rendered scale; they are compact at 320px but not clipped. No crop, distortion or alternate artwork was introduced. The CTA follows the illustration in document order and continues below the initial viewport where the section's natural content height requires scrolling.
 
 ## Narrative review
 
