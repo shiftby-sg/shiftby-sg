@@ -190,7 +190,15 @@
   gap: 1.25rem;
   margin-top: 1.5rem;
   padding-top: 1.2rem;
+}
+
+.branch::after {
+  position: absolute;
+  top: 0;
+  left: 0.15rem;
+  right: calc(50% - 0.775rem);
   border-top: 2px solid var(--accent);
+  content: "";
 }
 
 .branch::before {
@@ -408,6 +416,10 @@
   }
 
   .branch::before {
+    display: none;
+  }
+
+  .branch::after {
     display: none;
   }
 

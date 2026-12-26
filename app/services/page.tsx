@@ -31,7 +31,7 @@ const services = [
     legacyIds: ["bounded-ai", "ai-task-agent-workflow-advisory"],
     eyebrow: "HOW DO YOU KEEP AI WORK ON TRACK?",
     title: "AI & Agentic Solution Architecture",
-    summary: "We design how AI agents, business rules, systems and people work together to reduce execution drift and keep AI within its assigned responsibilities.",
+    summary: "We design how AI agents, business rules, systems and people work together to help keep AI work aligned with its intended purpose and assigned responsibilities.",
     example: "Has the applicable policy been confirmed?",
     output: "A solution architecture and workflow design defining agent responsibilities, system integrations, permitted actions, quality checks and human intervention.",
     link: "/capabilities/bounded-ai",
