@@ -68,7 +68,7 @@ export default function HomePage() {
       <section className={styles.hero} aria-labelledby="hero-title">
         <p className={styles.eyebrow}>Enterprise Knowledge &amp; AI Architecture Advisory</p>
         <h1 id="hero-title">Execution changes. <span>Understanding preserves confidence.</span></h1>
-        <p>We help enterprises preserve understanding and build further value from knowledge and AI, with Governance by Design.</p>
+        <p>We help enterprises use knowledge and AI to build further value, with <strong>Governance by Design</strong>.</p>
         <div className={styles.actions}>
           <Link className={styles.button} href="/contact">Discuss your requirement <span aria-hidden="true">↗</span></Link>
           <a href="#enterprise-challenge">Explore our approach <span aria-hidden="true">↓</span></a>
@@ -114,14 +114,14 @@ export default function HomePage() {
             <li><strong>5</strong> Governance perspectives</li>
             <li><strong>9</strong> Internal technical standards</li>
           </ul>
-          <p>ShiftBy has adopted an initial AI governance baseline informed by the NIST AI Risk Management Framework and its Generative AI Profile. Further improvement work remains open.</p>
+          <p>ShiftBy has adopted an initial AI governance baseline informed by the NIST AI Risk Management Framework and its Generative AI Profile. Further improvements remain outstanding.</p>
         </div>
       </section>
 
       <section id="services" aria-labelledby="services-title">
         <p className={styles.eyebrow}>Advisory services</p>
         <h2 id="services-title">Architecture advisory for your business.</h2>
-        <p>Choose one service or combine them around a defined need.</p>
+        <p>Engage us for one service or a combination.</p>
         <ul className={styles.services}>
           <li><h3>Enterprise Knowledge &amp; Context Architecture</h3><p>Make relevant knowledge easier to recover and reuse.</p></li>
           <li><h3>AI &amp; Agentic Solution Architecture</h3><p>Define what AI should do and how its work will be assessed.</p></li>
@@ -134,7 +134,7 @@ export default function HomePage() {
         <div>
           <p className={styles.eyebrow}>In practice</p>
           <h2 id="inspiral-title">How ShiftBy uses Inspiral.</h2>
-          <p>We use Inspiral to qualify knowledge from our own sources.</p>
+          <p><strong>We use Inspiral to qualify knowledge from our own sources.</strong></p>
           <p>AI agents use that knowledge to investigate evidence and explore research questions. ContentStudio uses it to develop and assess source-grounded articles.</p>
         </div>
         <PassageIllustration />
@@ -149,6 +149,7 @@ export default function HomePage() {
           <p className={styles.eyebrow}>Founder-led advisory</p>
           <h2 id="engagement-title">Talk with our founder.</h2>
           <p><strong>Ananda Krishna Marri</strong><br />Founder &amp; Principal Advisor, ShiftBy</p>
+          <p>More than 20 years in technology, including enterprise architecture and technology leadership.</p>
         </div>
         <div className={styles.actions}>
           <Link className={styles.button} href="/contact">Start a conversation <span aria-hidden="true">→</span></Link>

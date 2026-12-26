@@ -20,7 +20,32 @@ export function GlobalHeader() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const menuToggle = useRef<HTMLButtonElement>(null);
+  const capabilityMenu = useRef<HTMLDetailsElement>(null);
   const mobileNav = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const closeOutside = (event: Event) => {
+      const menu = capabilityMenu.current;
+      if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) {
+        menu.open = false;
+      }
+    };
+    const onEscape = (event: KeyboardEvent) => {
+      const menu = capabilityMenu.current;
+      if (event.key === "Escape" && menu?.open) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("keydown", onEscape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+      document.removeEventListener("keydown", onEscape);
+    };
+  }, []);
 
   useEffect(() => {
     setIsMenuOpen(false);
@@ -77,9 +102,13 @@ export function GlobalHeader() {
         </Link>
 
         <nav aria-label="Primary" className={styles.nav}>
-          <details className={styles.capabilityMenu} key={pathname}>
+          <details ref={capabilityMenu} className={styles.capabilityMenu} key={pathname}>
             <summary className={`${styles.navLink} ${pathname.startsWith("/capabilities") || pathname === "/doctrine" ? styles.navLinkActive : ""}`}>Capabilities</summary>
-            <div className={styles.capabilityDropdown}>
+            <div className={styles.capabilityDropdown} onClick={(event) => {
+              if (event.target instanceof Element && event.target.closest("a") && capabilityMenu.current) {
+                capabilityMenu.current.open = false;
+              }
+            }}>
               <Link href="/capabilities">All capabilities</Link>
               {capabilityLinks.map((route) => <Link href={route.href} key={route.href}>{route.label}</Link>)}
             </div>

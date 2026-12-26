@@ -40,6 +40,42 @@ test.describe("homepage story and responsive navigation", () => {
     }
   });
 
+  test("dismisses the desktop disclosure with Escape, pointer and keyboard navigation", async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    const menu = page.locator("header details");
+    const trigger = menu.locator("summary");
+    const link = menu.getByRole("link", { name: "All capabilities" });
+    await trigger.click();
+    await link.focus();
+    await page.keyboard.press("Escape");
+    await expect(link).toBeHidden();
+    await expect(trigger).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(link).toBeVisible();
+    await page.locator("h1").click();
+    await expect(link).toBeHidden();
+    await trigger.click();
+    await page.locator("header").getByRole("link", { name: "Services" }).focus();
+    await expect(link).toBeHidden();
+    await trigger.click();
+    await link.click();
+    await expect(page).toHaveURL(/\/capabilities$/);
+    await expect(link).toBeHidden();
+  });
+
+  test("keeps narrow contact and capability content inside its container", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 740 });
+    for (const route of ["/contact", "/capabilities"]) {
+      await page.goto(route);
+      await page.evaluate(() => document.fonts.ready);
+      for (const selector of ["main", "h1"]) {
+        const overflow = await page.locator(selector).evaluate(el => el.scrollWidth - el.clientWidth);
+        expect(overflow, route + " " + selector).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+
   test("provides the mobile route hierarchy and closes with Escape", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");
@@ -57,8 +93,9 @@ test.describe("homepage story and responsive navigation", () => {
   test("links evidence and services to the content readers expect", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#governance strong")).toHaveText(["3", "5", "9"]);
-    await expect(page.locator("#governance")).toContainText("Further improvement work remains open.");
-    await expect(page.locator("main")).not.toContainText(/73%|under an hour|20 years/i);
+    await expect(page.locator("#governance")).toContainText("Further improvements remain outstanding.");
+    await expect(page.locator("main")).not.toContainText(/73%|under an hour/i);
+    await expect(page.locator("#engagement")).toContainText("More than 20 years in technology, including enterprise architecture and technology leadership.");
     await expect(page.locator("main img, main picture")).toHaveCount(0);
     await expect(page.getByRole("img", { name: /highlighted source passage/ })).toBeVisible();
     await expect(page.locator("main a[href^='/resources/']")).toHaveCount(1);

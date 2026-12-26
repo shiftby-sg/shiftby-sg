@@ -18,6 +18,8 @@
   --contact-body: clamp(17px, 1.35vw, 19px);
   --contact-small: clamp(15px, 1.15vw, 17px);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  overflow-wrap: anywhere;
   color: var(--contact-fg);
 }
 
@@ -414,6 +416,11 @@
 }
 
 @media (max-width: 40rem) {
+  .page {
+    --contact-display: clamp(2.25rem, 11vw, 2.75rem);
+    --contact-gutter: 0px;
+  }
+
   .nextStepList,
   .topicGrid {
     grid-template-columns: 1fr;
