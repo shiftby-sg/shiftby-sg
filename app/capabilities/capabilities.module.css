@@ -15,7 +15,7 @@
 .capabilityNav strong, .capabilityNav small { display: block; }
 .capabilityNav strong { color: var(--ink); font-size: 1.1rem; }
 .capabilityNav small { margin-top: 0.3rem; color: var(--accent); font-size: 1rem; }
-.capability { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); min-height: min(42rem, calc(100svh - 4rem)); padding-block: clamp(4rem, 7vw, 6rem); border-bottom: 1px solid var(--line); scroll-margin-top: 4.5rem; }
+.capability { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); min-height: min(36rem, calc(100svh - 5rem)); padding-block: clamp(4rem, 7vw, 6rem); border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
 .capability h2 { margin-top: 1rem; font-size: clamp(2.4rem, 4.5vw, 4rem); }
 .summary { max-width: 38rem; margin-top: 1.5rem !important; color: var(--muted); font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.55; }
 .detailLink { display: inline-flex; gap: 0.55rem; margin-top: 2.2rem; font-size: 1.1rem; font-weight: 700; text-decoration: none; }
@@ -27,4 +27,4 @@
 .quietLinks { display: flex; gap: 1.5rem; }
 .quietLinks a { font-weight: 700; }
 @media (max-width: 52rem) { .hero, .capability { grid-template-columns: 1fr; } .capabilityNav { border-left: 0; padding-left: 0; } .capability { min-height: 0; } }
-@media (max-width: 32.25rem) { .hero { gap: 2rem; padding-block: 2.5rem 2.75rem; } .hero h1 { font-size: clamp(2.25rem, 10vw, 3.1rem); } .capability { gap: 2rem; padding-block: 3.5rem; scroll-margin-top: 4rem; } .capability h2 { font-size: clamp(2.25rem, 9vw, 3rem); } .summary { margin-top: 1.1rem !important; font-size: 1.08rem; } .detailLink { margin-top: 1.6rem; } .closing { display: block; text-align: center; padding-block: 3.5rem; } .primaryLink { margin-top: 1.5rem; } .quietLinks { justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; gap: 1rem 1.5rem; } }
+@media (max-width: 32.25rem) { .hero { gap: 2rem; padding-block: 2.5rem 2.75rem; } .hero h1 { font-size: clamp(2.25rem, 10vw, 3.1rem); } .capability { gap: 2rem; padding-block: 3.5rem; scroll-margin-top: 1rem; } .capability h2 { font-size: clamp(2.25rem, 9vw, 3rem); } .summary { margin-top: 1.1rem !important; font-size: 1.08rem; } .detailLink { margin-top: 1.6rem; } .closing { display: block; text-align: center; padding-block: 3.5rem; } .primaryLink { margin-top: 1.5rem; } .quietLinks { justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; gap: 1rem 1.5rem; } }
