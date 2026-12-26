@@ -164,6 +164,17 @@ export default function HomePage() {
           <a href="https://inspiral.dev/" target="_blank" rel="noopener noreferrer">Explore Inspiral <span aria-hidden="true">↗</span></a>
           <Link href="/resources/when-ai-enabled-work-goes-wrong-who-can-act-and-on-what-evidence">See a published example <span aria-hidden="true">→</span></Link>
         </div>
+        <div className={styles.practiceMetrics} aria-label="ContentStudio workflow observations">
+          <div className={styles.practiceMetric}>
+            <strong>3m 14s</strong>
+            <p>Median time from Create Asset start to a review-ready Article</p>
+          </div>
+          <div className={styles.practiceMetric}>
+            <strong>73%</strong>
+            <p>Recorded AI token usage for assessment, grounding and correction</p>
+          </div>
+          <p className={styles.practiceMetricNote}>ContentStudio · 15–23 Dec 2026 · 22 review-ready Articles · 4.11 million recorded tokens</p>
+        </div>
       </section>
 
       <section id="engagement" className={styles.founder} aria-labelledby="engagement-title">
