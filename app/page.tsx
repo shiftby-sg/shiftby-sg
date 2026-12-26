@@ -32,7 +32,7 @@ const capabilities = [
 function PassageIllustration() {
   return (
     <figure className={styles.figure}>
-      <svg viewBox="0 0 360 174" role="img" aria-label="Two highlighted source passages from different documents connect to related meanings in one knowledge cluster, which informs part of a published article.">
+      <svg viewBox="0 0 360 174" role="img" aria-label="Highlighted passages from two source documents connect to meanings in one knowledge cluster. The cluster connects to the published article as a whole.">
         <defs>
           <linearGradient id="paper" x2="1" y2="1">
             <stop stopColor="white" /><stop offset="1" stopColor="#efebff" />
@@ -60,8 +60,6 @@ function PassageIllustration() {
           <use href="#sheet" fill="url(#paper)" stroke="#a99af3" />
           <path stroke="#c2b8f6" strokeWidth="3" d="M47 17h61M47 29h61M47 41h42M14 69h96M14 81h96M14 93h85M14 105h96M14 117h96M14 129h54" />
           <path fill="currentColor" d="m14 40 14-25h3l7 25h-6l-2-7H21l-4 7Zm8-10h7l-2-9Z" />
-          <rect x="11" y="48" width="101" height="12" rx="3" fill="#d9ccff" />
-          <path stroke="#7156cb" strokeWidth="2" d="M17 54h83" />
         </g>
         <circle cx="172" cy="93" r="43" fill="url(#paper)" stroke="#c5b8ff" />
         <path d="M155 73 197 93 155 113Z" stroke="#9269ef" strokeWidth="1.6" fill="none" />
@@ -70,7 +68,7 @@ function PassageIllustration() {
           <circle cx="101" cy="55" r="3.2" />
           <circle cx="155" cy="73" r="6" />
         </g>
-        <path d="M80 111 C113 122 124 113 155 113 M197 93 C221 93 220 74 246 74"
+        <path d="M80 111 C113 122 124 113 155 113 M197 93 H224"
           fill="none" stroke="currentColor" strokeWidth="1.7" />
         <g fill="#8954ec">
           <circle cx="155" cy="113" r="6" />
@@ -78,7 +76,7 @@ function PassageIllustration() {
         </g>
         <g fill="currentColor">
           <circle cx="80" cy="111" r="3.2" />
-          <circle cx="246" cy="74" r="3.2" />
+          <circle cx="224" cy="93" r="3.2" />
         </g>
       </svg>
       <figcaption aria-hidden="true"><span>Source passages</span><span>Knowledge cluster</span><span>Published Article</span></figcaption>
