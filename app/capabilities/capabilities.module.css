@@ -3,7 +3,7 @@
 .page :is(h1, h2) { font-family: var(--font-display); letter-spacing: -0.04em; line-height: 1.08; }
 .page a { color: var(--accent); }
 .page a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
-.hero, .capability, .closing { width: min(100%, 78rem); margin-inline: auto; padding-inline: clamp(1.25rem, 3.5vw, 2rem); }
+.hero, .capability, .closing { width: 100%; margin-inline: auto; }
 .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; gap: clamp(2.5rem, 6vw, 6rem); padding-block: clamp(4rem, 7vw, 6rem); border-bottom: 1px solid var(--line); }
 .eyebrow { display: flex; align-items: center; gap: 0.8rem; color: var(--accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; line-height: 1.3; text-transform: uppercase; }
 .eyebrow::after { content: ""; width: 2.3rem; height: 2px; background: currentColor; flex: none; }
@@ -13,18 +13,20 @@
 .capabilityNav a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 1.1rem; }
 .capabilityNav a > span:last-child { font-size: 1.5rem; }
 .capabilityNav strong, .capabilityNav small { display: block; }
-.capabilityNav strong { color: var(--ink); font-size: 1.1rem; }
-.capabilityNav small { margin-top: 0.3rem; color: var(--accent); font-size: 1rem; }
-.capability { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 6vw, 6rem); min-height: min(36rem, calc(100svh - 5rem)); padding-block: clamp(4rem, 7vw, 6rem); border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+.capabilityNav strong { color: var(--accent); font-size: 1.1rem; }
+.capabilityNav small { margin-top: 0.3rem; color: var(--muted); font-size: 1rem; }
+.capability { display: grid; grid-template-areas: "copy example" "link example"; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; column-gap: clamp(2rem, 6vw, 6rem); row-gap: 1.75rem; min-height: calc(100svh - 5rem); padding-block: clamp(4rem, 7vw, 6rem); border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+.capabilityCopy { grid-area: copy; }
 .capability h2 { margin-top: 1rem; font-size: clamp(2.4rem, 4.5vw, 4rem); }
 .summary { max-width: 38rem; margin-top: 1.5rem !important; color: var(--muted); font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.55; }
-.detailLink { display: inline-flex; gap: 0.55rem; margin-top: 2.2rem; font-size: 1.1rem; font-weight: 700; text-decoration: none; }
-.example { padding: clamp(1.5rem, 3vw, 2rem); border-radius: 0.25rem; background: #f3f0ff; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.5; }
+.detailLink { grid-area: link; display: inline-flex; justify-self: start; gap: 0.55rem; font-size: 1.1rem; font-weight: 700; text-decoration: none; }
+.example { grid-area: example; align-self: center; padding: clamp(1.5rem, 3vw, 2rem); border-radius: 0.25rem; background: #f3f0ff; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.5; }
 .exampleTitle { margin-bottom: 0.8rem !important; color: var(--ink); font-weight: 700; }
 .closing { display: flex; align-items: center; gap: 2.5rem; padding-block: clamp(3.5rem, 6vw, 5rem); background: #f3f0ff; }
 .closing h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
-.primaryLink { display: inline-flex; gap: 0.6rem; padding: 0.85rem 1.35rem; border-radius: 0.5rem; background: var(--accent); color: white !important; font-weight: 700; text-decoration: none; white-space: nowrap; }
+.primaryLink { display: inline-flex; justify-content: center; gap: 0.6rem; max-width: 100%; padding: 0.85rem 1.35rem; border-radius: 0.5rem; background: var(--accent); color: white !important; font-weight: 700; text-align: center; text-decoration: none; }
 .quietLinks { display: flex; gap: 1.5rem; }
 .quietLinks a { font-weight: 700; }
-@media (max-width: 52rem) { .hero, .capability { grid-template-columns: 1fr; } .capabilityNav { border-left: 0; padding-left: 0; } .capability { min-height: 0; } }
-@media (max-width: 32.25rem) { .hero { gap: 2rem; padding-block: 2.5rem 2.75rem; } .hero h1 { font-size: clamp(2.25rem, 10vw, 3.1rem); } .capability { gap: 2rem; padding-block: 3.5rem; scroll-margin-top: 1rem; } .capability h2 { font-size: clamp(2.25rem, 9vw, 3rem); } .summary { margin-top: 1.1rem !important; font-size: 1.08rem; } .detailLink { margin-top: 1.6rem; } .closing { display: block; text-align: center; padding-block: 3.5rem; } .primaryLink { margin-top: 1.5rem; } .quietLinks { justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; gap: 1rem 1.5rem; } }
+@media (max-width: 52rem) { .hero, .capability { grid-template-columns: 1fr; } .capabilityNav { border-left: 0; padding-left: 0; } .capability { grid-template-areas: "copy" "example" "link"; grid-template-rows: auto auto auto; row-gap: 1.5rem; } }
+@media (max-width: 560px) { .page { margin-inline: calc(20px - var(--gutter)); } }
+@media (max-width: 32.25rem) { .hero { gap: 2rem; padding-block: 2.5rem 2.75rem; } .hero h1 { font-size: clamp(2.25rem, 10vw, 3.1rem); } .capability { padding-block: 3.5rem; scroll-margin-top: 1rem; } .capability h2 { font-size: clamp(2.25rem, 9vw, 3rem); } .summary { margin-top: 1.1rem !important; font-size: 1.08rem; } .closing { display: block; text-align: center; padding-block: 3.5rem; } .primaryLink { width: 100%; margin-top: 1.5rem; } .quietLinks { justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; gap: 1rem 1.5rem; } }

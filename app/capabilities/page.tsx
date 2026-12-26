@@ -21,12 +21,12 @@ function CapabilitySection({ capability }: { capability: (typeof capabilities)[n
         <p className={styles.eyebrow}>{capability.question}</p>
         <h2 id={`${capability.id}-title`}>{capability.title}</h2>
         <p className={styles.summary}>{capability.summary}</p>
-        <Link className={styles.detailLink} href={capability.href}>{capability.linkLabel} <span aria-hidden="true">→</span></Link>
       </div>
       <div className={styles.example}>
         <p className={styles.exampleTitle}>Illustrative example · A policy exception</p>
         <p>{capability.example}</p>
       </div>
+      <Link className={styles.detailLink} href={capability.href}>{capability.linkLabel} <span aria-hidden="true">→</span></Link>
     </section>
   );
 }
