@@ -45,7 +45,7 @@ export default function CapabilitiesHubPage() {
       <section className={styles.hero} aria-labelledby="capabilities-title">
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>Our capabilities</p>
-          <h1 id="capabilities-title" aria-label="Three capabilities for Enterprise Understanding.">Three capa<wbr />bilities for Enter<wbr />prise Under<wbr />standing.</h1>
+          <h1 id="capabilities-title" aria-label="Three capabilities for Enterprise Understanding.">Three capabilities for Enterprise Understanding.</h1>
           <p>When teams use AI, they need context they can recover, clear limits on AI work and people who can answer for decisions.</p>
         </div>
         <nav className={styles.capabilityNav} aria-label="Choose a capability">
