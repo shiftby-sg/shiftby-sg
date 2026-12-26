@@ -16,11 +16,11 @@ const services = [
       "ai-knowledge-context-architecture",
       "rag-retrieval-assessment"
     ],
-    eyebrow: "WHICH KNOWLEDGE APPLIES?",
+    eyebrow: "IS YOUR KNOWLEDGE READY FOR PEOPLE AND AI?",
     title: "Enterprise Knowledge & Context Architecture",
-    summary: "We help your team identify the sources, versions and conditions people and AI need for a specific decision.",
-    example: "A team finds two versions of a policy. Which one governed the request on the day it arrived?",
-    output: "A source map showing who owns each version, when it applied and how to find the evidence behind it.",
+    summary: "We help enterprises design how people and AI find, understand and reuse knowledge across systems while preserving its meaning, evidence and conditions.",
+    example: "An AI assistant retrieves two versions of a policy. Which version applies to this request, under what conditions and based on what evidence?",
+    output: "A knowledge architecture and source map defining how relevant knowledge is connected, qualified, retrieved and kept current for its intended use.",
     link: "/capabilities/organizational-memory",
     linkLabel: "Explore Organizational Memory",
     branching: false,
@@ -29,11 +29,11 @@ const services = [
   {
     id: "ai-agentic-solution-architecture",
     legacyIds: ["bounded-ai", "ai-task-agent-workflow-advisory"],
-    eyebrow: "WHAT CAN AI DO?",
+    eyebrow: "HOW DO YOU KEEP AI WORK ON TRACK?",
     title: "AI & Agentic Solution Architecture",
-    summary: "We design where to use rules, what an AI agent may do and when it must hand work to a person.",
+    summary: "We design how AI agents, business rules, systems and people work together to reduce execution drift and keep AI within its assigned responsibilities.",
     example: "Has the applicable policy been confirmed?",
-    output: "A workflow design showing permitted inputs, tools, checks and human handoffs.",
+    output: "A solution architecture and workflow design defining agent responsibilities, system integrations, permitted actions, quality checks and human intervention.",
     link: "/capabilities/bounded-ai",
     linkLabel: "Explore Bounded AI",
     branching: true,
@@ -48,11 +48,11 @@ const services = [
       "ai-security-red-teaming",
       "ai-evaluation-reliability"
     ],
-    eyebrow: "WHO CAN ACT, AND ON WHAT EVIDENCE?",
+    eyebrow: "CAN YOU TRUST AND CHALLENGE AI-ASSISTED DECISIONS?",
     title: "AI Governance & Quality Architecture",
-    summary: "We help define who can authorize an action, how to assess AI recommendations and what evidence people need to challenge them.",
-    example: "An authorized person decides whether to grant the exception. They need the applicable policy, reasons for the recommendation and any open questions.",
-    output: "A decision rights matrix and evaluation plan showing who can approve, what to check and when to escalate.",
+    summary: "We help enterprises design quality checks, operational controls and human oversight so AI recommendations can be assessed, challenged and acted on by authorized people.",
+    example: "An AI agent recommends granting an exception. Who can approve it, what evidence must they examine, and when should they intervene?",
+    output: "A governance and evaluation plan defining decision rights, quality criteria, evidence requirements, intervention and escalation procedures.",
     link: "/capabilities/human-ai-accountability",
     linkLabel: "Explore Human–AI Accountability",
     branching: false,
@@ -131,13 +131,13 @@ export default function ServicesPage() {
         <nav aria-label="Choose a service" className={styles.serviceNav}>
           <h2>Where do you need help?</h2>
           <a href="#enterprise-knowledge-context-architecture">
-            Which knowledge applies? <span aria-hidden="true">↓</span>
+            Is your knowledge ready? <span aria-hidden="true">↓</span>
           </a>
           <a href="#ai-agentic-solution-architecture">
-            What can AI do? <span aria-hidden="true">↓</span>
+            How do you keep AI work on track? <span aria-hidden="true">↓</span>
           </a>
           <a href="#ai-governance-quality-architecture">
-            Who can act, and on what evidence? <span aria-hidden="true">↓</span>
+            Can you trust and challenge AI decisions? <span aria-hidden="true">↓</span>
           </a>
         </nav>
       </section>
