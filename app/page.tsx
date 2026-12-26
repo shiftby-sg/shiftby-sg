@@ -167,7 +167,7 @@ export default function HomePage() {
         <div className={styles.practiceMetrics} aria-label="ContentStudio workflow observations">
           <div className={styles.practiceMetric}>
             <strong>3m 14s</strong>
-            <p>Median time from Create Asset start to a review-ready Article</p>
+            <p>Median time from workflow start to a review-ready Article</p>
           </div>
           <div className={styles.practiceMetric}>
             <strong>73%</strong>

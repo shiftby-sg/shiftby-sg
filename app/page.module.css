@@ -269,7 +269,7 @@
 
 .practice .actions a {
   gap: .3rem;
-  font-size: clamp(.72rem, 3.35vw, 1rem);
+  font-size: clamp(.8125rem, 3.35vw, 1rem);
 }
 
 .practiceMetrics {
@@ -352,6 +352,8 @@
     align-items: center;
   }
   .practiceMetrics { grid-column: 1 / -1; }
+  .practiceMetric { display: grid; grid-template-columns: auto 1fr; gap: 1rem; align-items: center; }
+  .practiceMetric p { margin-top: 0; }
   .services li {
     display: grid;
     grid-template-columns: 1fr 1fr;
