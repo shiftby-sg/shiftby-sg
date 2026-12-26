@@ -180,10 +180,7 @@
 }
 
 .governanceExample {
-  padding: 1.25rem 0 0 1.4rem;
   border-left: 3px solid var(--accent);
-  border-radius: 0;
-  background: transparent;
 }
 
 .branch {
@@ -206,9 +203,19 @@
 }
 
 .branch > div {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+}
+
+.branch > div::before {
+  position: absolute;
+  top: -1.2rem;
+  left: 50%;
+  height: 0.85rem;
+  border-left: 2px solid var(--accent);
+  content: "";
 }
 
 .branch strong {
@@ -390,10 +397,6 @@
     font-size: 1rem;
   }
 
-  .governanceExample {
-    padding: 1rem 0 0 1.15rem;
-  }
-
   .branch {
     grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
@@ -421,7 +424,9 @@
     top: 0.65rem;
     left: -1.3rem;
     width: 0.8rem;
+    height: 0;
     border-top: 2px solid var(--accent);
+    border-left: 0;
     content: "";
   }
 
