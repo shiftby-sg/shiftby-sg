@@ -226,6 +226,7 @@
 }
 
 .figure {
+  container-type: inline-size;
   justify-self: center;
   width: min(100%, 32rem);
   color: var(--color-accent);
@@ -239,12 +240,21 @@
 
 .figure figcaption {
   display: grid;
-  grid-template-columns: 40% 48%;
+  grid-template-columns: 30% 34% 34%;
+  text-wrap: balance;
+  line-height: 1.35;
   justify-content: space-between;
   text-align: center;
   color: var(--color-ink-muted);
   font-size: .9375rem;
   font-weight: 500;
+}
+
+@container (max-width: 27rem) {
+  .figure figcaption span {
+    max-width: 6rem;
+    justify-self: center;
+  }
 }
 
 .practice a + a {
