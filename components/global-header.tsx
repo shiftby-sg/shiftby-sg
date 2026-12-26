@@ -29,6 +29,11 @@ export function GlobalHeader() {
   useEffect(() => {
     if (!isMenuOpen) return;
     const drawer = mobileNav.current;
+    const toggle = menuToggle.current;
+    const observer = new ResizeObserver(() => {
+      if (!toggle?.offsetWidth) setIsMenuOpen(false);
+    });
+    if (toggle) observer.observe(toggle);
     const getFocusable = () => Array.from(drawer?.querySelectorAll<HTMLElement>('a, button, [tabindex]:not([tabindex="-1"])') ?? []);
     getFocusable()[0]?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
@@ -52,7 +57,10 @@ export function GlobalHeader() {
       }
     };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("keydown", onKeyDown);
+    };
   }, [isMenuOpen]);
 
   useEffect(() => {
@@ -72,6 +80,7 @@ export function GlobalHeader() {
           <details className={styles.capabilityMenu} key={pathname}>
             <summary className={`${styles.navLink} ${pathname.startsWith("/capabilities") || pathname === "/doctrine" ? styles.navLinkActive : ""}`}>Capabilities</summary>
             <div className={styles.capabilityDropdown}>
+              <Link href="/capabilities">All capabilities</Link>
               {capabilityLinks.map((route) => <Link href={route.href} key={route.href}>{route.label}</Link>)}
             </div>
           </details>

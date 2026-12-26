@@ -10,7 +10,7 @@ export const siteTitle = "ShiftBy";
 export const siteTagline = "Execution changes. Understanding preserves confidence.";
 
 export const siteDescription =
-  "ShiftBy helps enterprises preserve, develop and apply organizational understanding through enterprise knowledge architecture, AI solution design and Governance by Design.";
+  "ShiftBy helps enterprises reuse knowledge, design bounded AI workflows and clarify human accountability through founder-led architecture advisory.";
 
 export const primaryNavLinks: RouteDefinition[] = [
   { href: "/capabilities", label: "Capabilities", status: "live" },

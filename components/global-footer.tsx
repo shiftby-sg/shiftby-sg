@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { BrandLogo } from "@/components/BrandLogo";
-import { siteDescription, siteTagline, siteTitle } from "@/lib/site-data";
+import { siteDescription, siteTitle } from "@/lib/site-data";
 
 import styles from "./global-footer.module.css";
 
@@ -92,9 +92,6 @@ export function GlobalFooter() {
       </div>
 
       <div className={styles.legal}>
-        <div className={styles.doctrineStatement}>
-          &ldquo;{siteTagline}&rdquo;
-        </div>
         <div className={styles.legalDetails}>
           <p>© 2026 ShiftBy Pte. Ltd., Singapore. All rights reserved. UEN: 202426424E</p>
           <p>Enterprise Knowledge &amp; AI Architecture Advisory</p>

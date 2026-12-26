@@ -48,10 +48,10 @@ export const getAbsoluteUrl = (path: string): string => {
 export const pageMetadataEntries = {
   home: {
     title: "Home",
-    seoTitle: "ShiftBy — Enterprise Knowledge & AI Architecture Advisory",
+    seoTitle: "Enterprise Knowledge & AI Architecture Advisory | ShiftBy",
     path: "/",
     description:
-      "ShiftBy helps enterprises preserve, develop and apply organizational understanding through enterprise knowledge architecture, AI solution design and Governance by Design.",
+      "ShiftBy helps enterprises reuse knowledge, design bounded AI workflows and clarify human accountability through founder-led architecture advisory.",
     corporateEntity
   },
   capabilities: {

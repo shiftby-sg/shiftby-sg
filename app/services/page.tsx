@@ -18,7 +18,7 @@ export default function ServicesPage() {
       <section aria-labelledby="services-catalog-title" className={`${styles.section} ${styles.hero}`}>
         <span className={styles.kicker}>Defined Engagements</span>
         <h1 className={styles.heroTitle} id="services-catalog-title">
-          ShiftBy Service Catalog
+          Advisory services
         </h1>
         <p className={styles.heroSubtitle}>
           ShiftBy helps organizations prepare knowledge for AI, keep
@@ -30,16 +30,16 @@ export default function ServicesPage() {
 
         <nav aria-label="Jump to service cluster" className={styles.jumpPills}>
           <a className={styles.pill} href="#organizational-memory">
-            Organizational Memory (2)
+            Enterprise Knowledge &amp; Context Architecture
           </a>
           <a className={styles.pill} href="#bounded-ai">
-            Bounded AI (1)
+            AI &amp; Agentic Solution Architecture
           </a>
           <a className={styles.pill} href="#human-ai-accountability">
-            Human–AI Accountability (2)
+            AI Governance &amp; Quality Architecture
           </a>
           <a className={styles.pill} href="#cross-cutting">
-            Security & Evaluation (2)
+            Cross-cutting assessments
           </a>
           <a className={styles.pill} href="#engagement-model">
             How Engagements Work
@@ -59,7 +59,7 @@ export default function ServicesPage() {
           <div className={styles.clusterHeader}>
             <span className={styles.kicker}>Capability: Organizational Memory</span>
             <h2 className={styles.clusterTitle} id="org-memory-services-heading">
-              Preserve the context that makes knowledge useful through change.
+              Enterprise Knowledge &amp; Context Architecture
             </h2>
             <p className={styles.clusterDescription}>
               Organizational Memory helps organizations preserve, connect,
@@ -127,7 +127,7 @@ export default function ServicesPage() {
         <div className={styles.clusterHeader}>
           <span className={styles.kicker}>Capability: Bounded AI</span>
           <h2 className={styles.clusterTitle} id="bounded-ai-services-heading">
-            Keep AI reasoning and execution aligned with the work intended.
+            AI &amp; Agentic Solution Architecture
           </h2>
           <p className={styles.clusterDescription}>
             Bounded AI aims to reduce drift from agreed purpose, context,
@@ -177,7 +177,7 @@ export default function ServicesPage() {
           <div className={styles.clusterHeader}>
             <span className={styles.kicker}>Capability: Human–AI Accountability</span>
             <h2 className={styles.clusterTitle} id="accountability-services-heading">
-              Keep human ownership, authority, and answerability explicit.
+              AI Governance &amp; Quality Architecture
             </h2>
             <p className={styles.clusterDescription}>
               Human–AI Accountability applies across knowledge and AI systems.

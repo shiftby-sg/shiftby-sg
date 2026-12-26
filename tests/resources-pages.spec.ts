@@ -14,16 +14,29 @@ test("the hub keeps one featured Article and ordered editorial rows", async ({ p
   await page.goto("/resources");
   await expect(page.locator("article").first()).toContainText(articles[0][1]);
   const rows = page.locator("article:has(h3)");
-  const hrefs = await rows.locator("h3 a").evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+  await expect(page.getByText(/Showing 1–\d+ of \d+ Articles/)).toBeVisible();
+  const results: { href: string; title: string; summary: string }[] = [];
+  while (true) {
+    results.push(...await rows.evaluateAll(items => items.map(item => ({
+      href: item.querySelector("h3 a")!.getAttribute("href")!,
+      title: item.querySelector("h3 a")!.textContent!,
+      summary: item.querySelector("p")!.textContent!
+    }))));
+    const next = page.getByRole("navigation", { name: "Article result pages" }).getByRole("link", { name: /Next/ });
+    if (!await next.count()) break;
+    await page.goto((await next.getAttribute("href"))!);
+    await expect(page.locator("article:not(:has(h3))")).toHaveCount(0);
+  }
+  const hrefs = results.map(item => item.href);
+  expect(new Set(hrefs).size).toBe(hrefs.length);
   const recentOrder = [articles[5], articles[6], articles[4], articles[1], articles[2], articles[3]];
   const knownPositions = recentOrder.map(([slug]) => hrefs.indexOf(`/resources/${slug}`));
   expect(knownPositions.every((index) => index >= 0)).toBe(true);
   expect(knownPositions).toEqual([...knownPositions].sort((a, b) => a - b));
   for (const [slug, title] of articles.slice(1)) {
-    await expect(rows.locator(`h3 a[href="/resources/${slug}"]`)).toHaveText(title);
+    expect(results.find(item => item.href === `/resources/${slug}`)?.title).toBe(title);
   }
-  await expect(page.getByText(/Showing 1–\d+ of \d+ Articles/)).toBeVisible();
-  await expect(rows.filter({ has: page.locator('h3 a[href="/resources/what-a-recovered-ai-recommendation-can-and-cannot-explain-about-a-decision"]') }).locator("p")).toHaveText(
+  expect(results.find(item => item.href === `/resources/${articles[4][0]}`)?.summary).toBe(
     "A recovered AI recommendation can help explain the circumstances of a past decision: the conditions at the time, assumptions reflected in the recommendation, or an option it proposed."
   );
 });
@@ -84,8 +97,8 @@ test("an advanced selection stays visible after narrowing the viewport", async (
   await expect(page.locator("#resource-enterprise")).toHaveValue("TYPE-014:organizational-memory");
 });
 
-test("all Article routes render on desktop and mobile", async ({ page }) => {
-  for (const width of [1440, 390]) {
+for (const width of [1440, 390]) {
+  test(`original Article routes render at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     for (const [index, [slug, title]] of articles.entries()) {
       const response = await page.goto(`/resources/${slug}`);
@@ -96,8 +109,8 @@ test("all Article routes render on desktop and mobile", async ({ page }) => {
       }
       await expect(page.getByRole("heading", { name: "About the Author" })).toBeVisible();
     }
-  }
-});
+  });
+}
 
 test("published Article shows the exact editorial rail beside unchanged body", async ({ page }) => {
   const [slug, title] = articles[5];

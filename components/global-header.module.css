@@ -1,4 +1,5 @@
 .header {
+  container-type: inline-size;
   position: sticky;
   top: 0;
   z-index: 50;
@@ -236,9 +237,17 @@
   text-decoration: none;
 }
 
-@media (max-width: 860px) {
-  .nav,
-  .actions {
+@container (max-width: 64rem) {
+  .inner {
+    padding: .6rem clamp(1rem, 5vw, 2rem);
+    gap: .6rem;
+    flex-wrap: wrap;
+  }
+
+  .actions { margin-left: auto; }
+  .ctaButton { min-height: 2.75rem; padding-inline: .75rem; }
+
+  .nav {
     display: none;
   }
 
@@ -258,7 +267,7 @@
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
-    max-height: calc(100dvh - 4.5rem);
+    max-height: calc(100dvh - 100% - 1px);
     overflow-y: auto;
   }
 
