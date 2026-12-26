@@ -15,8 +15,8 @@ const capabilities = [
 ] as const;
 
 function CapabilityName({ capability }: { capability: (typeof capabilities)[number] }) {
-  if (capability.id === "organizational-memory") return <><span className={styles.longName}>Organi&shy;zational</span> Memory</>;
-  if (capability.id === "human-ai-accountability") return <>Human–<wbr />AI <span className={styles.longName}>Account&shy;ability</span></>;
+  if (capability.id === "organizational-memory") return <><span className={styles.longName}>Organi<wbr />zational</span> Memory</>;
+  if (capability.id === "human-ai-accountability") return <>Human–<wbr />AI <span className={styles.longName}>Account<wbr />ability</span></>;
   return capability.title;
 }
 
@@ -45,7 +45,7 @@ export default function CapabilitiesHubPage() {
       <section className={styles.hero} aria-labelledby="capabilities-title">
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>Our capabilities</p>
-          <h1 id="capabilities-title" aria-label="Three capabilities for Enterprise Understanding.">Three capa&shy;bilities for Enter&shy;prise Under&shy;standing.</h1>
+          <h1 id="capabilities-title" aria-label="Three capabilities for Enterprise Understanding.">Three capa<wbr />bilities for Enter<wbr />prise Under<wbr />standing.</h1>
           <p>When teams use AI, they need context they can recover, clear limits on AI work and people who can answer for decisions.</p>
         </div>
         <nav className={styles.capabilityNav} aria-label="Choose a capability">
