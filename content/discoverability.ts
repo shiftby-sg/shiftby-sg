@@ -84,10 +84,10 @@ export const pageMetadataEntries = {
   },
   services: {
     title: "Services",
-    seoTitle: "ShiftBy Service Catalog | Enterprise Advisory & AI Assurance",
+    seoTitle: "Enterprise Knowledge & AI Architecture Advisory | ShiftBy",
     path: "/services",
     description:
-      "Defined advisory, assessment, control design, red teaming, and evaluation services across Organizational Memory, Bounded AI, and Human–AI Accountability."
+      "Founder-led advisory for enterprise knowledge, AI and agentic solution architecture, and governance and quality architecture."
   },
   resources: {
     title: "Resources & Insights",
