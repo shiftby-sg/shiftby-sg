@@ -204,7 +204,7 @@
 .branch::before {
   position: absolute;
   top: -0.65rem;
-  left: 50%;
+  left: calc(25% + 0.4625rem);
   height: 0.65rem;
   border-left: 2px solid var(--accent);
   content: "";
