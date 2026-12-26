@@ -135,7 +135,7 @@ export default function HomePage() {
           <p className={styles.eyebrow}>In practice</p>
           <h2 id="inspiral-title">How ShiftBy uses Inspiral.</h2>
           <p><strong>We use Inspiral to qualify knowledge from our own sources.</strong></p>
-          <p>AI agents use that knowledge to investigate evidence and explore research questions. ContentStudio uses it to develop and assess source-grounded articles.</p>
+          <p>We use an AI agent to investigate evidence and explore research questions. ContentStudio uses the same knowledge to develop and assess source-grounded articles.</p>
         </div>
         <PassageIllustration />
         <div className={styles.actions}>
