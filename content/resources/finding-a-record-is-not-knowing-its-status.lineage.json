@@ -1,0 +1,52 @@
+{
+  "article": {
+    "contentDigest": "c2b9513c83fb5a26f6d8d7aa79ae50fde6084e3cbedc77a4e79b246b1f7a24ef",
+    "id": "article-run-bf0c31e5e0d9403b99807226fd1311be",
+    "slug": "finding-a-record-is-not-knowing-its-status",
+    "title": "Finding a Record Is Not Knowing Its Status",
+    "version": "v3"
+  },
+  "capabilityIDs": [
+    "93A6CD9E-4847-4747-AC68-F7768720D33F"
+  ],
+  "cluster": {
+    "id": "8D7F2412-126B-4592-B820-7FDCD858C4D6"
+  },
+  "passages": [
+    {
+      "id": "092829beb9a6b583c1977df3035ba2f7c1a39add18f54ee53fe33fbe3bd6c8d9",
+      "sourceID": "2A4C13B2-F4B0-4E5B-99C2-3053DA827A6E"
+    },
+    {
+      "id": "0eb0cab2ea31720c128950784c57b59e24cad0afefde067625c2c03d9c2246fb",
+      "sourceID": "2A4C13B2-F4B0-4E5B-99C2-3053DA827A6E"
+    },
+    {
+      "id": "19c72eb6873b14d9bd0a398273d2cb920d3070151de803cce4639bf48098b6bb",
+      "sourceID": "2A4C13B2-F4B0-4E5B-99C2-3053DA827A6E"
+    },
+    {
+      "id": "e4377b731e8e3f20ac6af7826b6c93f3f6f2c17577458fabe6b13505acf39b66",
+      "sourceID": "2A4C13B2-F4B0-4E5B-99C2-3053DA827A6E"
+    }
+  ],
+  "relationships": [
+    {
+      "fromObjectID": "93A6CD9E-4847-4747-AC68-F7768720D33F",
+      "id": "D76FFE5B-5FD2-4C34-8746-6692E8F92E80",
+      "predicate": "ADDRESSES",
+      "toObjectID": "C398C4D5-DB26-4B13-A4C8-29FD03E63782"
+    }
+  ],
+  "schemaVersion": "shiftby-public-article-lineage-v1",
+  "source": {
+    "id": "2A4C13B2-F4B0-4E5B-99C2-3053DA827A6E",
+    "name": "Organizational Memory",
+    "systemID": "37941BBE-5B2A-4399-B2E1-4E9520D42473",
+    "webURL": "https://www.shiftby.sg/capabilities/organizational-memory"
+  },
+  "system": {
+    "id": "37941BBE-5B2A-4399-B2E1-4E9520D42473",
+    "name": "Shiftby.sg"
+  }
+}

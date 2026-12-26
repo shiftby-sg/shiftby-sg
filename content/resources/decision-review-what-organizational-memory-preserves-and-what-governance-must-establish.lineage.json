@@ -1,0 +1,44 @@
+{
+  "article": {
+    "contentDigest": "f0fa3116221c85e8654ab26bccdde90c576dc4936245fc310e260b1d25b5693b",
+    "id": "article-run-ad48927b81d24f6397cba09dddead857",
+    "slug": "decision-review-what-organizational-memory-preserves-and-what-governance-must-establish",
+    "title": "Decision Review: What Organizational Memory Preserves and What Governance Must Establish",
+    "version": "v4"
+  },
+  "capabilityIDs": [
+    "93A6CD9E-4847-4747-AC68-F7768720D33F"
+  ],
+  "cluster": {
+    "id": "469F54F4-5D88-4C46-894A-5B394D595D93"
+  },
+  "passages": [
+    {
+      "id": "092829beb9a6b583c1977df3035ba2f7c1a39add18f54ee53fe33fbe3bd6c8d9",
+      "sourceID": "2A4C13B2-F4B0-4E5B-99C2-3053DA827A6E"
+    },
+    {
+      "id": "e4377b731e8e3f20ac6af7826b6c93f3f6f2c17577458fabe6b13505acf39b66",
+      "sourceID": "2A4C13B2-F4B0-4E5B-99C2-3053DA827A6E"
+    }
+  ],
+  "relationships": [
+    {
+      "fromObjectID": "93A6CD9E-4847-4747-AC68-F7768720D33F",
+      "id": "3669ED51-C66F-4C41-9A71-312FB860F293",
+      "predicate": "APPLIES_UNDER",
+      "toObjectID": "4D8B44A6-242B-47ED-8DD1-F31DE398CE96"
+    }
+  ],
+  "schemaVersion": "shiftby-public-article-lineage-v1",
+  "source": {
+    "id": "2A4C13B2-F4B0-4E5B-99C2-3053DA827A6E",
+    "name": "Organizational Memory",
+    "systemID": "37941BBE-5B2A-4399-B2E1-4E9520D42473",
+    "webURL": "https://www.shiftby.sg/capabilities/organizational-memory"
+  },
+  "system": {
+    "id": "37941BBE-5B2A-4399-B2E1-4E9520D42473",
+    "name": "Shiftby.sg"
+  }
+}

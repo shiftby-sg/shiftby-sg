@@ -1,0 +1,32 @@
+name: Verify resources
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm run validate:resources
+      - name: Require lineage for newly added Articles
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          while IFS= read -r article; do
+            slug="${article##*/}"
+            npm run validate:resources -- "${slug%.md}"
+          done < <(git diff --name-only --diff-filter=A "$BASE_SHA" "$HEAD_SHA" -- 'content/resources/*.md')
+      - run: npm run test:resources
+      - run: npm run build

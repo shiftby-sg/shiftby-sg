@@ -7,6 +7,7 @@
     "dev": "next dev",
     "test:validation": "node tests/validation/run-validation-suite.mjs",
     "test:resources": "tsx --test tests/resources-loader.test.mjs tests/resource-pagination.test.mjs",
+    "validate:resources": "tsx scripts/validate-resources.ts",
     "prebuild": "tsx scripts/generate-resource-index.ts",
     "build": "next build",
     "start": "next start",
