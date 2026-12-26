@@ -162,7 +162,7 @@ export default function HomePage() {
         <PassageIllustration />
         <div className={styles.actions}>
           <a href="https://inspiral.dev/" target="_blank" rel="noopener noreferrer">Explore Inspiral <span aria-hidden="true">↗</span></a>
-          <Link href="/resources/when-ai-enabled-work-goes-wrong-who-can-act-and-on-what-evidence">See a published example <span aria-hidden="true">→</span></Link>
+          <Link href="/resources/when-ai-enabled-work-goes-wrong-who-can-act-and-on-what-evidence">View published Article <span aria-hidden="true">→</span></Link>
         </div>
         <div className={styles.practiceMetrics} aria-label="ContentStudio workflow observations">
           <div className={styles.practiceMetric}>
