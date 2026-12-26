@@ -68,7 +68,7 @@ function PassageIllustration() {
           <circle cx="101" cy="55" r="3.2" />
           <circle cx="155" cy="73" r="6" />
         </g>
-        <path d="M80 111 C113 122 124 113 155 113 M197 93 H224"
+        <path d="M80 111 C113 122 124 113 155 113 M215 93 H224"
           fill="none" stroke="currentColor" strokeWidth="1.7" />
         <g fill="#8954ec">
           <circle cx="155" cy="113" r="6" />
