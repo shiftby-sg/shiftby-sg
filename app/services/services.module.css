@@ -212,7 +212,7 @@
 .branch > div::before {
   position: absolute;
   top: -1.2rem;
-  left: 50%;
+  left: 0.15rem;
   height: 0.85rem;
   border-left: 2px solid var(--accent);
   content: "";
@@ -385,7 +385,8 @@
   }
 
   .service {
-    padding-block: 3.25rem;
+    row-gap: 1rem;
+    padding-block: 2rem;
   }
 
   .serviceCopy h2 {
@@ -407,12 +408,7 @@
   }
 
   .branch::before {
-    top: 0;
-    left: -0.4rem;
-    height: 0;
-    border-top: 2px solid var(--accent);
-    border-left: 0;
-    width: 0.4rem;
+    display: none;
   }
 
   .branch > div {

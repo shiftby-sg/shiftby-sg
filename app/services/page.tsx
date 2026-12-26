@@ -137,7 +137,7 @@ export default function ServicesPage() {
             How do you keep AI work on track? <span aria-hidden="true">↓</span>
           </a>
           <a href="#ai-governance-quality-architecture">
-            Can you trust and challenge AI decisions? <span aria-hidden="true">↓</span>
+            Who can challenge an AI recommendation? <span aria-hidden="true">↓</span>
           </a>
         </nav>
       </section>
