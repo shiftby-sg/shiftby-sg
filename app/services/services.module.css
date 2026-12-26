@@ -1,9 +1,425 @@
-.page{--edge:max(1.25rem,calc((100vw - 75rem)/2));--ink:var(--color-ink,#0c1116);--muted:var(--color-ink-muted,#59616d);--accent:var(--color-accent,#5149ba);--line:var(--color-line,#d8d5ef);color:var(--ink);background:#fff;overflow-wrap:anywhere}.page :is(h1,h2,h3,p){margin:0}.page :is(h1,h2,h3){font-family:var(--font-display);letter-spacing:-.04em;line-height:1.08}.page a{color:var(--accent)}
-.hero,.service,.contactBand{width:min(100%,75rem);margin:0 auto;padding:clamp(3.25rem,7vw,7rem) var(--edge)}.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(19rem,.88fr);align-items:center;gap:clamp(3rem,7vw,8rem);min-height:34rem;border-bottom:1px solid var(--line)}
-.eyebrow{display:flex;align-items:center;gap:.8rem;color:var(--accent);font-size:.78rem;font-weight:700;letter-spacing:.12em;line-height:1.3;text-transform:uppercase}.eyebrow::after{content:"";width:2.3rem;height:2px;background:currentColor;flex:none}.hero h1{max-width:41rem;margin-top:1rem;font-size:clamp(2.7rem,5vw,4.3rem)}.hero h1 span{display:block;color:var(--accent)}.heroCopy>p:last-child{max-width:37rem;margin-top:1.5rem;color:var(--muted);font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.5}
-.serviceNav h2{margin-bottom:1rem;font-size:clamp(1.5rem,2.2vw,2rem)}.serviceNav a{display:flex;justify-content:space-between;align-items:center;min-height:3.4rem;padding:.55rem 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:1.08rem;font-weight:700}.serviceNav a:first-of-type{border-top:1px solid var(--line)}.serviceNav a:hover,.textLink:hover{text-decoration:underline;text-underline-offset:.25em}.serviceNav a span{font-size:1.35rem;font-weight:400}
-.content{width:100%}.service{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(3rem,8vw,9rem);align-items:start;border-bottom:1px solid var(--line);scroll-margin-top:5rem}.serviceCopy h2{margin-top:1rem;max-width:37rem;font-size:clamp(2rem,3.8vw,3.5rem)}.summary{max-width:35rem;margin-top:1.35rem!important;color:var(--muted);font-size:clamp(1.05rem,1.4vw,1.25rem);line-height:1.55}.textLink{display:inline-flex;gap:.55rem;align-items:center;margin-top:2rem;min-height:2.75rem;font-weight:700;text-decoration:none;font-size:1.05rem}.serviceEvidence{align-self:center}.example{padding:1.7rem;background:#f3f0ff;border-radius:.25rem;font-size:1.05rem;line-height:1.5}.exampleTitle{margin-bottom:.7rem!important;font-weight:700}.exampleBranching{padding-bottom:1.4rem}.branch{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;margin-top:1.5rem;padding-top:1.2rem;border-top:2px solid var(--accent);position:relative}.branch::before{content:"";position:absolute;left:50%;top:-.65rem;height:.65rem;border-left:2px solid var(--accent)}.branch>div{display:flex;flex-direction:column;gap:.25rem}.branch strong{color:var(--accent)}.output{margin-top:2.3rem}.output h3,.responsibilities h3{font-size:clamp(1.35rem,2vw,2rem)}.output p{margin-top:.7rem;color:var(--muted);font-size:1.08rem;line-height:1.55}.output strong{color:var(--ink)}.legacyAnchor{position:absolute;transform:translateY(-5rem)}
-.engagement{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.engagementRows{border-top:1px solid var(--line)}.engagementRows>div{display:grid;grid-template-columns:.9fr 1.1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line);font-size:1rem;line-height:1.4}.engagementRows span{color:var(--muted)}.responsibilities{margin-top:2rem}.responsibilities p{margin-top:.65rem;color:var(--muted);font-size:1rem;line-height:1.5}
-.contactBand{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;width:100%;max-width:none;background:#f3f0ff}.contactBand>div{width:min(100%,75rem);margin-left:max(0px,calc((100vw - 75rem)/2))}.contactBand h2{margin-top:.9rem;font-size:clamp(2rem,3.5vw,3.1rem)}.contactBand p:last-child{max-width:42rem;margin-top:.9rem;color:var(--muted);font-size:1.08rem;line-height:1.5}.contactLink{display:inline-flex;align-items:center;gap:.55rem;flex:none;min-height:3rem;padding:.8rem 1.3rem;margin-right:max(0px,calc((100vw - 75rem)/2));border-radius:.35rem;background:var(--accent);color:#fff!important;font-weight:700;text-decoration:none}.contactLink:hover{filter:brightness(.92)}
-@media(max-width:900px){.hero{grid-template-columns:1fr;min-height:auto;gap:2.5rem}.service,.engagement{grid-template-columns:1fr;gap:2.25rem}.serviceEvidence{align-self:auto}.contactBand{display:block}.contactBand>div{width:auto;margin:0}.contactLink{margin:1.5rem 0 0}}
-@media(max-width:560px){.hero,.service,.contactBand{padding-left:1.25rem;padding-right:1.25rem}.hero{padding-top:3rem;padding-bottom:3.5rem}.hero h1{font-size:clamp(2.35rem,10vw,3.1rem)}.service{padding-top:3.75rem;padding-bottom:4rem}.serviceCopy h2{font-size:clamp(2rem,9vw,2.65rem)}.example{padding:1.25rem;font-size:1rem}.branch{grid-template-columns:1fr;gap:.9rem;border-top:0;padding-top:1rem}.branch::before{display:none}.engagementRows>div{display:block}.engagementRows span{display:block;margin-top:.35rem}}
+.page {
+  --ink: var(--color-ink, #0c1116);
+  --muted: var(--color-ink-muted, #59616d);
+  --accent: var(--color-accent, #5149ba);
+  --line: var(--color-line, #d8d5ef);
+  color: var(--ink);
+  background: #fff;
+}
+
+.page :is(h1, h2, h3, p) {
+  margin: 0;
+}
+
+.page :is(h1, h2, h3) {
+  font-family: var(--font-display);
+  letter-spacing: -0.04em;
+  line-height: 1.08;
+}
+
+.page a {
+  color: var(--accent);
+}
+
+.page a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.hero,
+.service,
+.contactBand {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
+  align-items: center;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  padding: clamp(4rem, 7vw, 6rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.eyebrow::after {
+  content: "";
+  width: 2.3rem;
+  height: 2px;
+  background: currentColor;
+  flex: none;
+}
+
+.hero h1 {
+  margin-top: 1rem;
+  font-size: clamp(2.7rem, 4.5vw, 4.3rem);
+}
+
+.hero h1 span {
+  display: block;
+  color: var(--accent);
+}
+
+.heroCopy > p:last-child {
+  max-width: 38rem;
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.5;
+}
+
+.serviceNav h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(1.5rem, 2.2vw, 2rem);
+}
+
+.serviceNav a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.4rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 1.08rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.serviceNav a:first-of-type {
+  border-top: 1px solid var(--line);
+}
+
+.serviceNav a:hover,
+.textLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.serviceNav a span {
+  flex: none;
+  font-size: 1.35rem;
+  font-weight: 400;
+}
+
+.service {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  grid-template-areas:
+    "copy evidence"
+    "link evidence";
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(2.5rem, 6vw, 6rem);
+  padding: clamp(4rem, 6vw, 6rem) 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.serviceCopy {
+  grid-area: copy;
+}
+
+.serviceCopy h2 {
+  max-width: 37rem;
+  margin-top: 1rem;
+  font-size: clamp(2rem, 3.4vw, 3.45rem);
+}
+
+.summary {
+  max-width: 35rem;
+  margin-top: 1.35rem !important;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  line-height: 1.55;
+}
+
+.textLink {
+  grid-area: link;
+  display: inline-flex;
+  align-items: center;
+  align-self: start;
+  justify-self: start;
+  gap: 0.55rem;
+  min-height: 2.75rem;
+  margin-top: 2rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.serviceEvidence {
+  grid-area: evidence;
+  align-self: center;
+}
+
+.example {
+  padding: 1.7rem;
+  border-radius: 0.25rem;
+  background: #f3f0ff;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.exampleTitle {
+  margin-bottom: 0.7rem !important;
+  font-weight: 700;
+}
+
+.governanceExample {
+  padding: 1.25rem 0 0 1.4rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0;
+  background: transparent;
+}
+
+.branch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+  padding-top: 1.2rem;
+  border-top: 2px solid var(--accent);
+}
+
+.branch::before {
+  position: absolute;
+  top: -0.65rem;
+  left: 50%;
+  height: 0.65rem;
+  border-left: 2px solid var(--accent);
+  content: "";
+}
+
+.branch > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.branch strong {
+  color: var(--accent);
+}
+
+.output {
+  margin-top: 2rem;
+}
+
+.output h3,
+.responsibilities h3 {
+  font-size: clamp(1.35rem, 2vw, 2rem);
+}
+
+.output p {
+  margin-top: 0.7rem;
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.55;
+}
+
+.legacyAnchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.engagement {
+  grid-template-areas: "copy evidence";
+  grid-template-rows: auto;
+}
+
+.engagementDetails {
+  grid-area: evidence;
+}
+
+.engagementRows {
+  border-top: 1px solid var(--line);
+}
+
+.engagementRows > div {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.engagementRows span {
+  color: var(--muted);
+}
+
+.responsibilities {
+  margin-top: 2rem;
+}
+
+.responsibilities p {
+  margin-top: 0.65rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.contactBand {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: clamp(4rem, 6vw, 6rem) 0;
+  background: #f3f0ff;
+}
+
+.contactBand h2 {
+  margin-top: 0.9rem;
+  font-size: clamp(2rem, 3.5vw, 3.1rem);
+}
+
+.contactBand p:last-child {
+  max-width: 42rem;
+  margin-top: 0.9rem;
+  color: var(--muted);
+  font-size: 1.08rem;
+  line-height: 1.5;
+}
+
+.contactLink {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.3rem;
+  border-radius: 0.35rem;
+  background: var(--accent);
+  color: #fff !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contactLink:hover {
+  filter: brightness(0.92);
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .service {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "copy"
+      "evidence"
+      "link";
+    grid-template-rows: auto;
+    row-gap: 1.75rem;
+  }
+
+  .textLink {
+    margin-top: 0;
+  }
+
+  .engagement {
+    grid-template-areas:
+      "copy"
+      "evidence";
+  }
+
+  .contactBand {
+    display: block;
+  }
+
+  .contactLink {
+    margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding-inline: 2px;
+  }
+
+  .hero {
+    gap: 2rem;
+    padding-block: 3rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.35rem, 10vw, 3.1rem);
+  }
+
+  .service {
+    padding-block: 3.25rem;
+  }
+
+  .serviceCopy h2 {
+    font-size: clamp(2rem, 9vw, 2.65rem);
+  }
+
+  .example {
+    padding: 1.25rem;
+    font-size: 1rem;
+  }
+
+  .governanceExample {
+    padding: 1rem 0 0 1.15rem;
+  }
+
+  .branch {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding-top: 0;
+    padding-left: 1.3rem;
+    border-top: 0;
+    border-left: 2px solid var(--accent);
+  }
+
+  .branch::before {
+    top: 0;
+    left: -0.4rem;
+    height: 0;
+    border-top: 2px solid var(--accent);
+    border-left: 0;
+    width: 0.4rem;
+  }
+
+  .branch > div {
+    position: relative;
+  }
+
+  .branch > div::before {
+    position: absolute;
+    top: 0.65rem;
+    left: -1.3rem;
+    width: 0.8rem;
+    border-top: 2px solid var(--accent);
+    content: "";
+  }
+
+  .engagementRows > div {
+    display: block;
+  }
+
+  .engagementRows span {
+    display: block;
+    margin-top: 0.35rem;
+  }
+
+  .contactBand {
+    padding-block: 3.25rem;
+  }
+}
