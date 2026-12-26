@@ -1,4 +1,6 @@
 .page {
+  container-type: inline-size;
+  overflow-wrap: anywhere;
   --ink: var(--color-ink, #0c1116);
   --muted: var(--color-ink-muted, #59616d);
   --accent: var(--color-accent, #5149ba);
@@ -35,7 +37,7 @@
 
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: center;
   gap: clamp(2.5rem, 5vw, 5rem);
   padding: clamp(4rem, 7vw, 6rem) 0;
@@ -297,6 +299,7 @@
 
 .contactLink {
   display: inline-flex;
+  max-width: 100%;
   flex: none;
   align-items: center;
   gap: 0.55rem;
@@ -313,14 +316,15 @@
   filter: brightness(0.92);
 }
 
-@media (max-width: 900px) {
+/* Use the available reading width so enlarged text also triggers stacking. */
+@container (max-width: 52.25rem) {
   .hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.5rem;
   }
 
   .service {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     grid-template-areas:
       "copy"
       "evidence"
@@ -350,9 +354,12 @@
 
 @media (max-width: 560px) {
   .page {
-    padding-inline: 2px;
+    /* Keep the mobile reading margin stable when the root font grows. */
+    margin-inline: calc(20px - var(--gutter));
   }
+}
 
+@container (max-width: 32.25rem) {
   .hero {
     gap: 2rem;
     padding-block: 3rem;
@@ -380,7 +387,7 @@
   }
 
   .branch {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     padding-top: 0;
     padding-left: 1.3rem;
@@ -421,5 +428,22 @@
 
   .contactBand {
     padding-block: 3.25rem;
+  }
+}
+
+@container (max-width: 16rem) {
+  .hero h1,
+  .serviceCopy h2,
+  .contactBand h2 {
+    hyphens: auto;
+  }
+
+  .eyebrow::after {
+    display: none;
+  }
+
+  .example,
+  .contactLink {
+    padding-inline: 0.5rem;
   }
 }
