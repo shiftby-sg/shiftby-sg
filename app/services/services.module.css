@@ -316,6 +316,14 @@
   filter: brightness(0.92);
 }
 
+@media (min-width: 901px) {
+  .hero,
+  .service,
+  .contactBand {
+    padding-inline: clamp(1.5rem, 2.2vw, 2rem);
+  }
+}
+
 /* Use the available reading width so enlarged text also triggers stacking. */
 @container (max-width: 52.25rem) {
   .hero {
