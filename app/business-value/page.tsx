@@ -19,7 +19,7 @@ function PolicyIllustration() {
 export default function BusinessValuePage() {
   return <div className={styles.page}>
     <section className={`${styles.section} ${styles.hero}`}>
-      <div><p className={styles.kicker}>Business Value</p><h1>Could your team spend less time <span>redoing work?</span></h1><p>ShiftBy helps teams identify which evidence from earlier decisions they can reuse and what they need to check again.</p><a href="#policy-example">See a policy review example ↓</a></div>
+      <div><p className={styles.kicker}>Business Value</p><h1>Could your team spend less time <span>redoing work?</span></h1><p>ShiftBy helps teams identify which evidence from earlier decisions they can reuse and what they need to check again.</p><a href="#policy-example">See a policy review example&nbsp;↓</a></div>
       <PolicyIllustration />
     </section>
     <section className={styles.section} id="policy-example"><div><p className={styles.kicker}>Illustrative example</p><h2>The approval is on file. Why was it granted?</h2><p>A second supplier requests the same exception. The earlier approval is easy to find, but its conditions are buried in email.</p></div><div className={styles.panel}><h3>What the reviewer finds</h3><ul><li>The original policy allowed a temporary exception.</li><li>The first supplier had an interim safeguard.</li><li>The new supplier has yet to show an equivalent safeguard.</li></ul><strong>The reviewer checks the current policy and asks for evidence of the missing safeguard.</strong></div></section>
