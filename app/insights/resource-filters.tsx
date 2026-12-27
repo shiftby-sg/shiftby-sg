@@ -14,7 +14,7 @@ interface FilterOptions {
   topics: TaxonomyLabel[];
 }
 
-export default function ResourceFilterControls({ options, selected, q, sources, total }: { options: FilterOptions; selected: ResourceFilters; q: string; sources: boolean; total: number }) {
+export default function ResourceFilterControls({ options, selected, q, sources, sourceCount, total }: { options: FilterOptions; selected: ResourceFilters; q: string; sources: boolean; sourceCount: number; total: number }) {
   const router = useRouter();
   const [term, setTerm] = useState(q);
   const [onlySources, setOnlySources] = useState(sources);
@@ -42,7 +42,7 @@ export default function ResourceFilterControls({ options, selected, q, sources, 
   return (
     <div aria-label="Filter resources" className={styles.filters} role="search">
       <form className={styles.searchBox} onSubmit={(event) => { event.preventDefault(); router.push(resourcesHref(current, 1, term, onlySources)); }}><label htmlFor="insight-search">Search articles</label><input id="insight-search" value={term} onChange={(event) => setTerm(event.target.value)} placeholder="Search articles" /><button type="submit">Search</button></form>
-      <label className={styles.sourceToggle}><input type="checkbox" checked={onlySources} onChange={(event) => { setOnlySources(event.target.checked); router.push(resourcesHref(current, 1, term, event.target.checked)); }} /> With source references (16)</label>
+      <label className={styles.sourceToggle}><input type="checkbox" checked={onlySources} onChange={(event) => { setOnlySources(event.target.checked); router.push(resourcesHref(current, 1, term, event.target.checked)); }} /> With source references ({sourceCount})</label>
       {isFiltered ? <p className={styles.activeFilters}>{total} articles {current.topic ? `· ${options.topics.find((item) => item.ref === current.topic)?.label ?? ""}` : ""} {q ? `· ${q}` : ""}</p> : null}
       {options.categories.length > 1 ? <div className={styles.filterField}>
         <label htmlFor="resource-category">Article type</label>

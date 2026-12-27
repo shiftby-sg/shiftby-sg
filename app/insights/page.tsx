@@ -34,9 +34,10 @@ export default async function ResourcesHubPage({ searchParams }: { searchParams:
   const q = typeof query.q === "string" ? query.q.trim().slice(0, 120) : "";
   const sources = query.sources === "1";
   const isFiltered = Boolean(selected.category || selected.enterprise || selected.topic || q || sources);
-  const matchingArticles = filterResources(allArticles, selected).filter((article) =>
-    (!q || `${article.title} ${article.excerpt}`.toLowerCase().includes(q.toLowerCase())) &&
-    (!sources || Boolean(sourceSlugs[article.slug])));
+  const matchingBeforeSources = filterResources(allArticles, selected).filter((article) =>
+    !q || `${article.title} ${article.excerpt}`.toLowerCase().includes(q.toLowerCase()));
+  const sourceCount = matchingBeforeSources.filter((article) => Boolean(sourceSlugs[article.slug])).length;
+  const matchingArticles = matchingBeforeSources.filter((article) => !sources || Boolean(sourceSlugs[article.slug]));
   const sortedArticles = newestFirst(matchingArticles);
   if (!isFiltered && featured) { const index = sortedArticles.findIndex((article) => article.slug === featured.slug); if (index >= 0) sortedArticles.unshift(...sortedArticles.splice(index, 1)); }
   const totalPages = Math.max(1, Math.ceil(sortedArticles.length / RESOURCE_PAGE_SIZE));
@@ -62,7 +63,7 @@ export default async function ResourcesHubPage({ searchParams }: { searchParams:
       <section aria-labelledby="publications-heading" className={styles.quietBand}>
         <div className={styles.section}>
           {hasFilterChoices ? (
-            <ResourceFilterControls options={options} selected={selected} q={q} sources={sources} total={total} />
+            <ResourceFilterControls options={options} selected={selected} q={q} sources={sources} sourceCount={sourceCount} total={total} />
           ) : null}
 
           <p aria-live="polite" className={styles.resultsCount} id="insight-results">
