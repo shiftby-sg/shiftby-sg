@@ -1,0 +1,794 @@
+[
+  {
+    "width": 320,
+    "scale": 100,
+    "documentWidth": 320,
+    "viewportWidth": 320,
+    "overflowWords": [],
+    "h1Font": 24.32,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 451
+      },
+      {
+        "text": "What changed",
+        "y": 451
+      },
+      {
+        "text": "Still applicable?",
+        "y": 451
+      }
+    ]
+  },
+  {
+    "width": 340,
+    "scale": 100,
+    "documentWidth": 340,
+    "viewportWidth": 340,
+    "overflowWords": [],
+    "h1Font": 25.34,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 460
+      },
+      {
+        "text": "What changed",
+        "y": 460
+      },
+      {
+        "text": "Still applicable?",
+        "y": 460
+      }
+    ]
+  },
+  {
+    "width": 360,
+    "scale": 100,
+    "documentWidth": 360,
+    "viewportWidth": 360,
+    "overflowWords": [],
+    "h1Font": 26.36,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 470
+      },
+      {
+        "text": "What changed",
+        "y": 470
+      },
+      {
+        "text": "Still applicable?",
+        "y": 470
+      }
+    ]
+  },
+  {
+    "width": 375,
+    "scale": 100,
+    "documentWidth": 375,
+    "viewportWidth": 375,
+    "overflowWords": [],
+    "h1Font": 27.125,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 476
+      },
+      {
+        "text": "What changed",
+        "y": 476
+      },
+      {
+        "text": "Still applicable?",
+        "y": 476
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "scale": 100,
+    "documentWidth": 390,
+    "viewportWidth": 390,
+    "overflowWords": [],
+    "h1Font": 27.89,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 482
+      },
+      {
+        "text": "What changed",
+        "y": 482
+      },
+      {
+        "text": "Still applicable?",
+        "y": 482
+      }
+    ]
+  },
+  {
+    "width": 414,
+    "scale": 100,
+    "documentWidth": 414,
+    "viewportWidth": 414,
+    "overflowWords": [],
+    "h1Font": 29.114,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 496
+      },
+      {
+        "text": "What changed",
+        "y": 496
+      },
+      {
+        "text": "Still applicable?",
+        "y": 496
+      }
+    ]
+  },
+  {
+    "width": 440,
+    "scale": 100,
+    "documentWidth": 440,
+    "viewportWidth": 440,
+    "overflowWords": [],
+    "h1Font": 30.44,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 511
+      },
+      {
+        "text": "What changed",
+        "y": 511
+      },
+      {
+        "text": "Still applicable?",
+        "y": 511
+      }
+    ]
+  },
+  {
+    "width": 517,
+    "scale": 100,
+    "documentWidth": 517,
+    "viewportWidth": 517,
+    "overflowWords": [],
+    "h1Font": 34.367,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 518
+      },
+      {
+        "text": "What changed",
+        "y": 518
+      },
+      {
+        "text": "Still applicable?",
+        "y": 518
+      }
+    ]
+  },
+  {
+    "width": 600,
+    "scale": 100,
+    "documentWidth": 600,
+    "viewportWidth": 600,
+    "overflowWords": [],
+    "h1Font": 38.6,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 553
+      },
+      {
+        "text": "What changed",
+        "y": 553
+      },
+      {
+        "text": "Still applicable?",
+        "y": 553
+      }
+    ]
+  },
+  {
+    "width": 601,
+    "scale": 100,
+    "documentWidth": 601,
+    "viewportWidth": 601,
+    "overflowWords": [],
+    "h1Font": 38.651,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 561
+      },
+      {
+        "text": "What changed",
+        "y": 561
+      },
+      {
+        "text": "Still applicable?",
+        "y": 561
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "scale": 100,
+    "documentWidth": 768,
+    "viewportWidth": 768,
+    "overflowWords": [],
+    "h1Font": 47.168,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 603
+      },
+      {
+        "text": "What changed",
+        "y": 603
+      },
+      {
+        "text": "Still applicable?",
+        "y": 603
+      }
+    ]
+  },
+  {
+    "width": 833,
+    "scale": 100,
+    "documentWidth": 833,
+    "viewportWidth": 833,
+    "overflowWords": [],
+    "h1Font": 50.483,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 630
+      },
+      {
+        "text": "What changed",
+        "y": 630
+      },
+      {
+        "text": "Still applicable?",
+        "y": 630
+      }
+    ]
+  },
+  {
+    "width": 1024,
+    "scale": 100,
+    "documentWidth": 1024,
+    "viewportWidth": 1024,
+    "overflowWords": [],
+    "h1Font": 60.224,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 722
+      },
+      {
+        "text": "What changed",
+        "y": 722
+      },
+      {
+        "text": "Still applicable?",
+        "y": 722
+      }
+    ]
+  },
+  {
+    "width": 1100,
+    "scale": 100,
+    "documentWidth": 1100,
+    "viewportWidth": 1100,
+    "overflowWords": [],
+    "h1Font": 64.1,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 770
+      },
+      {
+        "text": "What changed",
+        "y": 770
+      },
+      {
+        "text": "Still applicable?",
+        "y": 770
+      }
+    ]
+  },
+  {
+    "width": 1101,
+    "scale": 100,
+    "documentWidth": 1101,
+    "viewportWidth": 1101,
+    "overflowWords": [],
+    "h1Font": 64.151,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 388
+      },
+      {
+        "text": "What changed",
+        "y": 388
+      },
+      {
+        "text": "Still applicable?",
+        "y": 388
+      }
+    ]
+  },
+  {
+    "width": 1280,
+    "scale": 100,
+    "documentWidth": 1280,
+    "viewportWidth": 1280,
+    "overflowWords": [],
+    "h1Font": 70.4,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 429
+      },
+      {
+        "text": "What changed",
+        "y": 429
+      },
+      {
+        "text": "Still applicable?",
+        "y": 429
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "scale": 100,
+    "documentWidth": 1440,
+    "viewportWidth": 1440,
+    "overflowWords": [],
+    "h1Font": 70.4,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 438
+      },
+      {
+        "text": "What changed",
+        "y": 438
+      },
+      {
+        "text": "Still applicable?",
+        "y": 438
+      }
+    ]
+  },
+  {
+    "width": 1920,
+    "scale": 100,
+    "documentWidth": 1920,
+    "viewportWidth": 1920,
+    "overflowWords": [],
+    "h1Font": 70.4,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 437
+      },
+      {
+        "text": "What changed",
+        "y": 437
+      },
+      {
+        "text": "Still applicable?",
+        "y": 437
+      }
+    ]
+  },
+  {
+    "width": 320,
+    "scale": 200,
+    "documentWidth": 320,
+    "viewportWidth": 320,
+    "overflowWords": [],
+    "h1Font": 40,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 1125
+      },
+      {
+        "text": "→ What changed",
+        "y": 1186
+      },
+      {
+        "text": "→ Still applicable?",
+        "y": 1247
+      }
+    ]
+  },
+  {
+    "width": 340,
+    "scale": 200,
+    "documentWidth": 340,
+    "viewportWidth": 340,
+    "overflowWords": [],
+    "h1Font": 40,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 1131
+      },
+      {
+        "text": "→ What changed",
+        "y": 1192
+      },
+      {
+        "text": "→ Still applicable?",
+        "y": 1253
+      }
+    ]
+  },
+  {
+    "width": 360,
+    "scale": 200,
+    "documentWidth": 360,
+    "viewportWidth": 360,
+    "overflowWords": [],
+    "h1Font": 40,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 1042
+      },
+      {
+        "text": "→ What changed",
+        "y": 1103
+      },
+      {
+        "text": "→ Still applicable?",
+        "y": 1163
+      }
+    ]
+  },
+  {
+    "width": 375,
+    "scale": 200,
+    "documentWidth": 375,
+    "viewportWidth": 375,
+    "overflowWords": [],
+    "h1Font": 40,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 1047
+      },
+      {
+        "text": "→ What changed",
+        "y": 1107
+      },
+      {
+        "text": "→ Still applicable?",
+        "y": 1168
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "scale": 200,
+    "documentWidth": 390,
+    "viewportWidth": 390,
+    "overflowWords": [],
+    "h1Font": 40,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 1010
+      },
+      {
+        "text": "→ What changed",
+        "y": 1071
+      },
+      {
+        "text": "→ Still applicable?",
+        "y": 1132
+      }
+    ]
+  },
+  {
+    "width": 414,
+    "scale": 200,
+    "documentWidth": 414,
+    "viewportWidth": 414,
+    "overflowWords": [],
+    "h1Font": 40,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 970
+      },
+      {
+        "text": "→ What changed",
+        "y": 1031
+      },
+      {
+        "text": "→ Still applicable?",
+        "y": 1091
+      }
+    ]
+  },
+  {
+    "width": 440,
+    "scale": 200,
+    "documentWidth": 440,
+    "viewportWidth": 440,
+    "overflowWords": [],
+    "h1Font": 40,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 930
+      },
+      {
+        "text": "→ What changed",
+        "y": 991
+      },
+      {
+        "text": "→ Still applicable?",
+        "y": 1052
+      }
+    ]
+  },
+  {
+    "width": 517,
+    "scale": 200,
+    "documentWidth": 517,
+    "viewportWidth": 517,
+    "overflowWords": [],
+    "h1Font": 42.367,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 931
+      },
+      {
+        "text": "→ What changed",
+        "y": 991
+      },
+      {
+        "text": "→ Still applicable?",
+        "y": 1052
+      }
+    ]
+  },
+  {
+    "width": 600,
+    "scale": 200,
+    "documentWidth": 600,
+    "viewportWidth": 600,
+    "overflowWords": [],
+    "h1Font": 46.6,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 932
+      },
+      {
+        "text": "→ What changed",
+        "y": 993
+      },
+      {
+        "text": "→ Still applicable?",
+        "y": 1054
+      }
+    ]
+  },
+  {
+    "width": 601,
+    "scale": 200,
+    "documentWidth": 601,
+    "viewportWidth": 601,
+    "overflowWords": [],
+    "h1Font": 46.651,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 1048
+      },
+      {
+        "text": "→ What changed",
+        "y": 1109
+      },
+      {
+        "text": "→ Still applicable?",
+        "y": 1170
+      }
+    ]
+  },
+  {
+    "width": 768,
+    "scale": 200,
+    "documentWidth": 768,
+    "viewportWidth": 768,
+    "overflowWords": [],
+    "h1Font": 55.168,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 990
+      },
+      {
+        "text": "What changed",
+        "y": 990
+      },
+      {
+        "text": "Still applicable?",
+        "y": 990
+      }
+    ]
+  },
+  {
+    "width": 833,
+    "scale": 200,
+    "documentWidth": 833,
+    "viewportWidth": 833,
+    "overflowWords": [],
+    "h1Font": 58.483,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 1020
+      },
+      {
+        "text": "What changed",
+        "y": 1020
+      },
+      {
+        "text": "Still applicable?",
+        "y": 1020
+      }
+    ]
+  },
+  {
+    "width": 1024,
+    "scale": 200,
+    "documentWidth": 1024,
+    "viewportWidth": 1024,
+    "overflowWords": [],
+    "h1Font": 68.224,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 1050
+      },
+      {
+        "text": "What changed",
+        "y": 1050
+      },
+      {
+        "text": "Still applicable?",
+        "y": 1050
+      }
+    ]
+  },
+  {
+    "width": 1100,
+    "scale": 200,
+    "documentWidth": 1100,
+    "viewportWidth": 1100,
+    "overflowWords": [],
+    "h1Font": 72.1,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 1080
+      },
+      {
+        "text": "What changed",
+        "y": 1080
+      },
+      {
+        "text": "Still applicable?",
+        "y": 1080
+      }
+    ]
+  },
+  {
+    "width": 1101,
+    "scale": 200,
+    "documentWidth": 1101,
+    "viewportWidth": 1101,
+    "overflowWords": [],
+    "h1Font": 72.151,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 630
+      },
+      {
+        "text": "→ What changed",
+        "y": 691
+      },
+      {
+        "text": "→ Still applicable?",
+        "y": 751
+      }
+    ]
+  },
+  {
+    "width": 1280,
+    "scale": 200,
+    "documentWidth": 1280,
+    "viewportWidth": 1280,
+    "overflowWords": [],
+    "h1Font": 81.28,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 646
+      },
+      {
+        "text": "→ What changed",
+        "y": 707
+      },
+      {
+        "text": "→ Still applicable?",
+        "y": 767
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "scale": 200,
+    "documentWidth": 1440,
+    "viewportWidth": 1440,
+    "overflowWords": [],
+    "h1Font": 89.44,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 649
+      },
+      {
+        "text": "→ What changed",
+        "y": 709
+      },
+      {
+        "text": "→ Still applicable?",
+        "y": 770
+      }
+    ]
+  },
+  {
+    "width": 1920,
+    "scale": 200,
+    "documentWidth": 1920,
+    "viewportWidth": 1920,
+    "overflowWords": [],
+    "h1Font": 113.92,
+    "labels": [
+      {
+        "text": "Original context",
+        "y": 777
+      },
+      {
+        "text": "What changed",
+        "y": 777
+      },
+      {
+        "text": "Still applicable?",
+        "y": 777
+      }
+    ]
+  }
+]
