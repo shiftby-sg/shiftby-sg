@@ -18,6 +18,15 @@ export function GlobalHeader() {
     setIsMenuOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    const desktopQuery = window.matchMedia(pathname === "/capabilities/bounded-ai" ? "(min-width: 1501px)" : "(min-width: 861px)");
+    const closeOnDesktop = () => {
+      if (desktopQuery.matches) setIsMenuOpen(false);
+    };
+    desktopQuery.addEventListener("change", closeOnDesktop);
+    return () => desktopQuery.removeEventListener("change", closeOnDesktop);
+  }, [pathname]);
+
   // Prevent background scrolling when mobile menu is open
   useEffect(() => {
     if (isMenuOpen) {

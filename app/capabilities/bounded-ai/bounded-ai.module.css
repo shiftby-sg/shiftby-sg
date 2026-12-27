@@ -158,7 +158,7 @@
 
 .comparison {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   gap: 1rem;
   width: min(100%, 70rem);
   margin: 0 auto;
@@ -222,7 +222,7 @@
 }
 
 .policyPanel h3 { margin: 0 0 1.2rem; font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.35; }
-.policyBranches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.policyBranches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
 .policyBranches article { min-width: 0; padding: 1.15rem; border: 1px solid color-mix(in oklch, var(--bounded-accent) 22%, transparent); border-radius: 0.75rem; background: color-mix(in oklch, white 72%, transparent); }
 .branchLabel { display: block; color: var(--bounded-accent); font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
 .policyBranches p { margin: 0.55rem 0 0; font-size: 1rem; line-height: 1.5; }
@@ -245,7 +245,7 @@
 
 .ctaBand {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   align-items: center;
   gap: 2rem;
   border-top: 1px solid var(--bounded-line);
@@ -264,6 +264,13 @@
   .diagram { width: min(100%, 46rem); }
   .ctaBand { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .ctaLink { justify-self: start; }
+}
+
+.page :global([class*="switcherGrid"]) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+
+@media (max-width: 1100px) {
+  .boundaryList li { grid-template-columns: 2.5rem minmax(0, 1fr); }
+  .boundaryList p { grid-column: 2; }
 }
 
 @media (max-width: 600px) {
@@ -297,16 +304,40 @@
   .ctaLink { width: 100%; }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 600px) {
   .section { padding-inline: 18px; }
   .hero h1 { font-size: clamp(2rem, 11vw, 2.5rem); overflow-wrap: normal; }
-  .kicker { font-size: 0.68rem; letter-spacing: 0.05em; overflow-wrap: normal; }
+  .kicker { font-size: clamp(12px, 0.68rem, 22px); letter-spacing: 0.05em; overflow-wrap: normal; }
   .heroNote { font-size: 0.875rem; }
   .sectionIntro h2, .ctaBand h2 { font-size: clamp(1.35rem, 8vw, 2rem); overflow-wrap: normal; }
   .diagram { width: calc(100% + 36px); margin-left: -18px; padding: 12px; }
   .diagramNode { display: flex; flex-direction: column; gap: 0.2rem; }
   .diagramNode { padding: 12px; }
   .diagramNode .nodeIndex { padding-top: 0; }
+}
+
+@media (max-width: 400px) {
+  .comparisonItem { padding: 12px; }
+  .comparisonQuote { font-size: 1rem; }
+  .comparisonItem .comparisonDetail { font-size: clamp(14px, 0.68rem, 22px); }
+  .eyebrow { font-size: clamp(13px, 0.65rem, 21px); letter-spacing: 0.04em; }
+  .sectionTakeaway { padding: 12px; font-size: clamp(14px, 0.75rem, 24px); }
+  .policyPanel, .policyBranches article, .baselineNote { padding: 12px; }
+  .policyPanel { width: calc(100% + 36px); margin-left: -18px; }
+  .boundaryList li, .evidenceList li { grid-template-columns: minmax(0, 1fr); }
+  .boundaryList p { grid-column: 1; font-size: clamp(14px, 0.75rem, 24px); }
+  .evidenceList p, .policyBranches p, .baselineNote p { font-size: clamp(14px, 0.75rem, 24px); }
+  .policyBranches article p { font-size: clamp(14px, 0.68rem, 22px); }
+  .page .policyPanel h3 { font-size: clamp(17px, 0.85rem, 28px); }
+  .ctaBand > div > p:last-child { font-size: clamp(16px, 0.75rem, 24px); }
+  .branchLabel { font-size: 0.8rem; }
+}
+
+@media (max-width: 600px) {
+  .comparisonDetail { font-size: 0.75rem; }
+  .policyPanel, .policyBranches article { padding: 12px; }
+  .policyPanel h3 { font-size: 1rem; }
+  .policyBranches p { font-size: 0.75rem; }
   .page :global([class*="switcherSection"]) { margin-inline: -1.125rem; padding: 2.5rem 16px; }
   .page :global([class*="switcherTitle"]) { font-size: 0.875rem; }
   .page :global([class*="switcherCard"]) { padding: 14px; }
