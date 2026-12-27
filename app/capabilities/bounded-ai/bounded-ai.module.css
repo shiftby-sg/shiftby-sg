@@ -6,13 +6,11 @@
   --bounded-lavender: color-mix(in oklch, var(--bounded-accent) 7%, white);
   color: var(--bounded-ink);
   overflow-wrap: break-word;
-  hyphens: auto;
 }
 
 .page :global([class*="switcherTitle"]) {
   max-width: 100%;
   overflow-wrap: break-word;
-  hyphens: auto;
 }
 
 .section {
