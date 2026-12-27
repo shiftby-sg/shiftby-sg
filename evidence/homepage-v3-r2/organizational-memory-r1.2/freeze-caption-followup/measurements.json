@@ -1,0 +1,482 @@
+[
+  {
+    "width": 320,
+    "scale": 100,
+    "documentWidth": 320,
+    "columns": "294.406px",
+    "captionTops": [
+      451,
+      451,
+      451
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 340,
+    "scale": 100,
+    "documentWidth": 340,
+    "columns": "312.812px",
+    "captionTops": [
+      460,
+      460,
+      460
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 360,
+    "scale": 100,
+    "documentWidth": 360,
+    "columns": "331.219px",
+    "captionTops": [
+      470,
+      470,
+      470
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 375,
+    "scale": 100,
+    "documentWidth": 375,
+    "columns": "345px",
+    "captionTops": [
+      476,
+      476,
+      476
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 390,
+    "scale": 100,
+    "documentWidth": 390,
+    "columns": "358.812px",
+    "captionTops": [
+      482,
+      482,
+      482
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 414,
+    "scale": 100,
+    "documentWidth": 414,
+    "columns": "380.906px",
+    "captionTops": [
+      496,
+      496,
+      496
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 440,
+    "scale": 100,
+    "documentWidth": 440,
+    "columns": "404.812px",
+    "captionTops": [
+      511,
+      511,
+      511
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 517,
+    "scale": 100,
+    "documentWidth": 517,
+    "columns": "475.656px",
+    "captionTops": [
+      518,
+      518,
+      518
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 600,
+    "scale": 100,
+    "documentWidth": 600,
+    "columns": "552px",
+    "captionTops": [
+      553,
+      553,
+      553
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 601,
+    "scale": 100,
+    "documentWidth": 601,
+    "columns": "510.844px",
+    "captionTops": [
+      561,
+      561,
+      561
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 768,
+    "scale": 100,
+    "documentWidth": 768,
+    "columns": "652.797px",
+    "captionTops": [
+      603,
+      603,
+      603
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 833,
+    "scale": 100,
+    "documentWidth": 833,
+    "columns": "710.719px",
+    "captionTops": [
+      630,
+      630,
+      630
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1024,
+    "scale": 100,
+    "documentWidth": 1024,
+    "columns": "896px",
+    "captionTops": [
+      722,
+      722,
+      722
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1100,
+    "scale": 100,
+    "documentWidth": 1100,
+    "columns": "972px",
+    "captionTops": [
+      770,
+      770,
+      770
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1101,
+    "scale": 100,
+    "documentWidth": 1101,
+    "columns": "453.469px 453.484px",
+    "captionTops": [
+      388,
+      388,
+      388
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1200,
+    "scale": 100,
+    "documentWidth": 1200,
+    "columns": "500px 500px",
+    "captionTops": [
+      414,
+      414,
+      414
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1280,
+    "scale": 100,
+    "documentWidth": 1280,
+    "columns": "529.594px 529.609px",
+    "captionTops": [
+      429,
+      429,
+      429
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1440,
+    "scale": 100,
+    "documentWidth": 1440,
+    "columns": "524.797px 524.812px",
+    "captionTops": [
+      438,
+      438,
+      438
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1600,
+    "scale": 100,
+    "documentWidth": 1600,
+    "columns": "520px 520px",
+    "captionTops": [
+      437,
+      437,
+      437
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1920,
+    "scale": 100,
+    "documentWidth": 1920,
+    "columns": "520px 520px",
+    "captionTops": [
+      437,
+      437,
+      437
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 320,
+    "scale": 200,
+    "documentWidth": 320,
+    "columns": "294.406px",
+    "captionTops": [
+      1125,
+      1186,
+      1247
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 340,
+    "scale": 200,
+    "documentWidth": 340,
+    "columns": "312.812px",
+    "captionTops": [
+      1131,
+      1192,
+      1253
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 360,
+    "scale": 200,
+    "documentWidth": 360,
+    "columns": "331.219px",
+    "captionTops": [
+      1042,
+      1103,
+      1163
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 375,
+    "scale": 200,
+    "documentWidth": 375,
+    "columns": "345px",
+    "captionTops": [
+      1047,
+      1107,
+      1168
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 390,
+    "scale": 200,
+    "documentWidth": 390,
+    "columns": "358.812px",
+    "captionTops": [
+      1010,
+      1071,
+      1132
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 414,
+    "scale": 200,
+    "documentWidth": 414,
+    "columns": "380.906px",
+    "captionTops": [
+      970,
+      1031,
+      1091
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 440,
+    "scale": 200,
+    "documentWidth": 440,
+    "columns": "404.812px",
+    "captionTops": [
+      930,
+      991,
+      1052
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 517,
+    "scale": 200,
+    "documentWidth": 517,
+    "columns": "475.656px",
+    "captionTops": [
+      931,
+      991,
+      1052
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 600,
+    "scale": 200,
+    "documentWidth": 600,
+    "columns": "552px",
+    "captionTops": [
+      932,
+      993,
+      1054
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 601,
+    "scale": 200,
+    "documentWidth": 601,
+    "columns": "465px",
+    "captionTops": [
+      1048,
+      1109,
+      1170
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 768,
+    "scale": 200,
+    "documentWidth": 768,
+    "columns": "632px",
+    "captionTops": [
+      990,
+      990,
+      990
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 833,
+    "scale": 200,
+    "documentWidth": 833,
+    "columns": "697px",
+    "captionTops": [
+      1020,
+      1020,
+      1020
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1024,
+    "scale": 200,
+    "documentWidth": 1024,
+    "columns": "870.422px",
+    "captionTops": [
+      1050,
+      1050,
+      1050
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1100,
+    "scale": 200,
+    "documentWidth": 1100,
+    "columns": "935px",
+    "captionTops": [
+      1080,
+      1080,
+      1080
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1101,
+    "scale": 200,
+    "documentWidth": 1101,
+    "columns": "935.844px",
+    "captionTops": [
+      1097,
+      1097,
+      1097
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1200,
+    "scale": 200,
+    "documentWidth": 1200,
+    "columns": "1020px",
+    "captionTops": [
+      1136,
+      1136,
+      1136
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1280,
+    "scale": 200,
+    "documentWidth": 1280,
+    "columns": "1088px",
+    "captionTops": [
+      1168,
+      1168,
+      1168
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1440,
+    "scale": 200,
+    "documentWidth": 1440,
+    "columns": "1224.02px",
+    "captionTops": [
+      1188,
+      1188,
+      1188
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1600,
+    "scale": 200,
+    "documentWidth": 1600,
+    "columns": "1360px",
+    "captionTops": [
+      1262,
+      1262,
+      1262
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1920,
+    "scale": 200,
+    "documentWidth": 1920,
+    "columns": "1664px",
+    "captionTops": [
+      1427,
+      1427,
+      1427
+    ],
+    "overflowWords": []
+  }
+]
