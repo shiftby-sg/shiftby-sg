@@ -39,7 +39,9 @@
 .page .section{padding-inline:clamp(12px,3vw,20px)}
 .page .hero h1{font-size:clamp(1.75rem,calc(.8rem + 5vw),3.2rem)}
 .page .section h2{font-size:clamp(1.5rem,calc(.8rem + 4vw),2.3rem)}
+.branches>div{padding-left:16px}
+.branches dt:before{left:-16px;width:10px}
 }
 @media(max-width:22rem){.illustration .record{width:min(7rem,calc(3rem + 22%))}}
-@media(max-width:22rem){.branches dd{font-size:min(1rem,calc(.65rem + 2vw))}.branches>div{padding-left:10px}.branches dt:before{left:-10px;width:4px}}
+@media(max-width:22rem){.branches dd{font-size:min(1rem,calc(.65rem + 2vw))}}
 @media(max-width:22rem){.button{font-size:min(1rem,calc(.65rem + 2vw));padding:8px 10px}}
