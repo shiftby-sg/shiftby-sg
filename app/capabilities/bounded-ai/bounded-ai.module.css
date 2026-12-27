@@ -1,0 +1,309 @@
+.page {
+  --bounded-accent: var(--color-accent, #514db4);
+  --bounded-ink: var(--color-ink, #111318);
+  --bounded-muted: var(--color-ink-muted, #59616b);
+  --bounded-line: var(--color-line, #d9dce2);
+  --bounded-lavender: color-mix(in oklch, var(--bounded-accent) 7%, white);
+  color: var(--bounded-ink);
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.page :global([class*="switcherTitle"]) {
+  max-width: 100%;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.section {
+  padding: clamp(3.25rem, 6vw, 5.75rem) clamp(1.125rem, 5.2vw, 5rem);
+}
+
+.hero {
+  width: min(100%, 90rem);
+  margin: 0 auto;
+  padding-top: clamp(3.25rem, 7vw, 6rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(20rem, 1.1fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  align-items: center;
+}
+
+.heroCopy { min-width: 0; }
+
+.kicker {
+  margin: 0 0 1rem;
+  color: var(--bounded-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  max-width: 13ch;
+  margin: 0;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(2.65rem, 5.2vw, 5rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.99;
+  text-wrap: balance;
+}
+
+.heroLead {
+  max-width: 34rem;
+  margin: 1.5rem 0 0;
+  color: var(--bounded-ink);
+  font-size: clamp(1.18rem, 1.65vw, 1.55rem);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.heroNote {
+  max-width: 33rem;
+  margin: 1rem 0 0;
+  color: var(--bounded-muted);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.diagram {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1rem, 2vw, 1.75rem);
+  border: 1px solid var(--bounded-line);
+  border-radius: 1.25rem;
+  background: color-mix(in oklch, var(--color-surface-strong, #fff) 92%, var(--bounded-lavender));
+  box-shadow: var(--shadow-soft, 0 8px 22px rgb(0 0 0 / 4%));
+}
+
+.diagramTopline {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--bounded-line);
+  color: var(--bounded-muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.diagramStatus { color: var(--bounded-accent); font-weight: 700; }
+.diagramStatus span { display: inline-block; width: 0.55rem; height: 0.55rem; margin-right: 0.35rem; border-radius: 50%; background: currentColor; }
+
+.diagramFlow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(0.5rem, 1.5vw, 1.25rem);
+  padding: clamp(1.25rem, 3vw, 2rem) 0;
+}
+
+.diagramNode {
+  min-width: 0;
+  min-height: 9rem;
+  padding: 1rem;
+  border: 1px solid var(--bounded-line);
+  border-radius: 0.9rem;
+  background: var(--color-surface-strong, white);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.diagramNodePrimary {
+  border-color: color-mix(in oklch, var(--bounded-accent) 42%, var(--bounded-line));
+  background: var(--bounded-lavender);
+}
+
+.nodeIndex { color: var(--bounded-accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; white-space: nowrap; }
+.diagramNode strong { font-size: 1rem; line-height: 1.25; }
+.diagramNode > span:last-child { color: var(--bounded-muted); font-size: 0.82rem; line-height: 1.4; }
+.flowArrow { color: var(--bounded-accent); font-size: 1.35rem; }
+.diagram figcaption { color: var(--bounded-muted); font-size: 0.9rem; line-height: 1.5; }
+
+.quietBand {
+  border-block: 1px solid var(--bounded-line);
+  background: color-mix(in oklch, var(--color-accent-soft, #f1efff) 36%, var(--color-bg, #fafafa));
+}
+
+.sectionIntro {
+  width: min(100%, 52rem);
+  margin: 0 auto clamp(1.75rem, 3vw, 2.5rem);
+}
+
+.sectionIntro h2,
+.ctaBand h2 {
+  max-width: 20ch;
+  margin: 0;
+  font-family: var(--font-display, inherit);
+  font-size: clamp(1.9rem, 3.4vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.sectionIntro > p:last-child,
+.ctaBand > div > p:last-child {
+  max-width: 46rem;
+  margin: 1rem 0 0;
+  color: var(--bounded-muted);
+  font-size: clamp(1.05rem, 1.45vw, 1.28rem);
+  line-height: 1.55;
+}
+
+.comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: min(100%, 70rem);
+  margin: 0 auto;
+}
+
+.comparisonItem {
+  min-width: 0;
+  padding: clamp(1.25rem, 2.8vw, 2rem);
+  border: 1px solid var(--bounded-line);
+  border-radius: 1rem;
+  background: var(--color-surface-strong, white);
+}
+
+.comparisonSummary { border-left: 0.25rem solid var(--bounded-accent); }
+.eyebrow { margin: 0 0 0.8rem; color: var(--bounded-accent); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; line-height: 1.4; text-transform: uppercase; }
+.comparisonQuote { margin: 0; font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 700; line-height: 1.35; }
+.comparisonQuote strong { font-weight: 700; }
+.comparisonQuote mark { padding: 0 0.08em; color: inherit; background: color-mix(in oklch, var(--bounded-accent) 15%, white); font-weight: 700; }
+.comparisonDetail { margin: 0.8rem 0 0; color: var(--bounded-muted); font-size: 1rem; line-height: 1.5; }
+
+.sectionTakeaway {
+  width: min(100%, 70rem);
+  margin: 1.25rem auto 0;
+  padding: 1rem 1.2rem;
+  border-left: 0.22rem solid var(--bounded-accent);
+  background: color-mix(in oklch, var(--bounded-accent) 7%, white);
+  color: var(--bounded-ink);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.boundaryList {
+  width: min(100%, 70rem);
+  padding: 0;
+  margin: 0 auto;
+  list-style: none;
+  border-top: 1px solid var(--bounded-line);
+}
+
+.boundaryList li {
+  display: grid;
+  grid-template-columns: 3rem minmax(8rem, 0.48fr) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--bounded-line);
+}
+
+.boundaryNumber { color: var(--bounded-accent); font-size: 0.84rem; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.boundaryList h3 { margin: 0; font-size: 1.08rem; line-height: 1.35; }
+.boundaryList p { margin: 0; color: var(--bounded-muted); font-size: 1rem; line-height: 1.45; }
+
+.policyPanel {
+  width: min(100%, 70rem);
+  margin: 0 auto;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  border: 1px solid color-mix(in oklch, var(--bounded-accent) 20%, var(--bounded-line));
+  border-radius: 1rem;
+  background: var(--bounded-lavender);
+}
+
+.policyPanel h3 { margin: 0 0 1.2rem; font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.35; }
+.policyBranches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.policyBranches article { min-width: 0; padding: 1.15rem; border: 1px solid color-mix(in oklch, var(--bounded-accent) 22%, transparent); border-radius: 0.75rem; background: color-mix(in oklch, white 72%, transparent); }
+.branchLabel { display: block; color: var(--bounded-accent); font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
+.policyBranches p { margin: 0.55rem 0 0; font-size: 1rem; line-height: 1.5; }
+.authorityNote { margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid color-mix(in oklch, var(--bounded-accent) 24%, transparent); color: var(--bounded-ink); font-size: 0.98rem; font-weight: 600; line-height: 1.5; }
+
+.evidenceList {
+  width: min(100%, 70rem);
+  padding: 0;
+  margin: 0 auto;
+  list-style: none;
+  border-top: 1px solid var(--bounded-line);
+}
+
+.evidenceList li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 1rem; align-items: baseline; padding: 1rem 0; border-bottom: 1px solid var(--bounded-line); }
+.evidenceList span { color: var(--bounded-accent); font-size: 0.82rem; font-weight: 700; letter-spacing: 0.08em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.evidenceList p { margin: 0; font-size: 1.08rem; font-weight: 600; line-height: 1.45; }
+.baselineNote { width: min(100%, 70rem); margin: 1.25rem auto 0; padding: 1.2rem 1.35rem; border-radius: 0.85rem; background: color-mix(in oklch, var(--bounded-accent) 8%, white); }
+.baselineNote strong { font-size: 1.03rem; line-height: 1.4; }
+.baselineNote p { margin: 0.45rem 0 0; color: var(--bounded-muted); font-size: 0.98rem; line-height: 1.55; }
+
+.ctaBand {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem;
+  border-top: 1px solid var(--bounded-line);
+  background: color-mix(in oklch, var(--color-accent-soft, #f1efff) 32%, var(--color-bg, #fafafa));
+}
+
+.ctaBand h2 { max-width: 22ch; }
+.ctaLink { display: inline-flex; max-width: 23rem; align-items: center; justify-content: center; gap: 0.75rem; padding: 1rem 1.25rem; border-radius: 999px; background: var(--bounded-accent); color: white; font-size: 1rem; font-weight: 700; line-height: 1.4; text-align: center; text-decoration: none; }
+.ctaLink:hover { background: color-mix(in oklch, var(--bounded-accent) 86%, black); }
+.ctaLink:focus-visible { outline: 3px solid var(--bounded-ink); outline-offset: 3px; }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .hero h1 { max-width: 15ch; }
+  .diagram { width: min(100%, 46rem); }
+  .ctaBand { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .ctaLink { justify-self: start; }
+}
+
+@media (max-width: 600px) {
+  .section { padding: 3rem 1.125rem; }
+  .hero { padding-top: 2.75rem; padding-bottom: 3rem; }
+  .hero h1 { font-size: clamp(2.5rem, 11vw, 3.5rem); line-height: 1.02; }
+  .heroLead { margin-top: 1.2rem; font-size: 1.17rem; }
+  .heroNote { font-size: 0.98rem; }
+  .diagram { padding: 1rem; border-radius: 1rem; }
+  .diagramFlow { grid-template-columns: minmax(0, 1fr); gap: 0.45rem; padding: 1rem 0; }
+  .diagramNode { min-height: auto; display: grid; grid-template-columns: 2rem minmax(0, 1fr); align-items: start; gap: 0.25rem 0.65rem; padding: 0.8rem; }
+  .diagramNode .nodeIndex { grid-row: span 2; padding-top: 0.12rem; }
+  .diagramNode strong, .diagramNode > span:last-child { grid-column: 2; }
+  .flowArrow { display: none; }
+  .diagram figcaption { font-size: 0.86rem; }
+  .sectionIntro { margin-bottom: 1.5rem; }
+  .sectionIntro h2, .ctaBand h2 { font-size: clamp(1.8rem, 8vw, 2.45rem); }
+  .sectionIntro > p:last-child, .ctaBand > div > p:last-child { margin-top: 0.8rem; font-size: 1.03rem; }
+  .comparison, .policyBranches { grid-template-columns: minmax(0, 1fr); }
+  .comparisonItem { padding: 1.15rem; }
+  .comparisonQuote { font-size: 1.3rem; }
+  .boundaryList li { grid-template-columns: 2.15rem minmax(0, 1fr); gap: 0.35rem 0.75rem; padding: 0.9rem 0; }
+  .boundaryList h3 { font-size: 1.05rem; }
+  .boundaryList p { grid-column: 2; font-size: 0.97rem; }
+  .policyPanel { padding: 1.15rem; }
+  .policyPanel h3 { font-size: 1.25rem; }
+  .policyBranches article { padding: 1rem; }
+  .evidenceList li { grid-template-columns: 2.15rem minmax(0, 1fr); gap: 0.65rem; }
+  .evidenceList p { font-size: 1rem; }
+  .baselineNote { padding: 1rem; }
+  .ctaLink { width: 100%; }
+}
+
+@media (max-width: 860px) {
+  .page :global([class*="switcherGrid"]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page :global([class*="switcherCard"]) {
+    min-width: 0;
+  }
+}
