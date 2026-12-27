@@ -4,9 +4,15 @@ import Link from "next/link";
 import { useEffect } from "react";
 
 export const returnKey = "insights-source-return";
+export const libraryReturnKey = "insights-library-return";
+
+export function InsightsArticleLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return <Link href={href} onClick={() => sessionStorage.setItem(libraryReturnKey, location.pathname + location.search)}>{children}</Link>;
+}
 
 export function SourceEntryLink({ href, id, children }: { href: string; id: string; children: React.ReactNode }) {
   return <Link href={href} id={id} onClick={() => {
+    sessionStorage.setItem(libraryReturnKey, location.pathname + location.search);
     const saved = JSON.stringify({ url: location.pathname + location.search, y: scrollY, id });
     sessionStorage.setItem(returnKey, saved);
     history.replaceState({ ...history.state, insightReturn: saved }, "", location.href);

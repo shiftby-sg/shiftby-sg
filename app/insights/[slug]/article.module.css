@@ -24,6 +24,8 @@
 
 .readingColumn {
   min-width: 0;
+  grid-column: 1;
+  grid-row: 1;
 }
 
 .articleEnd {
@@ -32,6 +34,8 @@
 
 .contextRail {
   min-width: 0;
+  grid-column: 2;
+  grid-row: 1;
   padding-left: 2rem;
   border-left: 1px solid color-mix(in oklch, var(--color-accent) 55%, white);
   color: var(--color-ink);
@@ -682,7 +686,7 @@
 .referenceItem { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .25rem .75rem; border-bottom: 1px solid var(--color-line); padding: .75rem 0; }
 .referenceItem code { grid-column: 1 / -1; overflow-wrap: anywhere; word-break: break-all; }
 .referenceItem button { grid-column: 2; grid-row: 1; background: none; border: 0; color: var(--color-accent); cursor: pointer; }
-@media(max-width:64rem){ .contextRail { order: -1; margin: 0 0 2rem; padding-left: 0; border-left: 0; } .contentLayout { display: flex; flex-direction: column; } }
+@media(max-width:64rem){ .contextRail { margin: 0 0 2rem; padding-left: 0; border-left: 0; } .contentLayout { display: flex; flex-direction: column; } }
 .contextDetails summary { color: var(--color-accent); font-weight: 700; cursor: pointer; }
 @media (min-width: 64.001rem) { .contextDetails summary { display: none; } }
 @media (max-width: 64rem) { .contextDetails { margin-top: 1rem; border-top: 1px solid var(--color-line); padding-top: 1rem; } .contextDetails > div { padding-top: 1.25rem; } }

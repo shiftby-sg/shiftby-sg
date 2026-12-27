@@ -14,7 +14,7 @@ import styles from "./resources.module.css";
 import ResourceFilterControls from "./resource-filters";
 import ResourcePagination from "./resource-pagination";
 import sourceNames from "@/lib/insight-sources.json";
-import { RestoreSourceFocus, SourceEntryLink } from "./source-entry-link";
+import { InsightsArticleLink, RestoreSourceFocus, SourceEntryLink } from "./source-entry-link";
 
 export const metadata: Metadata = getPageMetadata(pageMetadataEntries.resources);
 
@@ -81,7 +81,7 @@ export default async function ResourcesHubPage({ searchParams }: { searchParams:
                   ) : <span className={styles.categoryBadge}>{article.category}</span>}
                 </div>
                 <div className={styles.rowContent}>
-                  <h3 className={styles.cardTitle}><Link href={`${insightHref(article.slug)}`}>{article.title}</Link></h3>
+                  <h3 className={styles.cardTitle}><InsightsArticleLink href={`${insightHref(article.slug)}`}>{article.title}</InsightsArticleLink></h3>
                   {article.slug === featured?.slug && !isFiltered ? null : <p className={styles.cardExcerpt}>{article.excerpt}</p>}
                   <span className={styles.metaItem}>{article.readingTime}</span>
                 </div>

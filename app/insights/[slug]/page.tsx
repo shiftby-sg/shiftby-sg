@@ -15,6 +15,7 @@ import type { PublicArticleLineage } from "@/lib/public-article-lineage";
 
 import styles from "./article.module.css";
 import ArticleLineageView from "./article-lineage-view";
+import ArticleBackLink from "./article-back-link";
 import ArticleSourceEnd from "./article-source-end";
 import ContextDetails from "./context-details";
 import SourceFallback from "./source-fallback";
@@ -193,9 +194,7 @@ export default async function ResourceArticlePage({ params }: PageProps) {
       />
       <article className={`${styles.container} ${hasContext ? styles.contextPage : ""}`}>
         {/* Back Link */}
-        <Link className={styles.backLink} href="/insights">
-          ← Back to Insights
-        </Link>
+        <ArticleBackLink />
 
         {/* Header */}
         <header className={styles.articleHeader}>
@@ -216,6 +215,7 @@ export default async function ResourceArticlePage({ params }: PageProps) {
         </header>
 
         <div className={hasContext ? styles.contentLayout : undefined}>
+          {hasContext ? <ArticleContextRail article={article} lineage={publicLineage} /> : null}
           <div className={styles.readingColumn}>
             {!publicLineage ? <SourceFallback /> : null}
             {/* Executive Summary Box */}
@@ -234,7 +234,6 @@ export default async function ResourceArticlePage({ params }: PageProps) {
             </div>
             {publicLineage ? <ArticleSourceEnd /> : null}
           </div>
-          {hasContext ? <ArticleContextRail article={article} lineage={publicLineage} /> : null}
         </div>
 
         <div className={styles.articleEnd}>
