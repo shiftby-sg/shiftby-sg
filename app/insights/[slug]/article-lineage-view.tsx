@@ -28,6 +28,7 @@ export default function ArticleLineageView({ lineage, semanticPath }: {
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
   const inlineOpen = useRef(false);
   const [copied, setCopied] = useState(false);
   const [copiedId, setCopiedId] = useState("");
@@ -36,13 +37,20 @@ export default function ArticleLineageView({ lineage, semanticPath }: {
     const saved = sessionStorage.getItem(returnKey);
     if (saved && location.hash === "#sources") history.replaceState({ ...history.state, insightSourceReturn: saved }, "", location.href);
     if (location.hash === "#sources") dialog.current?.showModal();
-    const onPop = () => { if (location.hash === "#sources") dialog.current?.showModal(); else { dialog.current?.close(); if (inlineOpen.current) trigger.current?.focus(); } };
+    const onPop = () => { if (location.hash === "#sources") { if (!dialog.current?.open) dialog.current?.showModal(); } else { dialog.current?.close(); if (inlineOpen.current) opener.current?.focus(); } };
+    const onOpen = (event: Event) => {
+      opener.current = (event as CustomEvent<HTMLButtonElement>).detail;
+      inlineOpen.current = true;
+      history.pushState({ ...history.state, insightSourceInline: true }, "", "#sources");
+      dialog.current?.showModal();
+    };
     window.addEventListener("popstate", onPop);
-    return () => window.removeEventListener("popstate", onPop);
+    window.addEventListener("open-article-sources", onOpen);
+    return () => { window.removeEventListener("popstate", onPop); window.removeEventListener("open-article-sources", onOpen); };
   }, []);
   function close() {
     dialog.current?.close();
-    if (inlineOpen.current) { history.back(); trigger.current?.focus(); return; }
+    if (inlineOpen.current) { history.back(); opener.current?.focus(); return; }
     const saved = history.state?.insightSourceReturn;
     if (saved) { sessionStorage.setItem(returnKey, saved); router.back(); return; }
     if (location.hash === "#sources") history.replaceState(history.state, "", location.pathname + location.search);
@@ -55,7 +63,7 @@ export default function ArticleLineageView({ lineage, semanticPath }: {
     <section className={styles.contextGroup}>
       <h3 className={styles.contextLabel}>Article sources</h3>
       <p className={styles.lineageIntro}>ShiftBy · {lineage.source.name}</p>
-      <button className={styles.lineageTrigger} onClick={() => { inlineOpen.current = true; history.pushState(null, "", "#sources"); dialog.current?.showModal(); }} ref={trigger} type="button">
+      <button className={styles.lineageTrigger} onClick={() => { opener.current = trigger.current; inlineOpen.current = true; history.pushState({ ...history.state, insightSourceInline: true }, "", "#sources"); dialog.current?.showModal(); }} ref={trigger} type="button">
         View source references →
       </button>
 

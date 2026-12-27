@@ -15,6 +15,7 @@ import type { PublicArticleLineage } from "@/lib/public-article-lineage";
 
 import styles from "./article.module.css";
 import ArticleLineageView from "./article-lineage-view";
+import ArticleSourceEnd from "./article-source-end";
 import ContextDetails from "./context-details";
 import SourceFallback from "./source-fallback";
 
@@ -231,6 +232,7 @@ export default async function ResourceArticlePage({ params }: PageProps) {
             <div className={styles.articleBody} data-testid="article-body">
               <ReactMarkdown remarkPlugins={[remarkGfm]}>{article.markdown.replace(/^## Executive Takeaways\s*\n[\s\S]*?(?=\n## |$)/, "").trim()}</ReactMarkdown>
             </div>
+            {publicLineage ? <ArticleSourceEnd /> : null}
           </div>
           {hasContext ? <ArticleContextRail article={article} lineage={publicLineage} /> : null}
         </div>

@@ -66,7 +66,7 @@ export default async function ResourcesHubPage({ searchParams }: { searchParams:
             <ResourceFilterControls options={options} selected={selected} q={q} sources={sources} sourceCount={sourceCount} total={total} />
           ) : null}
 
-          <p aria-live="polite" className={styles.resultsCount} id="insight-results">
+          <p aria-live="polite" className={styles.resultsCount} id="insight-results" tabIndex={-1}>
             {total === 0 ? "0 Articles" : `Showing ${start}–${end} of ${total} ${total === 1 ? "Article" : "Articles"}`}
           </p>
 

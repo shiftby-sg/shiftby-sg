@@ -72,7 +72,16 @@ export default function ResourceFilterControls({ options, selected, q, sources, 
               </select>
             </div> : null}
           </div>
-          {showMore ? <button className={styles.moreFilters} onClick={() => { setShowMore(false); document.getElementById("insight-results")?.scrollIntoView(); }} type="button">Show articles ↓</button> : null}
+          {showMore ? <button className={styles.moreFilters} onClick={() => {
+            setShowMore(false);
+            requestAnimationFrame(() => requestAnimationFrame(() => {
+              const results = document.getElementById("insight-results");
+              if (!results) return;
+              const headerBottom = document.querySelector(".shell > header")?.getBoundingClientRect().bottom ?? 0;
+              window.scrollTo({ top: window.scrollY + results.getBoundingClientRect().top - Math.max(0, headerBottom) - 16, behavior: "auto" });
+              results.focus({ preventScroll: true });
+            }));
+          }} type="button">Show articles ↓</button> : null}
         </>
       ) : null}
       {isFiltered ? <button className={styles.clearFilters} onClick={() => { setCurrent({}); setTerm(""); setOnlySources(false); router.push("/insights", { scroll: false }); }} type="button">Clear all</button> : null}
