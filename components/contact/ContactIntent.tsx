@@ -67,7 +67,7 @@ export function ContactActions({ articleTitles }: { articleTitles: ArticleTitle[
       <p className={styles.intentLabel}>Enquiry topic</p>
       <p className={styles.intentTitle}>{title}</p>
       <div className={styles.intentControls}>
-        <button ref={changeButtonRef} type="button" aria-expanded={changing} aria-controls="contact-topic-picker" onClick={() => setChanging((value) => !value)}>Change</button>
+        <button ref={changeButtonRef} type="button" aria-expanded={changing} aria-controls={changing ? "contact-topic-picker" : undefined} onClick={() => setChanging((value) => !value)}>Change</button>
         <button type="button" onClick={() => choose("")}>Clear</button>
       </div>
       {changing ? <div id="contact-topic-picker" className={styles.picker}>
