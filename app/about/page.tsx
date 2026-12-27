@@ -12,6 +12,7 @@ export default function AboutPage() {
         <p className={styles.kicker}>About ShiftBy</p>
         <h1>Ananda Krishna <span>Marri</span></h1>
         <p className={styles.role}>Founder &amp; Principal Advisor, ShiftBy</p>
+        <a className={styles.profileLink} href="https://www.linkedin.com/in/anandakrishnam/" target="_blank" rel="noopener noreferrer">LinkedIn profile <span aria-hidden="true">↗</span></a>
       </div>
       <div className={styles.heroCopy}>
         <p>Ananda brings <strong>more than 20 years in enterprise technology</strong>, including leadership roles at Johnson &amp; Johnson Consumer Health and Kenvue.</p>
