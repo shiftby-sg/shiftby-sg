@@ -12,21 +12,51 @@ import styles from "./global-header.module.css";
 export function GlobalHeader() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [hasLargeText, setHasLargeText] = useState(false);
+  const [needsCompactNav, setNeedsCompactNav] = useState(false);
+  const innerRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    const updateTextSize = () => setHasLargeText(parseFloat(getComputedStyle(document.documentElement).fontSize) > 20);
-    updateTextSize();
-    const observer = new MutationObserver(updateTextSize);
+    if (pathname !== "/capabilities/bounded-ai") return;
+
+    const updateNavigationFit = () => {
+      const inner = innerRef.current;
+      if (!inner) return;
+
+      // Measure the complete navigation even when the compact version is visible.
+      const fullNavigation = inner.cloneNode(true) as HTMLElement;
+      Object.assign(fullNavigation.style, {
+        position: "fixed",
+        left: "-10000px",
+        visibility: "hidden",
+        pointerEvents: "none",
+        width: "max-content",
+        minWidth: "max-content",
+        maxWidth: "none",
+      });
+      const nav = fullNavigation.querySelector<HTMLElement>(`[class~="${styles.nav}"]`);
+      const actions = fullNavigation.querySelector<HTMLElement>(`[class~="${styles.actions}"]`);
+      const toggle = fullNavigation.querySelector<HTMLElement>(`[class~="${styles.menuToggle}"]`);
+      if (nav) nav.style.display = "flex";
+      if (actions) actions.style.display = "flex";
+      if (toggle) toggle.style.display = "none";
+      inner.parentElement?.appendChild(fullNavigation);
+      const requiredWidth = fullNavigation.getBoundingClientRect().width;
+      fullNavigation.remove();
+      setNeedsCompactNav(requiredWidth > inner.getBoundingClientRect().width + 1);
+    };
+
+    updateNavigationFit();
+    const observer = new MutationObserver(updateNavigationFit);
     observer.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class"] });
-    window.addEventListener("resize", updateTextSize);
+    window.addEventListener("resize", updateNavigationFit);
+    document.fonts.ready.then(updateNavigationFit);
     return () => {
       observer.disconnect();
-      window.removeEventListener("resize", updateTextSize);
+      window.removeEventListener("resize", updateNavigationFit);
     };
-  }, []);
+  }, [pathname]);
 
   // Close mobile drawer on route navigation
   useEffect(() => {
@@ -34,14 +64,14 @@ export function GlobalHeader() {
   }, [pathname]);
 
   useEffect(() => {
-    const desktopQuery = window.matchMedia(pathname === "/capabilities/bounded-ai" && hasLargeText ? "(min-width: 1501px)" : "(min-width: 861px)");
+    const desktopQuery = window.matchMedia("(min-width: 861px)");
     const closeOnDesktop = () => {
-      if (desktopQuery.matches) setIsMenuOpen(false);
+      if (desktopQuery.matches && (pathname !== "/capabilities/bounded-ai" || !needsCompactNav)) setIsMenuOpen(false);
     };
     closeOnDesktop();
     desktopQuery.addEventListener("change", closeOnDesktop);
     return () => desktopQuery.removeEventListener("change", closeOnDesktop);
-  }, [pathname, hasLargeText]);
+  }, [pathname, needsCompactNav]);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -89,8 +119,8 @@ export function GlobalHeader() {
   }, [isMenuOpen]);
 
   return (
-    <header className={`${styles.header} ${pathname === "/capabilities/bounded-ai" ? styles.boundedHeader : ""} ${hasLargeText ? styles.largeText : ""}`}>
-      <div className={styles.inner}>
+    <header className={`${styles.header} ${pathname === "/capabilities/bounded-ai" ? styles.boundedHeader : ""} ${needsCompactNav ? styles.boundedCompact : ""}`}>
+      <div className={styles.inner} ref={innerRef}>
         <Link className={styles.brand} href="/" aria-label={`${siteTitle} Home`}>
           <span className={styles.logoIcon}>
             <BrandLogo size={26} />

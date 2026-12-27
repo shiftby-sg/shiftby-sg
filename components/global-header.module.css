@@ -212,8 +212,8 @@
   }
 }
 
-@media (min-width: 861px) and (max-width: 1500px) {
-  .boundedHeader.largeText {
+@media (min-width: 861px) {
+  .boundedHeader.boundedCompact {
 
   .nav,
   .actions {
