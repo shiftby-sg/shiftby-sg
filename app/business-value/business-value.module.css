@@ -5,6 +5,7 @@
 .section{box-sizing:border-box}
 @media(max-width:28rem){.hero h1{font-size:min(2.7rem,calc(.9rem + 5vw))}}
 .compactConnectors{display:none}
+.compactConnectors path{fill:none;stroke:var(--color-accent);stroke-width:2}
 @media(max-width:22rem){.section{padding-inline:12px}.panel{padding:12px}.panel ul{padding-left:18px}.illustration{grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}.illustration .record{grid-column:1/-1;grid-row:1;width:5.5rem;justify-self:center}.illustration .sheet:nth-of-type(1){grid-column:1;grid-row:2}.illustration .sheet:nth-of-type(2){grid-column:2;grid-row:2}.illustration span:nth-last-child(3){grid-column:1;grid-row:3}.illustration span:nth-last-child(2){display:none}.illustration span:last-child{grid-column:2;grid-row:3}.illustration .connectors{display:none}.illustration .compactConnectors{display:block;position:absolute;inset:0;width:100%;height:calc(100% - 2rem);pointer-events:none;z-index:2}.compactConnectors path{fill:none;stroke:var(--color-accent);stroke-width:2}}
 /* R1.3 responsive type and illustration refinements */
 .hero h1{font-size:clamp(2rem,calc(1.5rem + 2.5vw),4.5rem)}
@@ -17,7 +18,7 @@
 .branches:before{content:"";position:absolute;top:-.45rem;bottom:calc(.9rem + .15em);left:0;border-left:2px solid var(--color-accent)}
 .branches>div{padding-left:clamp(12px,2vw,20px)}
 .branches dt{position:relative}
-.branches dt:before{content:"";position:absolute;left:calc(-1 * clamp(12px,2vw,20px));top:.65em;width:clamp(12px,2vw,20px);border-top:2px solid var(--color-accent)}
+.branches dt:before{content:"";position:absolute;left:calc(-1 * clamp(12px,2vw,20px));top:.65em;width:calc(clamp(12px,2vw,20px) - 6px);border-top:2px solid var(--color-accent)}
 .illustration{padding-inline:16px;box-sizing:border-box;overflow:visible}
 .illustration .record{font-size:clamp(.75rem,1.2vw,1rem);min-width:0;padding:.4rem}
 .record span{display:block}
@@ -27,18 +28,18 @@
 .illustration .sheet,.illustration .record{z-index:1}
 @media(max-width:40rem){
 .illustration{grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;overflow:visible}
-.illustration .record{grid-column:1/-1;grid-row:1;width:min(6rem,35%);justify-self:center}
+.illustration .record{grid-column:1/-1;grid-row:1;width:min(7rem,calc(3rem + 22%));justify-self:center}
 .illustration .sheet:nth-of-type(1){grid-column:1;grid-row:2}
 .illustration .sheet:nth-of-type(2){grid-column:2;grid-row:2}
 .illustration span:nth-last-child(3){grid-column:1;grid-row:3}
 .illustration span:nth-last-child(2){display:none}
 .illustration span:last-child{grid-column:2;grid-row:3}
 .illustration .connectors{display:none}
-.illustration .compactConnectors{display:block;position:absolute;inset:0;width:100%;height:calc(100% - 2rem);pointer-events:none}
+.illustration .compactConnectors{display:block;position:absolute;inset:0;width:100%;height:calc(100% - 2rem);pointer-events:none;z-index:0}
 .page .section{padding-inline:clamp(12px,3vw,20px)}
 .page .hero h1{font-size:clamp(1.75rem,calc(.8rem + 5vw),3.2rem)}
 .page .section h2{font-size:clamp(1.5rem,calc(.8rem + 4vw),2.3rem)}
 }
-@media(max-width:22rem){.illustration .record{width:min(6rem,35%)}}
-@media(max-width:22rem){.branches dd{font-size:min(1rem,calc(.65rem + 2vw))}.branches>div{padding-left:10px}.branches dt:before{left:-10px;width:10px}}
+@media(max-width:22rem){.illustration .record{width:min(7rem,calc(3rem + 22%))}}
+@media(max-width:22rem){.branches dd{font-size:min(1rem,calc(.65rem + 2vw))}.branches>div{padding-left:10px}.branches dt:before{left:-10px;width:4px}}
 @media(max-width:22rem){.button{font-size:min(1rem,calc(.65rem + 2vw));padding:8px 10px}}
