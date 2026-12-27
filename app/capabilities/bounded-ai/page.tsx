@@ -92,7 +92,7 @@ export default function BoundedAiPage() {
             <p className={styles.comparisonDetail}>The summary drops the condition. It sounds clear, but changes the meaning.</p>
           </article>
         </div>
-        <p className={styles.sectionTakeaway}>A boundary keeps the qualification attached and prevents an unverified summary from being treated as ready for wider use.</p>
+        <p className={styles.sectionTakeaway}>Clear boundaries and checks help keep the qualification attached, so an unverified summary is not treated as ready for wider use.</p>
       </section>
 
       <section className={styles.section} aria-labelledby="boundaries-title">
@@ -149,7 +149,7 @@ export default function BoundedAiPage() {
         </ol>
         <aside className={styles.baselineNote}>
           <strong>Controls show how work is bounded.</strong>
-          <p>To claim that drift fell, compare representative runs with a stated baseline using the same expectations. The presence of controls alone does not prove that outcome.</p>
+          <p>Here, drift means an unintended departure from agreed purpose, context, responsibilities or result requirements. It does not mean statistical or model drift. A reduction claim needs comparable, representative runs assessed against explicit expectations and measured against a stated baseline or justified comparator. Controls alone do not prove a reduction.</p>
         </aside>
       </section>
 
