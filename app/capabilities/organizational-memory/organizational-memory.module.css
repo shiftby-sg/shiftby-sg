@@ -10,7 +10,7 @@
 .page,
 .page * { box-sizing: border-box; }
 
-.page { overflow-wrap: anywhere; }
+.page { overflow-wrap: normal; }
 
 .page h1,
 .page h2,
@@ -102,7 +102,7 @@
 .lead { margin-top: 1.5rem !important; }
 
 .boundary {
-  margin-top: 1.25rem !important;
+  margin-top: 1.75rem !important;
   padding: .9rem 0 .9rem 1rem;
   border-left: 2px solid var(--accent);
   color: var(--muted);
@@ -151,6 +151,7 @@
 }
 
 .example dt { color: var(--accent); font-weight: 700; }
+.example dl div:not(.decidingDate) dt { color: var(--muted); font-weight: 500; }
 .example dd { margin: 0; }
 .answer { margin-top: .9rem !important; font-size: 1.25rem; font-weight: 700; }
 .example > p:last-child { margin-top: .3rem; color: var(--muted); }
@@ -202,16 +203,24 @@
   .section { padding: 3.5rem clamp(12px, 4vw, 24px); }
   .hero { padding-block: 2.5rem 3rem; gap: 2rem; }
   .hero h1 { font-size: clamp(1.25rem, 8vw, 2.4rem); }
-  .eyebrow { font-size: clamp(.625rem, 3.5vw, .78rem); letter-spacing: .08em; }
-  .heroCopy > p { font-size: 1.08rem; }
+  .eyebrow { font-size: clamp(.5rem, 3.5vw, .78rem); letter-spacing: .06em; }
+  .heroCopy > p { font-size: clamp(.875rem, 4vw, 1.08rem); }
   .split { gap: 2rem; }
-  .split h2 { font-size: clamp(1.65rem, 7vw, 2.2rem); }
+  .split h2 { font-size: clamp(1.1rem, 6vw, 2.2rem); }
   .copy,
-  .lead { font-size: 1.08rem; }
+  .lead { font-size: clamp(.875rem, 4vw, 1.08rem); }
+  .steps strong { font-size: 1rem; }
   .steps span,
   .example,
-  .questions li { font-size: 1rem; }
-  .example dl div { grid-template-columns: minmax(0, 4.9rem) minmax(0, 1fr); gap: .7rem; }
+  .questions li { font-size: clamp(.875rem, 4vw, 1rem); }
+  .example dl div { grid-template-columns: 1fr; gap: .2rem; }
+  .example { padding: clamp(12px, 4vw, 24px); }
+  .example dd { min-width: 0; }
   .cta { padding-block: 3.5rem; }
   .cta a { width: 100%; min-width: 0; white-space: normal; }
+}
+
+@media (max-width: 360px) {
+  .page { width: 100vw; margin-left: calc(50% - 50vw); }
+  .cta h2 { font-size: clamp(1.25rem, 6vw, 2rem); }
 }
