@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { returnKey } from "../source-entry-link";
 
-import { insightHref } from "@/lib/insight-slugs";
 import type { PublicArticleLineage } from "@/lib/public-article-lineage";
 import type { ResourceArticle } from "@/lib/resources";
 
@@ -19,8 +18,6 @@ function formatTypePath(nodes: ResourceArticle["semanticPath"]): string {
   }
   return parts.join(" ");
 }
-
-function locationSafePath(slug: string) { return insightHref(slug); }
 
 export default function ArticleLineageView({ lineage, semanticPath }: {
   lineage: PublicArticleLineage;
@@ -57,6 +54,12 @@ export default function ArticleLineageView({ lineage, semanticPath }: {
     document.querySelector<HTMLElement>("h1")?.focus();
   }
   async function copy() { await navigator.clipboard.writeText(location.origin + location.pathname + "#sources"); setCopied(true); }
+  function readArticle() {
+    dialog.current?.close();
+    if (inlineOpen.current) history.back();
+    else history.replaceState(history.state, "", location.pathname + location.search);
+    requestAnimationFrame(() => document.querySelector<HTMLElement>("h1")?.focus());
+  }
 
 
   return (
@@ -91,7 +94,7 @@ export default function ArticleLineageView({ lineage, semanticPath }: {
             </div>
             <div className={styles.lineageRow}><h3>What this means</h3><p>{lineage.passages[0].excerpt ? "The excerpt identifies the problem this article explores." : "The record connects a capability with a knowledge object. The passage text remains outside this public record."}</p><h3>Recorded relationship</h3><p>{semanticPath.length > 1 ? formatTypePath(semanticPath) : lineage.relationships[0].predicate.replaceAll("_", " ")}</p></div>
             <p>These references show what informed this article version. They do not independently verify each claim.</p>
-            <div className={styles.lineageActions}><button type="button" onClick={copy}>{copied ? "Copied" : "Copy source link"}</button><a href={locationSafePath(lineage.article.slug)} onClick={() => sessionStorage.removeItem(returnKey)}>Read article →</a></div>
+            <div className={styles.lineageActions}><button type="button" onClick={copy}>{copied ? "Copied" : "Copy source link"}</button><button className={styles.readArticle} type="button" onClick={readArticle}>Read article →</button></div>
             <details className={styles.passageDetails}><summary>Technical references</summary>
               {[["Article and source",[["Article",lineage.article.id],["System",lineage.system.id],["Source",lineage.source.id]]],["Knowledge path",[["Cluster",lineage.cluster.id],...lineage.capabilityIDs.map((id):[string,string]=>["Capability",id]),...lineage.relationships.flatMap((r):[string,string][]=>[["Relationship · "+r.predicate,r.id],["From",r.fromObjectID],["To",r.toObjectID]])]],["Passages",lineage.passages.map((p):[string,string]=>["Passage",p.id])]].map(([group,items])=><section key={group as string}><h3>{group as string}</h3>{(items as [string,string][]).map(([label,id],index)=><div className={styles.referenceItem} key={`${label}-${index}`}><strong>{label}</strong><code>{id}</code><button type="button" onClick={async () => { await navigator.clipboard.writeText(id); setCopiedId(id); }} aria-label={`Copy ${label} identifier`}>{copiedId === id ? "Copied" : "Copy"}</button></div>)}</section>)}
               <span aria-live="polite" className={styles.visuallyHidden}>{copiedId ? "Identifier copied" : ""}</span>

@@ -6,13 +6,20 @@ import { useEffect } from "react";
 export const returnKey = "insights-source-return";
 export const libraryReturnKey = "insights-library-return";
 
+function saveLibraryReturn(articleHref: string) {
+  sessionStorage.setItem(libraryReturnKey, JSON.stringify({
+    articlePath: new URL(articleHref, location.origin).pathname,
+    libraryHref: location.pathname + location.search
+  }));
+}
+
 export function InsightsArticleLink({ href, children }: { href: string; children: React.ReactNode }) {
-  return <Link href={href} onClick={() => sessionStorage.setItem(libraryReturnKey, location.pathname + location.search)}>{children}</Link>;
+  return <Link href={href} onClick={() => saveLibraryReturn(href)}>{children}</Link>;
 }
 
 export function SourceEntryLink({ href, id, children }: { href: string; id: string; children: React.ReactNode }) {
   return <Link href={href} id={id} onClick={() => {
-    sessionStorage.setItem(libraryReturnKey, location.pathname + location.search);
+    saveLibraryReturn(href);
     const saved = JSON.stringify({ url: location.pathname + location.search, y: scrollY, id });
     sessionStorage.setItem(returnKey, saved);
     history.replaceState({ ...history.state, insightReturn: saved }, "", location.href);
