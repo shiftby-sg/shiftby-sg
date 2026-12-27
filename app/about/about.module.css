@@ -36,7 +36,8 @@
 .page .hero,.page .section,.page .cta{min-width:0}
 .page .hero>*,.page .section>*,.page .cta>*{min-width:0}
 @media(max-width:74rem){.cta{grid-template-columns:1fr}.cta .actions{justify-items:start}}
-@media(max-width:64rem){.hero,.section{grid-template-columns:1fr}.steps div{grid-template-columns:1fr}}
+@media(max-width:80rem){.steps div{grid-template-columns:1fr}}
+@media(max-width:64rem){.hero,.section{grid-template-columns:1fr}}
 @media(max-width:22rem){.flowLabels{font-size:.7rem}}
 @container(max-width:38rem){.hero h1{font-size:clamp(2rem,9cqw,2.7rem)}}
 .flow{display:block}
@@ -45,3 +46,4 @@
 @media(max-width:56rem){.cta{padding-inline:20px}}
 
 .page .kicker::after{flex:0 1 2.3rem;min-width:0}
+@media(max-width:28rem){.flowLabels{grid-template-columns:1fr;text-align:left;gap:.35rem}.flowLabels b{padding-left:.75rem;border-left:2px solid var(--accent)}}
