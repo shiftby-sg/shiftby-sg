@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "@/app/contact/page.module.css";
 
 const bookingUrl = "https://outlook.office.com/book/ShiftbySGBookingPage@shiftby.sg/?ismsaljsauthenabled";
@@ -23,6 +23,8 @@ export function ContactActions({ articleTitles }: { articleTitles: ArticleTitle[
   const pathname = usePathname();
   const router = useRouter();
   const [changing, setChanging] = useState(false);
+  const emailActionRef = useRef<HTMLAnchorElement>(null);
+  const focusEmailAfterClear = useRef(false);
   const service = searchParams.get("service");
   const capability = searchParams.get("capability");
   const topic = searchParams.get("topic");
@@ -33,17 +35,25 @@ export function ContactActions({ articleTitles }: { articleTitles: ArticleTitle[
     ? `mailto:anandakrishnam@shiftby.sg?subject=${encodeURIComponent(`ShiftBy enquiry — ${title}`)}`
     : "mailto:anandakrishnam@shiftby.sg";
 
+  useEffect(() => {
+    if (!title && focusEmailAfterClear.current) {
+      emailActionRef.current?.focus();
+      focusEmailAfterClear.current = false;
+    }
+  }, [title]);
+
   const choose = (id: string) => {
     const params = new URLSearchParams(searchParams.toString());
     params.delete("service"); params.delete("capability"); params.delete("topic");
     if (id) params.set("service", id);
+    if (!id) focusEmailAfterClear.current = true;
     router.push(`${pathname}${params.size ? `?${params}` : ""}#contact-options`, { scroll: false });
     setChanging(false);
   };
 
   return <div className={styles.actions} id="contact-options">
     <a className={styles.primary} href={bookingUrl} target="_blank" rel="noopener noreferrer" aria-label="Book a 30-minute call in Outlook, opens in a new tab">Book a 30-minute call <span aria-hidden="true">↗</span></a>
-    <a className={styles.emailAction} href={emailUrl}>Email Ananda <span aria-hidden="true">→</span></a>
+    <a ref={emailActionRef} className={styles.emailAction} href={emailUrl}>Email Ananda <span aria-hidden="true">→</span></a>
     <a className={styles.emailAddress} href={emailUrl}>anandakrishnam@shiftby.sg</a>
     <p className={styles.reminder}>Please leave out confidential details and internal documents.</p>
     {title ? <div className={styles.intent}>

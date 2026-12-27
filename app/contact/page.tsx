@@ -28,8 +28,11 @@ export default function ContactPage() {
     <section className={styles.hero} aria-labelledby="contact-title">
       <div className={styles.heroCopy}>
         <p className={styles.kicker}>Contact ShiftBy</p>
-        <h1 id="contact-title">Talk with Ananda about your decision.</h1>
-        <p className={styles.role}>Ananda Krishna Marri, Founder &amp; Principal Advisor</p>
+        <h1 id="contact-title">Talk with Ananda <span>about your decision.</span></h1>
+        <div className={styles.founder}>
+          <p className={styles.founderName}>Ananda Krishna Marri</p>
+          <p className={styles.role}>Founder &amp; Principal Advisor</p>
+        </div>
         <p className={styles.lead}>Bring one question about an existing design or a new requirement.</p>
       </div>
       <Suspense fallback={<ContactActionsFallback />}>
@@ -72,9 +75,11 @@ export default function ContactPage() {
       </details>
       <div className={styles.company}>
         <h2>Company details</h2>
-        <p>ShiftBy Pte. Ltd. · UEN 202426424E</p>
-        <p>2 Venture Drive, #19-18, Vision Exchange, Singapore 608526</p>
-        <Link href="/ai-policy">How ShiftBy uses AI <span aria-hidden="true">→</span></Link>
+        <div className={styles.companyCopy}>
+          <p>ShiftBy Pte. Ltd. · UEN 202426424E</p>
+          <p>2 Venture Drive, #19-18, Vision Exchange, Singapore 608526</p>
+          <Link href="/ai-policy">How ShiftBy uses AI <span aria-hidden="true">→</span></Link>
+        </div>
       </div>
     </section>
   </div>;
