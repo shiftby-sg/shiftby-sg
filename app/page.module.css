@@ -262,12 +262,13 @@
 }
 
 .practice .actions {
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
   gap: .25rem .9rem;
-  white-space: nowrap;
+  min-width: 0;
 }
 
 .practice .actions a {
+  max-width: 100%;
   gap: .3rem;
   font-size: clamp(.8125rem, 3.35vw, 1rem);
 }
@@ -365,4 +366,18 @@
   .practice > div:first-child { align-self: end; }
   .practice .actions { align-self: start; }
   .founder .actions { justify-self: center; align-items: center; }
+}
+
+@container (max-width: 17rem) {
+  .figure figcaption {
+    grid-template-columns: 1fr;
+    gap: .25rem;
+  }
+
+  .figure figcaption span { max-width: none; }
+}
+
+@media (max-width: 20rem) {
+  .practiceMetrics { grid-template-columns: 1fr; }
+  .practiceMetric + .practiceMetric { border: 0; padding-left: 0; }
 }

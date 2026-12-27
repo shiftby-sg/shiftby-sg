@@ -19,9 +19,32 @@ const capabilityLinks = [
 export function GlobalHeader() {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [compact, setCompact] = useState(true);
+  const row = useRef<HTMLDivElement>(null);
   const menuToggle = useRef<HTMLButtonElement>(null);
   const capabilityMenu = useRef<HTMLDetailsElement>(null);
   const mobileNav = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const inner = row.current;
+    if (!inner) return;
+    const brand = inner.querySelector<HTMLElement>(`.${styles.brand}`);
+    const nav = inner.querySelector<HTMLElement>(`.${styles.nav}`);
+    const actions = inner.querySelector<HTMLElement>(`.${styles.actions}`);
+    if (!brand || !nav || !actions) return;
+
+    // Keep the full row measurable as fonts load or the user changes text size.
+    const observer = new ResizeObserver(() => {
+      const style = getComputedStyle(inner);
+      const available = inner.getBoundingClientRect().width
+        - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      const required = brand.getBoundingClientRect().width + nav.getBoundingClientRect().width
+        + actions.getBoundingClientRect().width + 2 * parseFloat(style.columnGap);
+      setCompact(required > available);
+    });
+    for (const element of [inner, brand, nav, actions]) observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const closeOutside = (event: Event) => {
@@ -59,8 +82,8 @@ export function GlobalHeader() {
       if (!toggle?.offsetWidth) setIsMenuOpen(false);
     });
     if (toggle) observer.observe(toggle);
-    const getFocusable = () => Array.from(drawer?.querySelectorAll<HTMLElement>('a, button, [tabindex]:not([tabindex="-1"])') ?? []);
-    getFocusable()[0]?.focus();
+    const getFocusable = () => [toggle, ...Array.from(drawer?.querySelectorAll<HTMLElement>('a, button, [tabindex]:not([tabindex="-1"])') ?? [])].filter((item): item is HTMLElement => !!item);
+    getFocusable()[1]?.focus();
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setIsMenuOpen(false);
@@ -94,8 +117,8 @@ export function GlobalHeader() {
   }, [isMenuOpen]);
 
   return (
-    <header className={styles.header}>
-      <div className={styles.inner}>
+    <header className={styles.header} data-compact={compact}>
+      <div className={styles.inner} ref={row}>
         <Link className={styles.brand} href="/" aria-label={`${siteTitle} Home`}>
           <span className={styles.logoIcon}><BrandLogo size={26} /></span>
           <span>{siteTitle}</span>

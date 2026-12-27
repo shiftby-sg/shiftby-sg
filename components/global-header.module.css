@@ -243,18 +243,23 @@
   text-decoration: none;
 }
 
-@container (max-width: 64rem) {
+.nav, .actions {
+  flex: none;
+  width: max-content;
+}
+
+.header[data-compact="true"] {
   .inner {
-    padding: .6rem clamp(1rem, 5vw, 2rem);
-    gap: .6rem;
-    flex-wrap: wrap;
+    padding-block: .6rem;
   }
 
   .actions { margin-left: auto; }
-  .ctaButton { min-height: 2.75rem; padding-inline: .75rem; }
+
 
   .nav {
-    display: none;
+    position: absolute;
+    right: 100%;
+    visibility: hidden;
   }
 
   .menuToggle {
@@ -275,6 +280,7 @@
     gap: 1.25rem;
     max-height: calc(100dvh - 100% - 1px);
     overflow-y: auto;
+    overflow-wrap: anywhere;
   }
 
   .mobileNavLink {
@@ -307,7 +313,7 @@
   }
 }
 
-@container (max-width: 18rem) {
+@container (max-width: 23rem) {
   .inner {
     flex-wrap: nowrap;
     gap: 8px;
@@ -321,7 +327,9 @@
   }
 
   .actions {
-    display: none;
+    position: absolute;
+    right: 100%;
+    visibility: hidden;
   }
 
   .menuToggle {
