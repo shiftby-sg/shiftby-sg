@@ -23,6 +23,8 @@ export default function ResourceFilterControls({ options, selected, q, sources, 
   const { enterprise, topic } = selected;
 
   useEffect(() => { setCurrent(selected); }, [selected]);
+  useEffect(() => { setTerm(q); }, [q]);
+  useEffect(() => { setOnlySources(sources); }, [sources]);
   useEffect(() => {
     if (enterprise || topic) setShowMore(true);
   }, [enterprise, topic]);
@@ -40,7 +42,7 @@ export default function ResourceFilterControls({ options, selected, q, sources, 
   return (
     <div aria-label="Filter resources" className={styles.filters} role="search">
       <form className={styles.searchBox} onSubmit={(event) => { event.preventDefault(); router.push(resourcesHref(current, 1, term, onlySources)); }}><label htmlFor="insight-search">Search articles</label><input id="insight-search" value={term} onChange={(event) => setTerm(event.target.value)} placeholder="Search articles" /><button type="submit">Search</button></form>
-      <label className={styles.sourceToggle}><input type="checkbox" checked={onlySources} onChange={(event) => { setOnlySources(event.target.checked); router.push(resourcesHref(current, 1, term, event.target.checked)); }} /> With source references</label>
+      <label className={styles.sourceToggle}><input type="checkbox" checked={onlySources} onChange={(event) => { setOnlySources(event.target.checked); router.push(resourcesHref(current, 1, term, event.target.checked)); }} /> With source references (16)</label>
       {isFiltered ? <p className={styles.activeFilters}>{total} articles {current.topic ? `· ${options.topics.find((item) => item.ref === current.topic)?.label ?? ""}` : ""} {q ? `· ${q}` : ""}</p> : null}
       {options.categories.length > 1 ? <div className={styles.filterField}>
         <label htmlFor="resource-category">Article type</label>
@@ -70,6 +72,7 @@ export default function ResourceFilterControls({ options, selected, q, sources, 
               </select>
             </div> : null}
           </div>
+          {showMore ? <button className={styles.moreFilters} onClick={() => { setShowMore(false); document.getElementById("insight-results")?.scrollIntoView(); }} type="button">Show articles ↓</button> : null}
         </>
       ) : null}
       {isFiltered ? <button className={styles.clearFilters} onClick={() => { setCurrent({}); setTerm(""); setOnlySources(false); router.push("/insights", { scroll: false }); }} type="button">Clear all</button> : null}

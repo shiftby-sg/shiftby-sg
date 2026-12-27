@@ -15,6 +15,8 @@ import type { PublicArticleLineage } from "@/lib/public-article-lineage";
 
 import styles from "./article.module.css";
 import ArticleLineageView from "./article-lineage-view";
+import ContextDetails from "./context-details";
+import SourceFallback from "./source-fallback";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -23,19 +25,19 @@ interface PageProps {
 function ArticleContextRail({ article, lineage }: { article: ResourceArticle; lineage?: PublicArticleLineage }) {
   return (
     <aside aria-label="Article context" className={styles.contextRail}>
-      <h2 className={styles.contextTitle}>Article context</h2>
       {lineage ? <ArticleLineageView lineage={lineage} semanticPath={article.semanticPath} /> : null}
+      <ContextDetails>
       {article.hasEditorialCategory ? (
         <section className={styles.contextGroup}>
           <h3 className={styles.contextLabel}>Article type</h3>
           <p className={styles.contextValue}>{article.category}</p>
         </section>
       ) : null}
-      {article.semanticPath.length > 0 ? (
+      {article.semanticPath.some((node) => node.label.trim().toLowerCase() !== "other") ? (
         <section className={styles.contextGroup}>
           <h3 className={styles.contextLabel}>Enterprise context</h3>
           <ol className={styles.semanticPath}>
-            {article.semanticPath.map((node, index) => (
+            {article.semanticPath.filter((node) => node.label.trim().toLowerCase() !== "other").map((node, index) => (
               <li className={styles.pathStep} key={`${node.label}-${index}`}>
                 <strong className={styles.contextValue}>{node.label}</strong>
                 <span className={styles.semanticType}>({node.type})</span>
@@ -94,6 +96,7 @@ function ArticleContextRail({ article, lineage }: { article: ResourceArticle; li
           <a className={styles.sourceLink} href={article.webURL} target="_blank" rel="noopener noreferrer">{article.systemName} ↗</a>
         </section>
       ) : null}
+      </ContextDetails>
     </aside>
   );
 }
@@ -202,7 +205,7 @@ export default async function ResourceArticlePage({ params }: PageProps) {
             <span className={styles.metaItem}>{article.readingTime}</span>
           </div>
 
-          <h1 className={styles.title}>{article.title}</h1>
+          <h1 className={styles.title} tabIndex={-1}>{article.title}</h1>
           {article.subtitle ? <p className={styles.subtitle}>{article.subtitle}</p> : null}
 
           <div className={styles.authorRow}>
@@ -213,6 +216,7 @@ export default async function ResourceArticlePage({ params }: PageProps) {
 
         <div className={hasContext ? styles.contentLayout : undefined}>
           <div className={styles.readingColumn}>
+            {!publicLineage ? <SourceFallback /> : null}
             {/* Executive Summary Box */}
             {(() => {
               const summary = article.markdown.match(/^## Executive Takeaways\s*\n([\s\S]*?)(?=\n## |$)/);

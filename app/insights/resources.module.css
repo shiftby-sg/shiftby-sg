@@ -83,5 +83,6 @@ a.categoryBadge:hover { background: color-mix(in oklch, var(--color-accent) 16%,
 .searchBox button { min-height: 3rem; border: 0; border-radius: .5rem; background: var(--color-accent); color: #fff; padding: .5rem 1rem; cursor: pointer; }
 .sourceToggle { display: inline-flex; gap: .5rem; align-items: center; min-height: 3rem; color: var(--color-accent); font-weight: 600; }
 .sourceToggle input { width: 1.15rem; height: 1.15rem; }
+@media (max-width: 48rem) { .pagination { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .25rem; } .pagination > :first-child { grid-column: 1; } .pagination > :last-child { grid-column: 2; text-align: right; } .pagination .pageStatus { grid-column: 1 / -1; grid-row: 1; text-align: center; } .pagination a, .pagination .pageDisabled { overflow-wrap: anywhere; } }
 .activeFilters { flex-basis: 100%; margin: 0; color: var(--color-ink-muted); }
 @media(max-width:48rem){ .searchBox { width: 100%; } }

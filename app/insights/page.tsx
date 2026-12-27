@@ -14,6 +14,7 @@ import styles from "./resources.module.css";
 import ResourceFilterControls from "./resource-filters";
 import ResourcePagination from "./resource-pagination";
 import sourceNames from "@/lib/insight-sources.json";
+import { RestoreSourceFocus, SourceEntryLink } from "./source-entry-link";
 
 export const metadata: Metadata = getPageMetadata(pageMetadataEntries.resources);
 
@@ -46,6 +47,7 @@ export default async function ResourcesHubPage({ searchParams }: { searchParams:
 
   return (
     <div className={styles.page}>
+      <RestoreSourceFocus />
       <section aria-labelledby="resources-title" className={`${styles.section} ${styles.hero}`}>
         <span className={styles.kicker}>SHIFTBY LIBRARY</span>
         <h1 className={styles.heroTitle} id="resources-title">
@@ -63,7 +65,7 @@ export default async function ResourcesHubPage({ searchParams }: { searchParams:
             <ResourceFilterControls options={options} selected={selected} q={q} sources={sources} total={total} />
           ) : null}
 
-          <p aria-live="polite" className={styles.resultsCount}>
+          <p aria-live="polite" className={styles.resultsCount} id="insight-results">
             {total === 0 ? "0 Articles" : `Showing ${start}–${end} of ${total} ${total === 1 ? "Article" : "Articles"}`}
           </p>
 
@@ -82,7 +84,7 @@ export default async function ResourcesHubPage({ searchParams }: { searchParams:
                   {article.slug === featured?.slug && !isFiltered ? null : <p className={styles.cardExcerpt}>{article.excerpt}</p>}
                   <span className={styles.metaItem}>{article.readingTime}</span>
                 </div>
-                {article.slug in sourceSlugs ? <div className={styles.sourceAction}><span>ShiftBy · {sourceSlugs[article.slug]}</span><Link href={`${insightHref(article.slug)}#sources`}>{article.slug === featured?.slug ? "View source and excerpt" : "View source references"} →</Link></div> : null}
+                {article.slug in sourceSlugs ? <div className={styles.sourceAction}><span>ShiftBy · {sourceSlugs[article.slug]}</span><SourceEntryLink href={`${insightHref(article.slug)}#sources`} id={`source-${article.slug}`}>{article.slug === featured?.slug ? "View source and excerpt" : "View source references"} →</SourceEntryLink></div> : null}
               </article>
             ))}
           </div>

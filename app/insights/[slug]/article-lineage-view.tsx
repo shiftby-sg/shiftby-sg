@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { returnKey } from "../source-entry-link";
 
 import { insightHref } from "@/lib/insight-slugs";
 import type { PublicArticleLineage } from "@/lib/public-article-lineage";
@@ -26,14 +28,23 @@ export default function ArticleLineageView({ lineage, semanticPath }: {
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const inlineOpen = useRef(false);
   const [copied, setCopied] = useState(false);
+  const [copiedId, setCopiedId] = useState("");
+  const router = useRouter();
   useEffect(() => {
     if (location.hash === "#sources") dialog.current?.showModal();
     const onPop = () => { if (location.hash === "#sources") dialog.current?.showModal(); else dialog.current?.close(); };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);
   }, []);
-  function close() { dialog.current?.close(); if (location.hash === "#sources") history.replaceState(null, "", location.pathname + location.search); }
+  function close() {
+    dialog.current?.close();
+    if (sessionStorage.getItem(returnKey)) { router.back(); return; }
+    if (location.hash === "#sources") history.replaceState(null, "", location.pathname + location.search);
+    if (inlineOpen.current) trigger.current?.focus();
+    else document.querySelector<HTMLElement>("h1")?.focus();
+  }
   async function copy() { await navigator.clipboard.writeText(location.origin + location.pathname + "#sources"); setCopied(true); }
 
 
@@ -41,7 +52,7 @@ export default function ArticleLineageView({ lineage, semanticPath }: {
     <section className={styles.contextGroup}>
       <h3 className={styles.contextLabel}>Article sources</h3>
       <p className={styles.lineageIntro}>Source and reference details</p>
-      <button className={styles.lineageTrigger} onClick={() => { history.pushState(null, "", "#sources"); dialog.current?.showModal(); }} ref={trigger} type="button">
+      <button className={styles.lineageTrigger} onClick={() => { inlineOpen.current = true; history.pushState(null, "", "#sources"); dialog.current?.showModal(); }} ref={trigger} type="button">
         View source references →
       </button>
 
@@ -50,7 +61,7 @@ export default function ArticleLineageView({ lineage, semanticPath }: {
         className={styles.lineageDialog}
         onClick={(event) => { if (event.target === dialog.current) close(); }}
         onCancel={(event) => { event.preventDefault(); close(); }}
-        onClose={() => { if (location.hash === "#sources") history.replaceState(null, "", location.pathname + location.search); trigger.current?.focus(); }}
+        onClose={() => { if (location.hash === "#sources" && !sessionStorage.getItem(returnKey)) history.replaceState(null, "", location.pathname + location.search); }}
         ref={dialog}
       >
         <div className={styles.lineageDialogInner}>
@@ -69,9 +80,10 @@ export default function ArticleLineageView({ lineage, semanticPath }: {
             </div>
             <div className={styles.lineageRow}><h3>What this means</h3><p>{lineage.passages[0].excerpt ? "The excerpt identifies the problem this article explores." : "The record connects a capability with a knowledge object. The passage text remains outside this public record."}</p><h3>Recorded relationship</h3><p>{semanticPath.length > 1 ? formatTypePath(semanticPath) : lineage.relationships[0].predicate.replaceAll("_", " ")}</p></div>
             <p>These references show what informed this article version. They do not independently verify each claim.</p>
-            <div className={styles.lineageActions}><button type="button" onClick={copy}>{copied ? "Copied" : "Copy reference link"}</button><a href={locationSafePath(lineage.article.slug)}>Read article →</a></div>
+            <div className={styles.lineageActions}><button type="button" onClick={copy}>{copied ? "Copied" : "Copy source link"}</button><a href={locationSafePath(lineage.article.slug)} onClick={() => sessionStorage.removeItem(returnKey)}>Read article →</a></div>
             <details className={styles.passageDetails}><summary>Technical references</summary>
-              {[["Article",lineage.article.id],["System",lineage.system.id],["Source",lineage.source.id],["Cluster",lineage.cluster.id],...lineage.capabilityIDs.map((id):[string,string]=>["Capability",id]),...lineage.relationships.flatMap((r):[string,string][]=>[["Relationship",r.id],["From",r.fromObjectID],["To",r.toObjectID]]),...lineage.passages.map((p):[string,string]=>["Passage",p.id])].map(([label,id],index)=><div className={styles.referenceItem} key={`${label}-${index}`}><strong>{label}</strong><code>{id}</code><button type="button" onClick={() => navigator.clipboard.writeText(id)}>Copy</button></div>)}
+              {[["Article and source",[["Article",lineage.article.id],["System",lineage.system.id],["Source",lineage.source.id]]],["Knowledge path",[["Cluster",lineage.cluster.id],...lineage.capabilityIDs.map((id):[string,string]=>["Capability",id]),...lineage.relationships.flatMap((r):[string,string][]=>[["Relationship · "+r.predicate,r.id],["From",r.fromObjectID],["To",r.toObjectID]])]],["Passages",lineage.passages.map((p):[string,string]=>["Passage",p.id])]].map(([group,items])=><section key={group as string}><h3>{group as string}</h3>{(items as [string,string][]).map(([label,id],index)=><div className={styles.referenceItem} key={`${label}-${index}`}><strong>{label}</strong><code>{id}</code><button type="button" onClick={async () => { await navigator.clipboard.writeText(id); setCopiedId(id); }} aria-label={`Copy ${label} identifier`}>{copiedId === id ? "Copied" : "Copy"}</button></div>)}</section>)}
+              <span aria-live="polite" className={styles.visuallyHidden}>{copiedId ? "Identifier copied" : ""}</span>
             </details>
             <details className={styles.passageDetails}><summary>How this article was developed</summary><p>Inspiral connects source passages with knowledge and relationships. ContentStudio records the references selected for an article version. ShiftBy publishes the article and its public references.</p></details>
           </div>
