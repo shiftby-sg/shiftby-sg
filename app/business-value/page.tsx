@@ -8,6 +8,7 @@ export const metadata = getPageMetadata(pageMetadataEntries.businessValue);
 function PolicyIllustration() {
   return <div className={styles.illustration} role="img" aria-label="An earlier review and a new request connect to the same policy record">
     <svg className={styles.connectors} viewBox="0 0 500 180" preserveAspectRatio="none" aria-hidden="true"><path d="M120 110 C170 110 175 75 215 75 M285 75 C325 75 330 110 380 110" /></svg>
+    <svg className={styles.compactConnectors} viewBox="0 0 500 310" preserveAspectRatio="none" aria-hidden="true"><path d="M250 55 C250 115 125 110 125 160 M250 55 C250 115 375 110 375 160" /></svg>
     <div className={styles.sheet}><i /><i /><i /><i /></div>
     <div className={styles.record}>Policy<br />record</div>
     <div className={styles.sheet}><i /><i /><i /><i /></div>
