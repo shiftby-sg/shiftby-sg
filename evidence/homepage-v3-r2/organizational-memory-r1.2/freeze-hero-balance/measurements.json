@@ -1,0 +1,674 @@
+[
+  {
+    "width": 320,
+    "scale": 100,
+    "documentWidth": 320,
+    "heroColumns": "294.406px",
+    "figureTop": 337,
+    "figureWidth": 294,
+    "captionTops": [
+      451,
+      451,
+      451
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 340,
+    "scale": 100,
+    "documentWidth": 340,
+    "heroColumns": "312.812px",
+    "figureTop": 340,
+    "figureWidth": 313,
+    "captionTops": [
+      460,
+      460,
+      460
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 360,
+    "scale": 100,
+    "documentWidth": 360,
+    "heroColumns": "331.219px",
+    "figureTop": 343,
+    "figureWidth": 331,
+    "captionTops": [
+      470,
+      470,
+      470
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 375,
+    "scale": 100,
+    "documentWidth": 375,
+    "heroColumns": "345px",
+    "figureTop": 344,
+    "figureWidth": 345,
+    "captionTops": [
+      476,
+      476,
+      476
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 390,
+    "scale": 100,
+    "documentWidth": 390,
+    "heroColumns": "358.812px",
+    "figureTop": 346,
+    "figureWidth": 359,
+    "captionTops": [
+      482,
+      482,
+      482
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 414,
+    "scale": 100,
+    "documentWidth": 414,
+    "heroColumns": "380.906px",
+    "figureTop": 352,
+    "figureWidth": 381,
+    "captionTops": [
+      496,
+      496,
+      496
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 440,
+    "scale": 100,
+    "documentWidth": 440,
+    "heroColumns": "404.812px",
+    "figureTop": 359,
+    "figureWidth": 405,
+    "captionTops": [
+      511,
+      511,
+      511
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 517,
+    "scale": 100,
+    "documentWidth": 517,
+    "heroColumns": "475.656px",
+    "figureTop": 341,
+    "figureWidth": 476,
+    "captionTops": [
+      518,
+      518,
+      518
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 600,
+    "scale": 100,
+    "documentWidth": 600,
+    "heroColumns": "552px",
+    "figureTop": 350,
+    "figureWidth": 552,
+    "captionTops": [
+      553,
+      553,
+      553
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 601,
+    "scale": 100,
+    "documentWidth": 601,
+    "heroColumns": "510.844px",
+    "figureTop": 372,
+    "figureWidth": 511,
+    "captionTops": [
+      561,
+      561,
+      561
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 768,
+    "scale": 100,
+    "documentWidth": 768,
+    "heroColumns": "652.797px",
+    "figureTop": 364,
+    "figureWidth": 653,
+    "captionTops": [
+      603,
+      603,
+      603
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 833,
+    "scale": 100,
+    "documentWidth": 833,
+    "heroColumns": "710.719px",
+    "figureTop": 371,
+    "figureWidth": 711,
+    "captionTops": [
+      630,
+      630,
+      630
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1024,
+    "scale": 100,
+    "documentWidth": 1024,
+    "heroColumns": "896px",
+    "figureTop": 398,
+    "figureWidth": 896,
+    "captionTops": [
+      722,
+      722,
+      722
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1100,
+    "scale": 100,
+    "documentWidth": 1100,
+    "heroColumns": "972px",
+    "figureTop": 421,
+    "figureWidth": 972,
+    "captionTops": [
+      770,
+      770,
+      770
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1101,
+    "scale": 100,
+    "documentWidth": 1101,
+    "heroColumns": "453.469px 453.484px 0px",
+    "figureTop": 219,
+    "figureWidth": 453,
+    "captionTops": [
+      388,
+      388,
+      388
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1200,
+    "scale": 100,
+    "documentWidth": 1200,
+    "heroColumns": "500px 500px 0px",
+    "figureTop": 228,
+    "figureWidth": 500,
+    "captionTops": [
+      414,
+      414,
+      414
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1280,
+    "scale": 100,
+    "documentWidth": 1280,
+    "heroColumns": "529.594px 529.609px 0px",
+    "figureTop": 233,
+    "figureWidth": 530,
+    "captionTops": [
+      429,
+      429,
+      429
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1360,
+    "scale": 100,
+    "documentWidth": 1360,
+    "heroColumns": "527.203px 527.203px 0px",
+    "figureTop": 242,
+    "figureWidth": 527,
+    "captionTops": [
+      437,
+      437,
+      437
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1379,
+    "scale": 100,
+    "documentWidth": 1379,
+    "heroColumns": "526.625px 526.641px 0px",
+    "figureTop": 243,
+    "figureWidth": 527,
+    "captionTops": [
+      438,
+      438,
+      438
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1380,
+    "scale": 100,
+    "documentWidth": 1380,
+    "heroColumns": "526.594px 526.609px 0px",
+    "figureTop": 243,
+    "figureWidth": 527,
+    "captionTops": [
+      438,
+      438,
+      438
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1400,
+    "scale": 100,
+    "documentWidth": 1400,
+    "heroColumns": "526px 526px 0px",
+    "figureTop": 244,
+    "figureWidth": 526,
+    "captionTops": [
+      438,
+      438,
+      438
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1440,
+    "scale": 100,
+    "documentWidth": 1440,
+    "heroColumns": "524.797px 524.812px 0px",
+    "figureTop": 244,
+    "figureWidth": 525,
+    "captionTops": [
+      438,
+      438,
+      438
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1600,
+    "scale": 100,
+    "documentWidth": 1600,
+    "heroColumns": "520px 520px 0px",
+    "figureTop": 245,
+    "figureWidth": 520,
+    "captionTops": [
+      437,
+      437,
+      437
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1920,
+    "scale": 100,
+    "documentWidth": 1920,
+    "heroColumns": "520px 520px 0px",
+    "figureTop": 245,
+    "figureWidth": 520,
+    "captionTops": [
+      437,
+      437,
+      437
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 320,
+    "scale": 200,
+    "documentWidth": 320,
+    "heroColumns": "294.406px",
+    "figureTop": 999,
+    "figureWidth": 294,
+    "captionTops": [
+      1125,
+      1186,
+      1247
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 340,
+    "scale": 200,
+    "documentWidth": 340,
+    "heroColumns": "312.812px",
+    "figureTop": 999,
+    "figureWidth": 313,
+    "captionTops": [
+      1131,
+      1192,
+      1253
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 360,
+    "scale": 200,
+    "documentWidth": 360,
+    "heroColumns": "331.219px",
+    "figureTop": 903,
+    "figureWidth": 331,
+    "captionTops": [
+      1042,
+      1103,
+      1163
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 375,
+    "scale": 200,
+    "documentWidth": 375,
+    "heroColumns": "345px",
+    "figureTop": 903,
+    "figureWidth": 345,
+    "captionTops": [
+      1047,
+      1107,
+      1168
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 390,
+    "scale": 200,
+    "documentWidth": 390,
+    "heroColumns": "358.812px",
+    "figureTop": 862,
+    "figureWidth": 359,
+    "captionTops": [
+      1010,
+      1071,
+      1132
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 414,
+    "scale": 200,
+    "documentWidth": 414,
+    "heroColumns": "380.906px",
+    "figureTop": 814,
+    "figureWidth": 381,
+    "captionTops": [
+      970,
+      1031,
+      1091
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 440,
+    "scale": 200,
+    "documentWidth": 440,
+    "heroColumns": "404.812px",
+    "figureTop": 766,
+    "figureWidth": 405,
+    "captionTops": [
+      930,
+      991,
+      1052
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 517,
+    "scale": 200,
+    "documentWidth": 517,
+    "heroColumns": "475.656px",
+    "figureTop": 741,
+    "figureWidth": 476,
+    "captionTops": [
+      931,
+      991,
+      1052
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 600,
+    "scale": 200,
+    "documentWidth": 600,
+    "heroColumns": "552px",
+    "figureTop": 716,
+    "figureWidth": 552,
+    "captionTops": [
+      932,
+      932,
+      932
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 601,
+    "scale": 200,
+    "documentWidth": 601,
+    "heroColumns": "465px",
+    "figureTop": 863,
+    "figureWidth": 465,
+    "captionTops": [
+      1048,
+      1109,
+      1170
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 768,
+    "scale": 200,
+    "documentWidth": 768,
+    "heroColumns": "632px",
+    "figureTop": 747,
+    "figureWidth": 632,
+    "captionTops": [
+      990,
+      990,
+      990
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 833,
+    "scale": 200,
+    "documentWidth": 833,
+    "heroColumns": "697px",
+    "figureTop": 754,
+    "figureWidth": 697,
+    "captionTops": [
+      1020,
+      1020,
+      1020
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1024,
+    "scale": 200,
+    "documentWidth": 1024,
+    "heroColumns": "870.422px",
+    "figureTop": 723,
+    "figureWidth": 870,
+    "captionTops": [
+      1050,
+      1050,
+      1050
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1100,
+    "scale": 200,
+    "documentWidth": 1100,
+    "heroColumns": "935px",
+    "figureTop": 731,
+    "figureWidth": 935,
+    "captionTops": [
+      1080,
+      1080,
+      1080
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1101,
+    "scale": 200,
+    "documentWidth": 1101,
+    "heroColumns": "935.844px",
+    "figureTop": 748,
+    "figureWidth": 936,
+    "captionTops": [
+      1097,
+      1097,
+      1097
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1200,
+    "scale": 200,
+    "documentWidth": 1200,
+    "heroColumns": "1020px",
+    "figureTop": 758,
+    "figureWidth": 1020,
+    "captionTops": [
+      1136,
+      1136,
+      1136
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1280,
+    "scale": 200,
+    "documentWidth": 1280,
+    "heroColumns": "1088px",
+    "figureTop": 766,
+    "figureWidth": 1088,
+    "captionTops": [
+      1168,
+      1168,
+      1168
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1360,
+    "scale": 200,
+    "documentWidth": 1360,
+    "heroColumns": "1156px",
+    "figureTop": 776,
+    "figureWidth": 1156,
+    "captionTops": [
+      1202,
+      1202,
+      1202
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1379,
+    "scale": 200,
+    "documentWidth": 1379,
+    "heroColumns": "544.719px 544.719px",
+    "figureTop": 462,
+    "figureWidth": 545,
+    "captionTops": [
+      676,
+      676,
+      676
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1380,
+    "scale": 200,
+    "documentWidth": 1380,
+    "heroColumns": "545.094px 545.109px",
+    "figureTop": 462,
+    "figureWidth": 545,
+    "captionTops": [
+      676,
+      676,
+      676
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1400,
+    "scale": 200,
+    "documentWidth": 1400,
+    "heroColumns": "553px 553px",
+    "figureTop": 463,
+    "figureWidth": 553,
+    "captionTops": [
+      679,
+      679,
+      679
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1440,
+    "scale": 200,
+    "documentWidth": 1440,
+    "heroColumns": "568.812px 568.812px",
+    "figureTop": 465,
+    "figureWidth": 569,
+    "captionTops": [
+      686,
+      686,
+      686
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1600,
+    "scale": 200,
+    "documentWidth": 1600,
+    "heroColumns": "632px 632px",
+    "figureTop": 445,
+    "figureWidth": 632,
+    "captionTops": [
+      689,
+      689,
+      689
+    ],
+    "overflowWords": []
+  },
+  {
+    "width": 1920,
+    "scale": 200,
+    "documentWidth": 1920,
+    "heroColumns": "774.406px 774.406px",
+    "figureTop": 484,
+    "figureWidth": 774,
+    "captionTops": [
+      777,
+      777,
+      777
+    ],
+    "overflowWords": []
+  }
+]
