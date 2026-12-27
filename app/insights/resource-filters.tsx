@@ -14,8 +14,10 @@ interface FilterOptions {
   topics: TaxonomyLabel[];
 }
 
-export default function ResourceFilterControls({ options, selected }: { options: FilterOptions; selected: ResourceFilters }) {
+export default function ResourceFilterControls({ options, selected, q, sources, total }: { options: FilterOptions; selected: ResourceFilters; q: string; sources: boolean; total: number }) {
   const router = useRouter();
+  const [term, setTerm] = useState(q);
+  const [onlySources, setOnlySources] = useState(sources);
   const [current, setCurrent] = useState<ResourceFilters>(selected);
   const [showMore, setShowMore] = useState(Boolean(selected.enterprise || selected.topic));
   const { enterprise, topic } = selected;
@@ -29,15 +31,18 @@ export default function ResourceFilterControls({ options, selected }: { options:
     const next = { ...current, [key]: value || undefined };
     setCurrent(next);
     if (value && (key === "enterprise" || key === "topic")) setShowMore(true);
-    router.push(resourcesHref(next), { scroll: false });
+    router.push(resourcesHref(next, 1, term, onlySources), { scroll: false });
   }
 
-  const isFiltered = Boolean(current.category || current.enterprise || current.topic);
+  const isFiltered = Boolean(current.category || current.enterprise || current.topic || q || sources);
   const hasAdvancedChoices = options.enterprise.length + options.topics.length > 0;
 
   return (
     <div aria-label="Filter resources" className={styles.filters} role="search">
-      {options.categories.length ? <div className={styles.filterField}>
+      <form className={styles.searchBox} onSubmit={(event) => { event.preventDefault(); router.push(resourcesHref(current, 1, term, onlySources)); }}><label htmlFor="insight-search">Search articles</label><input id="insight-search" value={term} onChange={(event) => setTerm(event.target.value)} placeholder="Search articles" /><button type="submit">Search</button></form>
+      <label className={styles.sourceToggle}><input type="checkbox" checked={onlySources} onChange={(event) => { setOnlySources(event.target.checked); router.push(resourcesHref(current, 1, term, event.target.checked)); }} /> With source references</label>
+      {isFiltered ? <p className={styles.activeFilters}>{total} articles {current.topic ? `· ${options.topics.find((item) => item.ref === current.topic)?.label ?? ""}` : ""} {q ? `· ${q}` : ""}</p> : null}
+      {options.categories.length > 1 ? <div className={styles.filterField}>
         <label htmlFor="resource-category">Article type</label>
         <select id="resource-category" onChange={(event) => changeFilter("category", event.target.value)} value={current.category ?? ""}>
           <option value="">All types</option>
@@ -47,7 +52,7 @@ export default function ResourceFilterControls({ options, selected }: { options:
       {hasAdvancedChoices ? (
         <>
           <button aria-controls="resource-advanced-filters" aria-expanded={showMore} className={styles.moreFilters} onClick={() => setShowMore(!showMore)} type="button">
-            <span aria-hidden="true">☷</span> {showMore ? "Fewer filters" : "More filters"}
+            <span aria-hidden="true">☷</span> {showMore ? "Filters −" : "Filters +"}
           </button>
           <div className={`${styles.advancedFilters} ${showMore ? styles.advancedFiltersOpen : ""}`} id="resource-advanced-filters">
             {options.enterprise.length ? <div className={styles.filterField}>
@@ -67,7 +72,7 @@ export default function ResourceFilterControls({ options, selected }: { options:
           </div>
         </>
       ) : null}
-      {isFiltered ? <button className={styles.clearFilters} onClick={() => { setCurrent({}); router.push("/resources", { scroll: false }); }} type="button">Clear all</button> : null}
+      {isFiltered ? <button className={styles.clearFilters} onClick={() => { setCurrent({}); setTerm(""); setOnlySources(false); router.push("/insights", { scroll: false }); }} type="button">Clear all</button> : null}
     </div>
   );
 }

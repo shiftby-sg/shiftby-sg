@@ -1,7 +1,9 @@
 import Link from "next/link";
+import { storedSlug, insightHref } from "@/lib/insight-slugs";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 import { fallbackSiteUrl } from "@/content/discoverability";
 import {
@@ -99,13 +101,13 @@ function ArticleContextRail({ article, lineage }: { article: ResourceArticle; li
 export async function generateStaticParams() {
   const articles = getResourceSummaries();
   return articles.map((article) => ({
-    slug: article.slug
+    slug: insightHref(article.slug).split("/").pop()!
   }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = getResourceBySlug(slug);
+  const article = getResourceBySlug(storedSlug(slug) ?? "");
 
   if (!article) {
     return {
@@ -114,7 +116,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? fallbackSiteUrl;
-  const pageUrl = `${siteUrl}/resources/${article.slug}`;
+  const pageUrl = `${siteUrl}${insightHref(article.slug)}`;
 
   return {
     title: {
@@ -146,14 +148,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ResourceArticlePage({ params }: PageProps) {
   const { slug } = await params;
-  const article = getResourceBySlug(slug);
+  const article = getResourceBySlug(storedSlug(slug) ?? "");
 
   if (!article) {
     notFound();
   }
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? fallbackSiteUrl;
-  const pageUrl = `${siteUrl}/resources/${article.slug}`;
+  const pageUrl = `${siteUrl}${insightHref(article.slug)}`;
 
   const articleStructuredData = {
     "@context": "https://schema.org",
@@ -187,8 +189,8 @@ export default async function ResourceArticlePage({ params }: PageProps) {
       />
       <article className={`${styles.container} ${hasContext ? styles.contextPage : ""}`}>
         {/* Back Link */}
-        <Link className={styles.backLink} href="/resources">
-          ← Back to all resources
+        <Link className={styles.backLink} href="/insights">
+          ← Back to Insights
         </Link>
 
         {/* Header */}
@@ -217,13 +219,13 @@ export default async function ResourceArticlePage({ params }: PageProps) {
               if (!summary) return null;
               return <div className={styles.summaryBox}>
                 <h2 className={styles.summaryTitle}>Executive Takeaways</h2>
-                <ReactMarkdown>{summary[1]}</ReactMarkdown>
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{summary[1]}</ReactMarkdown>
               </div>;
             })()}
 
             {/* Article Body */}
             <div className={styles.articleBody} data-testid="article-body">
-              <ReactMarkdown>{article.markdown.replace(/^## Executive Takeaways\s*\n[\s\S]*?(?=\n## |$)/, "").trim()}</ReactMarkdown>
+              <ReactMarkdown remarkPlugins={[remarkGfm]}>{article.markdown.replace(/^## Executive Takeaways\s*\n[\s\S]*?(?=\n## |$)/, "").trim()}</ReactMarkdown>
             </div>
           </div>
           {hasContext ? <ArticleContextRail article={article} lineage={publicLineage} /> : null}

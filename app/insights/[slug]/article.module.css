@@ -557,6 +557,23 @@
   text-underline-offset: 0.15em;
 }
 
+.articleBody table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+}
+
+.articleBody th,
+.articleBody td {
+  padding: .65rem .8rem;
+  border: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+}
+
 .calloutBlock {
   padding: 1.5rem 1.75rem;
   background: var(--color-surface, #ffffff);
@@ -643,3 +660,11 @@
   color: #ffffff;
   transform: translateY(-1px);
 }
+.lineageHeader { position: sticky; top: 0; background: #fff; z-index: 2; }
+.lineageActions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-block: 1.5rem; }
+.lineageActions button { border: 0; background: var(--color-accent); color: white; border-radius: .5rem; padding: .8rem 1rem; cursor: pointer; }
+.lineageActions a { color: var(--color-accent); font-weight: 700; }
+.referenceItem { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .25rem .75rem; border-bottom: 1px solid var(--color-line); padding: .75rem 0; }
+.referenceItem code { grid-column: 1 / -1; overflow-wrap: anywhere; word-break: break-all; }
+.referenceItem button { grid-column: 2; grid-row: 1; background: none; border: 0; color: var(--color-accent); cursor: pointer; }
+@media(max-width:64rem){ .contextRail { order: -1; margin: 0 0 2rem; padding-left: 0; border-left: 0; } .contentLayout { display: flex; flex-direction: column; } }

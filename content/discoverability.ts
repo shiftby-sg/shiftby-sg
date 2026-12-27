@@ -96,9 +96,9 @@ export const pageMetadataEntries = {
     description: "Explore how reusing evidence from earlier decisions could reduce repeated work and how to assess its value."
   },
   resources: {
-    title: "Resources & Insights",
-    seoTitle: "ShiftBy Resources | Doctrine Essays, Briefs & Research",
-    path: "/resources",
+    title: "Insights",
+    seoTitle: "ShiftBy Insights | Enterprise Knowledge, AI and Accountability",
+    path: "/insights",
     description:
       "Essays, executive briefs, and technical guidance on preserving understanding, reducing AI drift, and sustaining human accountability across distributed execution."
   },

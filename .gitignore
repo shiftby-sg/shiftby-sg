@@ -16,3 +16,4 @@ plan/
 docs/
 .DS_Store
 mockups/
+.vercel
