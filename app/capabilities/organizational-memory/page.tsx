@@ -26,7 +26,7 @@ function ContinuityIllustration() {
         <g transform="translate(138 15) skewX(-7)"><rect width="78" height="106" rx="6" fill="url(#memoryLavender)" stroke="#988aff" strokeWidth="1.5" /><path d="M12 17h34M12 30h54M12 43h54M12 56h54M12 69h54M12 82h35" stroke="#bcb3f6" strokeWidth="2" /><path d="M11 43h61v10H11zM11 43h61M11 56h34" fill="#c4b3ff" stroke="#514bbb" strokeWidth="2" /></g>
         <g transform="translate(264 15) skewX(-7)"><rect width="78" height="106" rx="6" fill="url(#memoryLavender)" stroke="#988aff" strokeWidth="1.5" /><path d="M12 17h34M12 30h54M12 43h54" stroke="#bcb3f6" strokeWidth="2" /><circle cx="38" cy="72" r="21" fill="#f9f8ff" stroke="#514bbb" strokeWidth="2" /><path d="M53 87l17 17" stroke="#514bbb" strokeWidth="5" /><text x="38" y="80" fill="#514bbb" stroke="none" textAnchor="middle" fontSize="24" fontWeight="700">?</text></g>
       </g>
-      <g fill="#59616d" fontFamily="var(--font-body), sans-serif" fontSize="13" textAnchor="middle"><text x="51" y="157">Original context</text><text x="177" y="157">What changed</text><text x="303" y="157">Still applicable?</text></g>
+      <g fill="#59616d" fontFamily="var(--font-body), sans-serif" fontSize="16" textAnchor="middle"><text x="51" y="157">Original context</text><text x="177" y="157">What changed</text><text x="303" y="157">Still applicable?</text></g>
     </svg>
   );
 }

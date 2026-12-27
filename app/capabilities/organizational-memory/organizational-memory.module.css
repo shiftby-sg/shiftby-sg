@@ -1,7 +1,7 @@
 .page {
   --ink: var(--color-ink, #0c1116);
   --muted: var(--color-ink-muted, #59616d);
-  --accent: var(--color-accent, #514bbb);
+  --accent: #514bbb;
   --line: var(--color-line, #d9d6ee);
   color: var(--ink);
   background: #fff;
@@ -191,36 +191,34 @@
 
 .cta a span { font-size: 1.2em; }
 
-@media (max-width: 52rem) {
+@media (max-width: 1100px) {
   .hero,
   .split { grid-template-columns: 1fr; }
   .hero { gap: 2rem; }
   .cta { grid-template-columns: 1fr; }
   .cta a { justify-self: start; }
+  .example dl div { grid-template-columns: 1fr; gap: .2rem; }
 }
 
-@media (max-width: 32.25rem) {
+@media (max-width: 600px) {
+  .page { width: 100vw; margin-left: calc(50% - 50vw); }
   .section { padding: 3.5rem clamp(12px, 4vw, 24px); }
   .hero { padding-block: 2.5rem 3rem; gap: 2rem; }
   .hero h1 { font-size: clamp(1.25rem, 8vw, 2.4rem); }
   .eyebrow { font-size: clamp(.5rem, 3.5vw, .78rem); letter-spacing: .06em; }
-  .heroCopy > p { font-size: clamp(.875rem, 4vw, 1.08rem); }
+  .heroCopy > p { font-size: clamp(1rem, 4vw, 1.08rem); }
   .split { gap: 2rem; }
   .split h2 { font-size: clamp(1.1rem, 6vw, 2.2rem); }
   .copy,
-  .lead { font-size: clamp(.875rem, 4vw, 1.08rem); }
+  .lead { font-size: clamp(1rem, 4vw, 1.08rem); }
   .steps strong { font-size: 1rem; }
   .steps span,
   .example,
-  .questions li { font-size: clamp(.875rem, 4vw, 1rem); }
+  .questions li { font-size: clamp(1rem, 4vw, 1rem); }
   .example dl div { grid-template-columns: 1fr; gap: .2rem; }
   .example { padding: clamp(12px, 4vw, 24px); }
   .example dd { min-width: 0; }
   .cta { padding-block: 3.5rem; }
-  .cta a { width: 100%; min-width: 0; white-space: normal; }
-}
-
-@media (max-width: 360px) {
-  .page { width: 100vw; margin-left: calc(50% - 50vw); }
   .cta h2 { font-size: clamp(1.25rem, 6vw, 2rem); }
+  .cta a { width: 100%; min-width: 0; white-space: normal; }
 }
