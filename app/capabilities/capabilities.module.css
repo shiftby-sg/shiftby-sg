@@ -15,7 +15,7 @@
 .capabilityNav strong, .capabilityNav small { display: block; }
 .capabilityNav strong { color: var(--accent); font-size: 1.1rem; }
 .capabilityNav small { margin-top: 0.3rem; color: var(--muted); font-size: 1rem; }
-.capability { display: grid; grid-template-areas: "copy example" "link example"; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; align-content: start; column-gap: clamp(2rem, 6vw, 6rem); row-gap: 1.75rem; min-height: min(calc(100svh - 5rem), 52rem); padding-block: clamp(4rem, 7vw, 6rem); border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+.capability { display: grid; grid-template-areas: "copy example" "link example"; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; align-content: start; column-gap: clamp(2rem, 6vw, 6rem); row-gap: 1.75rem; min-height: clamp(560px, 66svh, 640px); padding-block: clamp(4rem, 7vw, 6rem); border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
 .capabilityCopy { grid-area: copy; }
 .longName { display: inline-block; max-width: 100%; vertical-align: bottom; }
 .capability h2 { margin-top: 1rem; font-size: clamp(2.4rem, 4.5vw, 4rem); }
@@ -42,7 +42,7 @@
 @container (max-width: 52rem) {
   .hero, .capability { grid-template-columns: minmax(0, 1fr); }
   .capabilityNav { border-left: 0; padding-left: 0; }
-  .capability { grid-template-areas: "copy" "example" "link"; grid-template-rows: auto auto auto; row-gap: 1.5rem; }
+  .capability { grid-template-areas: "copy" "example" "link"; grid-template-rows: auto auto auto; row-gap: 1.5rem; min-height: 0; }
   .closing { grid-template-columns: auto minmax(0, 1fr); }
   .closing h2 { grid-column: 1 / -1; }
   .quietLinks { flex-wrap: wrap; }
