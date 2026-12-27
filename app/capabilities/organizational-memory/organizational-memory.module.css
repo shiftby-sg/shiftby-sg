@@ -10,6 +10,8 @@
 .page,
 .page * { box-sizing: border-box; }
 
+.page { overflow-wrap: anywhere; }
+
 .page h1,
 .page h2,
 .page p,
@@ -41,10 +43,7 @@
 .cta > * { min-width: 0; }
 
 .eyebrow {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: .8rem;
+  display: block;
   color: var(--accent);
   font-size: .78rem;
   font-weight: 700;
@@ -53,7 +52,7 @@
   text-transform: uppercase;
 }
 
-.eyebrow span { width: 2.3rem; height: 2px; background: currentColor; flex: none; }
+.eyebrow span { display: inline-block; width: 2.3rem; height: 2px; margin-left: .8rem; background: currentColor; vertical-align: middle; }
 
 .hero h1 {
   max-width: 39rem;
@@ -200,9 +199,10 @@
 }
 
 @media (max-width: 32.25rem) {
-  .section { padding-block: 3.5rem; }
+  .section { padding: 3.5rem clamp(12px, 4vw, 24px); }
   .hero { padding-block: 2.5rem 3rem; gap: 2rem; }
-  .hero h1 { font-size: clamp(1.75rem, 7.5vw, 2.4rem); }
+  .hero h1 { font-size: clamp(1.25rem, 8vw, 2.4rem); }
+  .eyebrow { font-size: clamp(.625rem, 3.5vw, .78rem); letter-spacing: .08em; }
   .heroCopy > p { font-size: 1.08rem; }
   .split { gap: 2rem; }
   .split h2 { font-size: clamp(1.65rem, 7vw, 2.2rem); }
