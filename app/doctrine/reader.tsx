@@ -17,8 +17,23 @@ export default function DoctrineReader() {
   let lastContentsHref="#founder-proposition";
   const onClick=(event:MouseEvent)=>{const a=(event.target as HTMLElement).closest<HTMLAnchorElement>("a");if(!a||!root.contains(a))return;const href=a.getAttribute("href");if(a.classList.contains("back-contents")){event.preventDefault();showContents("#"+a.closest("section")?.id);return}if(!a.closest(".contents,.mobile-contents")||!href?.startsWith("#"))return;event.preventDefault();lastContentsHref=href;if(!history.state?.kind)history.replaceState(location.hash&&location.hash!=="#contents"?{kind:"section",id:location.hash}:{kind:"contents",focus:href},"",location.href);showSection(href)};
   const onPop=(event:PopStateEvent)=>requestAnimationFrame(()=>{const state=event.state;if(state?.kind==="contents")showContents(state.focus,false);else if(state?.kind==="section")showSection(state.id,false);else if(location.hash==="#contents")showContents(lastContentsHref,false);else if(location.hash)showSection(location.hash,false);else{contents.open=false;root.querySelector<HTMLElement>(".hero h1")?.focus({preventScroll:true});window.scrollTo(0,0)}});
-  root.addEventListener("click",onClick);window.addEventListener("popstate",onPop);window.addEventListener("resize",sync);const observer=new ResizeObserver(sync);observer.observe(measure);if(header)observer.observe(header);sync();if(location.hash==="#contents")requestAnimationFrame(()=>{contents.open=visibleContents()===contents;contents.querySelector("summary")?.focus();contents.scrollIntoView({block:"start"})});else if(location.hash)requestAnimationFrame(()=>showSection(location.hash,false));
-  return()=>{root.removeEventListener("click",onClick);window.removeEventListener("popstate",onPop);window.removeEventListener("resize",sync);observer.disconnect();measure.remove()};
+  root.addEventListener("click",onClick);window.addEventListener("popstate",onPop);window.addEventListener("resize",sync);const observer=new ResizeObserver(sync);observer.observe(measure);if(header)observer.observe(header);sync();
+
+  const initialFocus = requestAnimationFrame(() => {
+    if (location.hash === "#contents") {
+      if (visibleContents() === sidebar) {
+        showContents(lastContentsHref, false);
+      } else {
+        contents.open = true;
+        contents.querySelector("summary")?.focus({ preventScroll: true });
+        contents.scrollIntoView({ block: "start" });
+      }
+    } else if (location.hash) {
+      showSection(location.hash, false);
+    }
+  });
+
+  return()=>{cancelAnimationFrame(initialFocus);root.removeEventListener("click",onClick);window.removeEventListener("popstate",onPop);window.removeEventListener("resize",sync);observer.disconnect();measure.remove()};
  },[]);
  return <div ref={rootRef} className="doctrineR19" dangerouslySetInnerHTML={{__html:doctrineContent}} />;
 }
