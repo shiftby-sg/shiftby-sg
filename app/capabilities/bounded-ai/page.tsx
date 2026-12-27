@@ -148,8 +148,9 @@ export default function BoundedAiPage() {
           ))}
         </ol>
         <aside className={styles.baselineNote}>
-          <strong>Controls show how work is bounded.</strong>
-          <p>Here, drift means an unintended departure from agreed purpose, context, responsibilities or result requirements. It does not mean statistical or model drift. A reduction claim needs comparable, representative runs assessed against explicit expectations and measured against a stated baseline or justified comparator. Controls alone do not prove a reduction.</p>
+          <strong>What counts as reduced drift?</strong>
+          <p>Drift means departing from agreed purpose, context, responsibilities, result requirements or permitted progression. It does not mean statistical or model drift.</p>
+          <p>Compare representative runs against explicit expectations and a stated baseline or justified comparator. Controls alone do not prove a reduction.</p>
         </aside>
       </section>
 
@@ -159,7 +160,7 @@ export default function BoundedAiPage() {
           <h2 id="bounded-cta-title">Define the boundary before the workflow depends on AI.</h2>
           <p>ShiftBy helps teams design explicit responsibilities, checks, pause conditions and resource limits for AI tasks and agents.</p>
         </div>
-        <Link className={styles.ctaLink} href="/services#bounded-ai">Explore AI &amp; Agentic Solution Architecture <span aria-hidden="true">→</span></Link>
+        <Link className={styles.ctaLink} href="/services#bounded-ai">Explore Bounded AI services <span aria-hidden="true">→</span></Link>
       </section>
 
       <CapabilitySwitcher currentSlug="bounded-ai" />

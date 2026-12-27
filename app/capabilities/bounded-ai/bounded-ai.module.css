@@ -95,7 +95,7 @@
 
 .diagramFlow {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: clamp(0.5rem, 1.5vw, 1.25rem);
   padding: clamp(1.25rem, 3vw, 2rem) 0;
@@ -122,7 +122,7 @@
 .nodeIndex { color: var(--bounded-accent); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; white-space: nowrap; }
 .diagramNode strong { font-size: 1rem; line-height: 1.25; }
 .diagramNode > span:last-child { color: var(--bounded-muted); font-size: 0.82rem; line-height: 1.4; }
-.flowArrow { color: var(--bounded-accent); font-size: 1.35rem; }
+.flowArrow { display: none; }
 .diagram figcaption { color: var(--bounded-muted); font-size: 0.9rem; line-height: 1.5; }
 
 .quietBand {
@@ -241,7 +241,7 @@
 .evidenceList p { margin: 0; font-size: 1.08rem; font-weight: 600; line-height: 1.45; }
 .baselineNote { width: min(100%, 70rem); margin: 1.25rem auto 0; padding: 1.2rem 1.35rem; border-radius: 0.85rem; background: color-mix(in oklch, var(--bounded-accent) 8%, white); }
 .baselineNote strong { font-size: 1.03rem; line-height: 1.4; }
-.baselineNote p { margin: 0.45rem 0 0; color: var(--bounded-muted); font-size: 0.98rem; line-height: 1.55; }
+.baselineNote p { margin: 0.65rem 0 0; color: var(--bounded-muted); font-size: 0.98rem; line-height: 1.55; }
 
 .ctaBand {
   display: grid;
@@ -253,14 +253,18 @@
 }
 
 .ctaBand h2 { max-width: 22ch; }
-.ctaLink { display: inline-flex; max-width: 23rem; align-items: center; justify-content: center; gap: 0.75rem; padding: 1rem 1.25rem; border-radius: 999px; background: var(--bounded-accent); color: white; font-size: 1rem; font-weight: 700; line-height: 1.4; text-align: center; text-decoration: none; }
+.ctaLink { display: block; max-width: 23rem; min-width: 0; padding: 1rem 1.25rem; border-radius: 1.25rem; background: var(--bounded-accent); color: white; font-size: 1rem; font-weight: 700; line-height: 1.4; text-align: center; text-decoration: none; overflow-wrap: normal; }
+.ctaLink span { display: inline-block; margin-left: 0.35rem; }
 .ctaLink:hover { background: color-mix(in oklch, var(--bounded-accent) 86%, black); }
 .ctaLink:focus-visible { outline: 3px solid var(--bounded-ink); outline-offset: 3px; }
 
-@media (max-width: 900px) {
+@media (max-width: 1400px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .hero h1 { max-width: 15ch; }
   .diagram { width: min(100%, 46rem); }
+}
+
+@media (max-width: 900px) {
   .ctaBand { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
   .ctaLink { justify-self: start; }
 }
