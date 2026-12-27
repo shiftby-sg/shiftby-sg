@@ -24,7 +24,9 @@ export function ContactActions({ articleTitles }: { articleTitles: ArticleTitle[
   const router = useRouter();
   const [changing, setChanging] = useState(false);
   const emailActionRef = useRef<HTMLAnchorElement>(null);
+  const changeButtonRef = useRef<HTMLButtonElement>(null);
   const focusEmailAfterClear = useRef(false);
+  const focusChangeAfterSelection = useRef(false);
   const service = searchParams.get("service");
   const capability = searchParams.get("capability");
   const topic = searchParams.get("topic");
@@ -40,13 +42,18 @@ export function ContactActions({ articleTitles }: { articleTitles: ArticleTitle[
       emailActionRef.current?.focus();
       focusEmailAfterClear.current = false;
     }
-  }, [title]);
+    if (title && !changing && focusChangeAfterSelection.current) {
+      changeButtonRef.current?.focus();
+      focusChangeAfterSelection.current = false;
+    }
+  }, [title, changing]);
 
   const choose = (id: string) => {
     const params = new URLSearchParams(searchParams.toString());
     params.delete("service"); params.delete("capability"); params.delete("topic");
     if (id) params.set("service", id);
-    if (!id) focusEmailAfterClear.current = true;
+    if (id) focusChangeAfterSelection.current = true;
+    else focusEmailAfterClear.current = true;
     router.push(`${pathname}${params.size ? `?${params}` : ""}#contact-options`, { scroll: false });
     setChanging(false);
   };
@@ -60,7 +67,7 @@ export function ContactActions({ articleTitles }: { articleTitles: ArticleTitle[
       <p className={styles.intentLabel}>Enquiry topic</p>
       <p className={styles.intentTitle}>{title}</p>
       <div className={styles.intentControls}>
-        <button type="button" aria-expanded={changing} aria-controls="contact-topic-picker" onClick={() => setChanging((value) => !value)}>Change</button>
+        <button ref={changeButtonRef} type="button" aria-expanded={changing} aria-controls="contact-topic-picker" onClick={() => setChanging((value) => !value)}>Change</button>
         <button type="button" onClick={() => choose("")}>Clear</button>
       </div>
       {changing ? <div id="contact-topic-picker" className={styles.picker}>
