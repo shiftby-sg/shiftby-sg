@@ -18,6 +18,7 @@ const capabilityLinks = [
 
 export function GlobalHeader() {
   const pathname = usePathname();
+  const contactHref = pathname === "/contact" ? "/contact#contact-options" : contactCta.href;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [compact, setCompact] = useState(true);
   const row = useRef<HTMLDivElement>(null);
@@ -143,7 +144,7 @@ export function GlobalHeader() {
         </nav>
 
         <div className={styles.actions}>
-          <Link className={styles.ctaButton} href={contactCta.href}>{contactCta.label}</Link>
+          <Link className={styles.ctaButton} href={contactHref}>{contactCta.label}</Link>
         </div>
 
         <button
@@ -173,7 +174,7 @@ export function GlobalHeader() {
             const isActive = pathname === route.href || (route.href.startsWith("/") && !route.href.includes("#") && pathname.startsWith(route.href));
             return <Link aria-current={isActive ? "page" : undefined} className={`${styles.mobileNavLink} ${isActive ? styles.mobileNavLinkActive : ""}`} href={route.href} key={route.href} onClick={() => setIsMenuOpen(false)}>{route.label}</Link>;
           })}
-          <Link className={styles.mobileCta} href={contactCta.href} onClick={() => setIsMenuOpen(false)}>{contactCta.label}</Link>
+          <Link className={styles.mobileCta} href={contactHref} onClick={() => setIsMenuOpen(false)}>{contactCta.label}</Link>
         </nav>
       ) : null}
     </header>

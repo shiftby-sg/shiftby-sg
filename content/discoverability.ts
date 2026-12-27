@@ -119,10 +119,10 @@ export const pageMetadataEntries = {
   },
   contact: {
     title: "Contact",
-    seoTitle: "Contact ShiftBy | Start a Conversation",
+    seoTitle: "Contact ShiftBy | Talk with Ananda",
     path: "/contact",
     description:
-      "Start a conversation when preserving understanding, accountability, and confidence has become harder inside your organization."
+      "Bring one decision about an existing design or new requirement to a conversation with Ananda Krishna Marri, ShiftBy's Founder and Principal Advisor."
   },
   aiPolicy: {
     title: "AI Policy",
