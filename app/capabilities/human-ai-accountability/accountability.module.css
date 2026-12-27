@@ -1,0 +1,68 @@
+.page.page {
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+
+.page h1, .page h2, .page a { text-wrap: balance; }
+.page h1 span { display: block; }
+.page strong { color: var(--ink); }
+
+.caption {
+  display: grid;
+  gap: 1rem;
+  text-align: center;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.45;
+}
+
+.roles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  text-wrap: balance;
+  margin-top: .75rem;
+  font-size: clamp(.875rem, 1.2vw, 1.1rem);
+  font-weight: 500;
+}
+
+.distinctions { color: var(--muted); line-height: 1.5; }
+.distinctions div {
+  display: grid;
+  gap: .35rem;
+  padding: 1rem 0;
+  border-top: 1px solid #dad6ef;
+}
+
+.distinctions dt { font-weight: 700; color: var(--accent); }
+.distinctions dd { margin: 0; }
+
+.page section a {
+  white-space: normal;
+  text-align: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+@container (max-width: 18rem) {
+  .roles { grid-template-columns: 1fr; gap: .25rem; }
+}
+
+@container (min-width: 64rem) {
+  .page h1 { font-size: min(4.2cqw, 3.75rem); }
+  .page .distinctions div { grid-template-columns: 9rem 1fr; }
+  .page dl:not(.distinctions) div { grid-template-columns: 8rem 1fr; }
+}
+
+@container (max-width: 64rem) {
+  .page section > div:has(> dl), .page dl div { grid-template-columns: 1fr; }
+  .page section:has(> a), .page section > div:has(h2), .page section:has(h1) {
+    grid-template-columns: 1fr;
+  }
+  .page section a { justify-self: start; }
+}
+
+@container (max-width: 24rem) {
+  .page section { padding-inline: 4cqw; }
+  .page section a { padding-inline: .5rem; }
+  .page h2 { font-size: clamp(1.1rem, 6cqw, 1.5rem); }
+}
