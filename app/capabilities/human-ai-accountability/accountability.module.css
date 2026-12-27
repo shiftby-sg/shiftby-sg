@@ -7,9 +7,27 @@
 .page h1 span { display: block; }
 .page strong { color: var(--ink); }
 
+.page .eyebrow { display: flex; align-items: center; }
+.eyebrow b { flex: none; max-width: 100%; font-weight: inherit; }
+.page .eyebrow span {
+  container-type: inline-size;
+  flex: 0 1 3.1rem;
+  margin: 0;
+  background: none;
+}
+
+@container (min-width: 3.1rem) {
+  .eyebrow span::after {
+    content: "";
+    display: block;
+    margin-left: .8rem;
+    height: 2px;
+    background: currentColor;
+  }
+}
+
 .caption {
-  display: grid;
-  gap: 1rem;
+  margin-top: 1rem;
   text-align: center;
   color: var(--muted);
   font-size: .9rem;
@@ -20,10 +38,18 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   text-wrap: balance;
-  margin-top: .75rem;
+  text-align: center;
+  color: var(--muted);
+  line-height: 1.45;
+  align-items: start;
   font-size: clamp(.875rem, 1.2vw, 1.1rem);
   font-weight: 500;
 }
+
+.roles > div { display: grid; align-items: center; gap: .75rem; min-width: 0; }
+.roles svg { background: linear-gradient(#7770d0, #7770d0) center / 100% 2px no-repeat; }
+.roles > div:first-child svg { background-position: right center; background-size: 50% 2px; }
+.roles > div:last-child svg { background-position: left center; background-size: 50% 2px; }
 
 .distinctions { color: var(--muted); line-height: 1.5; }
 .distinctions div {
@@ -44,7 +70,9 @@
 }
 
 @container (max-width: 18rem) {
-  .roles { grid-template-columns: 1fr; gap: .25rem; }
+  .roles { grid-template-columns: 1fr; gap: .5rem; text-align: left; }
+  .roles > div { grid-template-columns: min(24%, 4rem) minmax(0, 1fr); gap: .5rem; }
+  .roles svg { background-image: none; }
 }
 
 @container (min-width: 64rem) {

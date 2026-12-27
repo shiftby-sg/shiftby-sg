@@ -9,52 +9,59 @@ import local from "./accountability.module.css";
 export const metadata: Metadata = getPageMetadata(pageMetadataEntries.humanAiAccountability);
 
 function Eyebrow({ children }: { children: string }) {
-  return <p className={styles.eyebrow}>{children}<span aria-hidden="true" /></p>;
+  return <p className={`${styles.eyebrow} ${local.eyebrow}`}><b>{children}</b><span aria-hidden="true" /></p>;
 }
 
 function DecisionExample() {
   return (
     <figure className={styles.illustrationFigure}>
-      <svg viewBox="0 0 540 170" className={styles.illustration} aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5">
-<defs>
-          <linearGradient id="mint" x2=".6" y2="1">
-          <stop stopColor="#fff"/>
-          <stop offset="1" stopColor="#d6f6f2"/>
-          </linearGradient>
-          <linearGradient id="lilac" x2=".7" y2="1">
-          <stop stopColor="#fff"/>
-          <stop offset="1" stopColor="#ebe8ff"/>
-          </linearGradient>
-          </defs>
-<path d="M118 84H420" stroke="#7770d0"/>
-<g transform="translate(44 24) skewX(-8)">
-          <rect width="108" height="120" rx="9" fill="url(#mint)" stroke="#28aaa4"/>
-          <path d="M19 23H56M19 39H89M19 52H86M19 94H69" stroke="#65bfb9"/>
-          <rect x="14" y="62" width="80" height="19" rx="3" fill="#92e0d7"/>
-          <path d="M20 72H82" stroke="#087972"/>
-          </g>
-<circle cx="270" cy="84" r="67" stroke="#9b8ae9" fill="url(#lilac)" strokeDasharray="6 6"/>
-<g stroke="#514bbb" strokeWidth="4">
-          <circle cx="259" cy="72" r="33" fill="#fff"/>
-          <path d="M283 96L308 121" strokeWidth="9"/>
-          <path d="M243 65H275M243 78H265" stroke="#19a099"/>
-          </g>
-<circle cx="450" cy="84" r="67" fill="url(#lilac)" stroke="#a396ee"/>
-          <g stroke="#514bbb" fill="#dad6ff" strokeWidth="3.5">
-          <circle cx="450" cy="61" r="21"/>
-          <path d="M409 116C411 76 488 76 491 116Q450 133 409 116Z"/>
-          </g>
-<circle cx="492" cy="120" r="26" fill="#e6faf5" stroke="#07817b"/>
-          <path d="M480 120l8 8 16-18" stroke="#07817b" strokeWidth="5"/>
-</svg>
-      <figcaption className={local.caption}>
-        <span className={local.roles}>
+      <div className={local.roles}>
+        <div>
+          <svg viewBox="0 0 180 170" className={styles.illustration} aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5">
+            <defs>
+              <linearGradient id="mint" x2=".6" y2="1">
+                <stop stopColor="#fff"/>
+                <stop offset="1" stopColor="#d6f6f2"/>
+              </linearGradient>
+              <linearGradient id="lilac" x2=".7" y2="1">
+                <stop stopColor="#fff"/>
+                <stop offset="1" stopColor="#ebe8ff"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(44 24) skewX(-8)">
+              <rect width="108" height="120" rx="9" fill="url(#mint)" stroke="#28aaa4"/>
+              <path d="M19 23H56M19 39H89M19 52H86M19 94H69" stroke="#65bfb9"/>
+              <rect x="14" y="62" width="80" height="19" rx="3" fill="#92e0d7"/>
+              <path d="M20 72H82" stroke="#087972"/>
+            </g>
+          </svg>
           <span>AI proposes</span>
+        </div>
+        <div>
+          <svg viewBox="180 0 180 170" className={styles.illustration} aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5">
+            <circle cx="270" cy="84" r="67" stroke="#9b8ae9" fill="url(#lilac)" strokeDasharray="6 6"/>
+            <g stroke="#514bbb" strokeWidth="4">
+              <circle cx="259" cy="72" r="33" fill="#fff"/>
+              <path d="M283 96L308 121" strokeWidth="9"/>
+              <path d="M243 65H275M243 78H265" stroke="#19a099"/>
+            </g>
+          </svg>
           <span>Reviewer challenges</span>
+        </div>
+        <div>
+          <svg viewBox="360 0 180 170" className={styles.illustration} aria-hidden="true" fill="none" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5">
+            <circle cx="450" cy="84" r="67" fill="url(#lilac)" stroke="#a396ee"/>
+            <g stroke="#514bbb" fill="#dad6ff" strokeWidth="3.5">
+              <circle cx="450" cy="61" r="21"/>
+              <path d="M409 116C411 76 488 76 491 116Q450 133 409 116Z"/>
+            </g>
+            <circle cx="492" cy="120" r="26" fill="#e6faf5" stroke="#07817b"/>
+            <path d="M480 120l8 8 16-18" stroke="#07817b" strokeWidth="5"/>
+          </svg>
           <span>Approver decides</span>
-        </span>
-        <span>Example: A decision requiring human authorization.</span>
-      </figcaption>
+        </div>
+      </div>
+      <figcaption className={local.caption}>Example: A decision requiring human authorization.</figcaption>
     </figure>
   );
 }
