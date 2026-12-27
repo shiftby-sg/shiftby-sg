@@ -8,11 +8,13 @@ import {
 import { getResourceSummaries } from "@/lib/resource-index";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes: MetadataRoute.Sitemap = Object.values(pageMetadataEntries).map((entry) => ({
+  const staticRoutes: MetadataRoute.Sitemap = Object.values(pageMetadataEntries)
+    .filter((entry) => entry.path !== "/perspective")
+    .map((entry) => ({
     url: getAbsoluteUrl(entry.path),
     changeFrequency: "monthly",
     priority: entry.path === "/" ? 1 : 0.8
-  }));
+    }));
 
   const resourceRoutes: MetadataRoute.Sitemap = getResourceSummaries().map((resource) => ({
     url: getAbsoluteUrl(insightHref(resource.slug)),

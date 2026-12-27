@@ -32,7 +32,18 @@ export default function ArticleLineageView({ lineage, semanticPath }: {
   const router = useRouter();
   useEffect(() => {
     const saved = sessionStorage.getItem(returnKey);
-    if (saved && location.hash === "#sources") history.replaceState({ ...history.state, insightSourceReturn: saved }, "", location.href);
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved) as { url?: string; articlePath?: string };
+        if (parsed.articlePath === location.pathname && location.hash === "#sources") {
+          history.replaceState({ ...history.state, insightSourceReturn: saved }, "", location.href);
+        } else if (parsed.articlePath !== location.pathname) {
+          sessionStorage.removeItem(returnKey);
+        }
+      } catch {
+        sessionStorage.removeItem(returnKey);
+      }
+    }
     if (location.hash === "#sources") dialog.current?.showModal();
     const onPop = () => { if (location.hash === "#sources") { if (!dialog.current?.open) dialog.current?.showModal(); } else { dialog.current?.close(); if (inlineOpen.current) opener.current?.focus(); } };
     const onOpen = (event: Event) => {
@@ -49,14 +60,32 @@ export default function ArticleLineageView({ lineage, semanticPath }: {
     dialog.current?.close();
     if (inlineOpen.current) { history.back(); opener.current?.focus(); return; }
     const saved = history.state?.insightSourceReturn;
-    if (saved) { sessionStorage.setItem(returnKey, saved); router.back(); return; }
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved) as { url?: string; articlePath?: string };
+        if (parsed.articlePath === location.pathname && parsed.url) {
+          sessionStorage.setItem(returnKey, saved);
+          router.back();
+          return;
+        }
+      } catch {
+        // Discard malformed navigation state.
+      }
+      sessionStorage.removeItem(returnKey);
+    }
     if (location.hash === "#sources") history.replaceState(history.state, "", location.pathname + location.search);
     document.querySelector<HTMLElement>("h1")?.focus();
   }
   async function copy() { await navigator.clipboard.writeText(location.origin + location.pathname + "#sources"); setCopied(true); }
   function readArticle() {
     dialog.current?.close();
-    if (inlineOpen.current) history.back();
+    sessionStorage.removeItem(returnKey);
+    if (history.state?.insightSourceReturn) {
+      const nextState = { ...history.state };
+      delete nextState.insightSourceReturn;
+      history.replaceState(nextState, "", location.href);
+    }
+    if (inlineOpen.current) { inlineOpen.current = false; history.back(); }
     else history.replaceState(history.state, "", location.pathname + location.search);
     requestAnimationFrame(() => document.querySelector<HTMLElement>("h1")?.focus());
   }

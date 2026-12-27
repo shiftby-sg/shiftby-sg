@@ -20,7 +20,12 @@ export function InsightsArticleLink({ href, children }: { href: string; children
 export function SourceEntryLink({ href, id, children }: { href: string; id: string; children: React.ReactNode }) {
   return <Link href={href} id={id} onClick={() => {
     saveLibraryReturn(href);
-    const saved = JSON.stringify({ url: location.pathname + location.search, y: scrollY, id });
+    const saved = JSON.stringify({
+      url: location.pathname + location.search,
+      articlePath: new URL(href, location.origin).pathname,
+      y: scrollY,
+      id
+    });
     sessionStorage.setItem(returnKey, saved);
     history.replaceState({ ...history.state, insightReturn: saved }, "", location.href);
   }}>{children}</Link>;

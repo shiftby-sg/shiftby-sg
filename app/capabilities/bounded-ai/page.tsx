@@ -160,7 +160,7 @@ export default function BoundedAiPage() {
           <h2 id="bounded-cta-title">Define the boundary before the workflow depends on AI.</h2>
           <p>ShiftBy helps teams design explicit responsibilities, checks, pause conditions and resource limits for AI tasks and agents.</p>
         </div>
-        <Link className={styles.ctaLink} href="/services#bounded-ai">Explore Bounded AI services <span aria-hidden="true">→</span></Link>
+        <Link className={styles.ctaLink} href="/services#ai-agentic-solution-architecture">Explore Bounded AI services <span aria-hidden="true">→</span></Link>
       </section>
 
       <CapabilitySwitcher currentSlug="bounded-ai" />

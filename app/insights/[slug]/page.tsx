@@ -2,6 +2,7 @@ import Link from "next/link";
 import { storedSlug, insightHref } from "@/lib/insight-slugs";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { Children, cloneElement, isValidElement, type ReactElement, type ReactNode } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -19,6 +20,42 @@ import ArticleBackLink from "./article-back-link";
 import ArticleSourceEnd from "./article-source-end";
 import ContextDetails from "./context-details";
 import SourceFallback from "./source-fallback";
+
+function markdownText(node: ReactNode): string {
+  return Children.toArray(node).map((child) => {
+    if (typeof child === "string" || typeof child === "number") return String(child);
+    if (isValidElement(child)) return markdownText((child as ReactElement<{ children?: ReactNode }>).props.children);
+    return "";
+  }).join("").trim();
+}
+
+function MarkdownTable({ children }: { children?: ReactNode }) {
+  const sections = Children.toArray(children);
+  const head = sections.find((section) => isValidElement(section) && section.type === "thead") as ReactElement<{ children?: ReactNode }> | undefined;
+  const firstHeaderRow = head ? Children.toArray(head.props.children)[0] : undefined;
+  const labels = isValidElement(firstHeaderRow)
+    ? Children.toArray((firstHeaderRow as ReactElement<{ children?: ReactNode }>).props.children).map((cell) => markdownText(cell))
+    : [];
+  const enhancedSections = sections.map((section) => {
+    if (!isValidElement(section) || section.type !== "tbody") return section;
+    const rows = Children.toArray((section as ReactElement<{ children?: ReactNode }>).props.children).map((row) => {
+      if (!isValidElement(row)) return row;
+      const cells = Children.toArray((row as ReactElement<{ children?: ReactNode }>).props.children).map((cell, index) => {
+        if (!isValidElement(cell)) return cell;
+        return cloneElement(cell as ReactElement<Record<string, unknown>>, {
+          "data-label": labels[index] ?? `Column ${index + 1}`
+        });
+      });
+      return cloneElement(row, undefined, cells);
+    });
+    return cloneElement(section, undefined, rows);
+  });
+  return (
+    <div className={styles.tableScroll} role="region" aria-label="Article table" tabIndex={0}>
+      <table>{enhancedSections}</table>
+    </div>
+  );
+}
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -122,6 +159,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? fallbackSiteUrl;
   const pageUrl = `${siteUrl}${insightHref(article.slug)}`;
+  const hasExactPublishDate = /^\d{4}-\d{2}-\d{2}$/.test(article.publishDate);
 
   return {
     title: {
@@ -137,13 +175,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: article.title,
       description: article.excerpt,
       siteName: "ShiftBy",
-      publishedTime: article.publishDate,
+      ...(hasExactPublishDate ? { publishedTime: article.publishDate } : {}),
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ShiftBy — Enterprise Knowledge & AI Architecture Advisory" }],
       authors: [article.author.name]
     },
     twitter: {
       card: "summary",
       title: article.title,
-      description: article.excerpt
+      description: article.excerpt,
+      images: ["/opengraph-image"]
     },
     other: {
       "content-digest": article.contentDigest ?? ""
@@ -161,13 +201,14 @@ export default async function ResourceArticlePage({ params }: PageProps) {
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? fallbackSiteUrl;
   const pageUrl = `${siteUrl}${insightHref(article.slug)}`;
+  const hasExactPublishDate = /^\d{4}-\d{2}-\d{2}$/.test(article.publishDate);
 
   const articleStructuredData = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title,
     description: article.excerpt,
-    datePublished: article.publishDate,
+    ...(hasExactPublishDate ? { datePublished: article.publishDate } : {}),
     author: {
       "@type": "Person",
       name: article.author.name,
@@ -230,7 +271,15 @@ export default async function ResourceArticlePage({ params }: PageProps) {
 
             {/* Article Body */}
             <div className={styles.articleBody} data-testid="article-body">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>{article.markdown.replace(/^## Executive Takeaways\s*\n[\s\S]*?(?=\n## |$)/, "").trim()}</ReactMarkdown>
+              <ReactMarkdown
+                components={{
+                  table: ({ node, children }) => {
+                    void node;
+                    return <MarkdownTable>{children}</MarkdownTable>;
+                  }
+                }}
+                remarkPlugins={[remarkGfm]}
+              >{article.markdown.replace(/^## Executive Takeaways\s*\n[\s\S]*?(?=\n## |$)/, "").trim()}</ReactMarkdown>
             </div>
             {publicLineage ? <ArticleSourceEnd /> : null}
           </div>

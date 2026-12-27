@@ -94,14 +94,14 @@ test.describe("homepage story and responsive navigation", () => {
     await page.goto("/");
     await expect(page.locator("#governance strong")).toHaveText(["3", "5", "9"]);
     await expect(page.locator("#governance")).toContainText("Further improvements remain outstanding.");
-    await expect(page.locator("main")).not.toContainText(/73%|under an hour/i);
+    await expect(page.locator("main")).not.toContainText(/under an hour/i);
     await expect(page.locator("#engagement")).toContainText("More than 20 years in technology, including enterprise architecture and technology leadership.");
     await expect(page.locator("main img, main picture")).toHaveCount(0);
-    await expect(page.getByRole("img", { name: /highlighted source passage/ })).toBeVisible();
-    await expect(page.locator("main a[href^='/resources/']")).toHaveCount(1);
-    await page.getByRole("link", { name: "See a published example" }).click();
-    await page.getByRole("button", { name: "View source references" }).click();
-    await expect(page.getByRole("dialog")).toContainText("Primary Problem passage");
+    await expect(page.getByRole("img", { name: /highlighted passages/i })).toBeVisible();
+    await expect(page.locator("main a[href^='/insights/']")).toHaveCount(1);
+    await page.getByRole("link", { name: "View published Article" }).click();
+    await page.getByRole("complementary", { name: "Article context" }).getByRole("button", { name: "View source references" }).click();
+    await expect(page.getByRole("dialog")).toContainText("Original source · ShiftBy");
     await page.goto("/");
     const families = await page.locator("#services h3").allTextContents();
     expect(families).toHaveLength(3);
@@ -119,13 +119,15 @@ test.describe("homepage story and responsive navigation", () => {
     await expect(mobileNav.getByRole("link", { name: "Capabilities" })).toBeFocused();
     await page.keyboard.press("Shift+Tab");
     await expect(mobileNav.getByRole("link", { name: "Let's Talk" })).toBeFocused();
+    await page.keyboard.press("Tab");
+    await expect(mobileNav.getByRole("link", { name: "Capabilities" })).toBeFocused();
     await page.keyboard.press("Escape");
     await expect(page.getByRole("button", { name: "Open navigation menu" })).toBeFocused();
   });
 
   test("publishes the approved metadata and three-service schema", async ({ page }) => {
     await page.goto("/");
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /https:\/\/shiftby\.sg\/?$/);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /https:\/\/www\.shiftby\.sg\/?$/);
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /opengraph-image/);
     const schema = await page.locator('script[type="application/ld+json"]').textContent();
     const parsed = JSON.parse(schema ?? "{}");

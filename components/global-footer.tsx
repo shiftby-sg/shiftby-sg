@@ -75,8 +75,7 @@ export function GlobalFooter() {
           <div>
             <h2 className={styles.groupTitle}>Explore</h2>
             <ul className={styles.linkList}>
-              <li><Link className={styles.link} href="/resources">Insights</Link></li>
-              <li><Link className={styles.link} href="/perspective">Perspective</Link></li>
+              <li><Link className={styles.link} href="/insights">Insights</Link></li>
               <li><Link className={styles.link} href="/about">About</Link></li>
               <li><a className={styles.link} href="https://inspiral.dev" rel="noopener noreferrer" target="_blank">Inspiral.dev</a></li>
             </ul>

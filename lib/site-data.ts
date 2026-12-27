@@ -17,7 +17,7 @@ export const primaryNavLinks: RouteDefinition[] = [
   { href: "/services", label: "Services", status: "live" },
   { href: "/#governance", label: "Governance", status: "preview" },
   { href: "/business-value", label: "Business Value", status: "live" },
-  { href: "/resources", label: "Insights", status: "live" },
+  { href: "/insights", label: "Insights", status: "live" },
   { href: "/about", label: "About", status: "live" }
 ];
 

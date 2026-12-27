@@ -1,4 +1,4 @@
-export const fallbackSiteUrl = "https://shiftby.sg";
+export const fallbackSiteUrl = "https://www.shiftby.sg";
 
 export const discoverabilityTopics = [
   "Enterprise Understanding",
@@ -84,7 +84,7 @@ export const pageMetadataEntries = {
   },
   services: {
     title: "Services",
-    seoTitle: "Enterprise Knowledge & AI Architecture Advisory | ShiftBy",
+    seoTitle: "Enterprise AI Architecture & Governance Services | ShiftBy",
     path: "/services",
     description:
       "Founder-led advisory for enterprise knowledge, AI and agentic solution architecture, and governance and quality architecture."
@@ -162,9 +162,8 @@ export const llmsTextLines = [
   `- [Bounded AI](${fallbackSiteUrl}/capabilities/bounded-ai): Drift reduction in AI reasoning and workflows.`,
   `- [Human–AI Accountability](${fallbackSiteUrl}/capabilities/human-ai-accountability): Sustained answerability and legitimate authority.`,
   `- [Services](${fallbackSiteUrl}/services): Service information for ShiftBy advisory engagements.`,
-  `- [Resources](${fallbackSiteUrl}/resources): Articles and publications from ShiftBy.`,
+  `- [Resources](${fallbackSiteUrl}/insights): Articles and publications from ShiftBy.`,
   `- [About](${fallbackSiteUrl}/about): Origin of the advisory practice and founder credentials (Ananda Krishna Marri, AIGP).`,
-  `- [Perspective](${fallbackSiteUrl}/perspective): Strategic doctrine on why understanding preserves confidence.`,
   `- [Governing Doctrine](${fallbackSiteUrl}/doctrine): The foundational 11-clause governing doctrine of ShiftBy: execution changes, understanding preserves confidence.`,
   `- [Contact](${fallbackSiteUrl}/contact): Contact information for a business conversation.`,
   `- [AI Policy](${fallbackSiteUrl}/ai-policy): Governance doctrine, bounded discretion, and non-delegable human responsibility.`,
