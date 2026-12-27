@@ -266,13 +266,6 @@
   .ctaLink { justify-self: start; }
 }
 
-@media (max-width: 400px) {
-  .page :global([class*="switcherSection"]) { margin-inline: -1.125rem; padding: 2.5rem 16px; }
-  .page :global([class*="switcherTitle"]) { font-size: 0.875rem; }
-  .page :global([class*="switcherCard"]) { padding: 14px; }
-  .page :global([class*="switcherName"]) { font-size: 0.875rem; }
-}
-
 @media (max-width: 600px) {
   .section { padding: 3rem 1.125rem; }
   .hero { padding-top: 2.75rem; padding-bottom: 3rem; }
@@ -302,6 +295,22 @@
   .evidenceList p { font-size: 1rem; }
   .baselineNote { padding: 1rem; }
   .ctaLink { width: 100%; }
+}
+
+@media (max-width: 400px) {
+  .section { padding-inline: 18px; }
+  .hero h1 { font-size: clamp(2rem, 11vw, 2.5rem); overflow-wrap: normal; }
+  .kicker { font-size: 0.68rem; letter-spacing: 0.05em; overflow-wrap: normal; }
+  .heroNote { font-size: 0.875rem; }
+  .sectionIntro h2, .ctaBand h2 { font-size: clamp(1.35rem, 8vw, 2rem); overflow-wrap: normal; }
+  .diagram { width: calc(100% + 36px); margin-left: -18px; padding: 12px; }
+  .diagramNode { display: flex; flex-direction: column; gap: 0.2rem; }
+  .diagramNode { padding: 12px; }
+  .diagramNode .nodeIndex { padding-top: 0; }
+  .page :global([class*="switcherSection"]) { margin-inline: -1.125rem; padding: 2.5rem 16px; }
+  .page :global([class*="switcherTitle"]) { font-size: 0.875rem; }
+  .page :global([class*="switcherCard"]) { padding: 14px; }
+  .page :global([class*="switcherName"]) { font-size: 0.875rem; }
 }
 
 @media (max-width: 860px) {

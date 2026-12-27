@@ -31,7 +31,7 @@ export function GlobalHeader() {
   }, [isMenuOpen]);
 
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${pathname === "/capabilities/bounded-ai" ? styles.boundedHeader : ""}`}>
       <div className={styles.inner}>
         <Link className={styles.brand} href="/" aria-label={`${siteTitle} Home`}>
           <span className={styles.logoIcon}>
