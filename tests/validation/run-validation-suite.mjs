@@ -22,15 +22,15 @@ const latestReportRoot = path.join(validationRoot, "reports");
 const routes = [
   { page: "Home", slug: "home", route: "/", file: "app/page.tsx", css: "app/page.module.css", keyText: "ShiftBy" },
   { page: "Capabilities Hub", slug: "capabilities", route: "/capabilities", file: "app/capabilities/page.tsx", css: "app/capabilities/capabilities.module.css", keyText: "Capabilities" },
-  { page: "Organizational Memory", slug: "organizational-memory", route: "/capabilities/organizational-memory", file: "app/capabilities/organizational-memory/page.tsx", css: "components/capabilities/capability.module.css", keyText: "Organizational Memory" },
-  { page: "Bounded AI", slug: "bounded-ai", route: "/capabilities/bounded-ai", file: "app/capabilities/bounded-ai/page.tsx", css: "components/capabilities/capability.module.css", keyText: "Bounded AI" },
-  { page: "Human–AI Accountability", slug: "human-ai-accountability", route: "/capabilities/human-ai-accountability", file: "app/capabilities/human-ai-accountability/page.tsx", css: "components/capabilities/capability.module.css", keyText: "Human–AI Accountability" },
+  { page: "Organizational Memory", slug: "organizational-memory", route: "/capabilities/organizational-memory", file: "app/capabilities/organizational-memory/page.tsx", css: "app/capabilities/organizational-memory/organizational-memory.module.css", keyText: "Organizational Memory" },
+  { page: "Bounded AI", slug: "bounded-ai", route: "/capabilities/bounded-ai", file: "app/capabilities/bounded-ai/page.tsx", css: "app/capabilities/bounded-ai/bounded-ai.module.css", keyText: "Bounded AI" },
+  { page: "Human–AI Accountability", slug: "human-ai-accountability", route: "/capabilities/human-ai-accountability", file: "app/capabilities/human-ai-accountability/page.tsx", css: "app/capabilities/human-ai-accountability/accountability.module.css", keyText: "Human–AI Accountability" },
   { page: "Services", slug: "services", route: "/services", file: "app/services/page.tsx", css: "app/services/services.module.css", keyText: "Services" },
-  { page: "Resources", slug: "resources", route: "/resources", file: "app/resources/page.tsx", css: "app/resources/resources.module.css", keyText: "Resources" },
+  { page: "Insights", slug: "insights", route: "/insights", file: "app/insights/page.tsx", css: "app/insights/resources.module.css", keyText: "Insights" },
+  { page: "Business Value", slug: "business-value", route: "/business-value", file: "app/business-value/page.tsx", css: "app/business-value/business-value.module.css", keyText: "Business Value" },
   { page: "About", slug: "about", route: "/about", file: "app/about/page.tsx", css: "app/about/about.module.css", keyText: "About" },
-  { page: "Perspective", slug: "perspective", route: "/perspective", file: "app/perspective/page.tsx", css: "app/perspective/perspective.module.css", keyText: "Perspective" },
   { page: "Contact", slug: "contact", route: "/contact", file: "app/contact/page.tsx", css: "app/contact/page.module.css", keyText: "Contact" },
-  { page: "AI Policy", slug: "ai-policy", route: "/ai-policy", file: "app/ai-policy/page.tsx", css: "app/ai-policy/ai-policy.module.css", keyText: "AI Policy" },
+  { page: "AI Policy", slug: "ai-policy", route: "/ai-policy", file: "app/ai-policy/page.tsx", css: "app/ai-policy/policy-r15.css", keyText: "AI Policy" },
   { page: "Doctrine", slug: "doctrine", route: "/doctrine", file: "app/doctrine/page.tsx", css: "app/doctrine/doctrine.module.css", keyText: "Governing Doctrine" }
 ];
 
