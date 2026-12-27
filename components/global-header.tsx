@@ -18,7 +18,7 @@ const capabilityLinks = [
 
 export function GlobalHeader() {
   const pathname = usePathname();
-  const contactHref = pathname === "/contact" ? "/contact#contact-options" : contactCta.href;
+  const contactHref = pathname === "/contact" ? "#contact-options" : contactCta.href;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [compact, setCompact] = useState(true);
   const row = useRef<HTMLDivElement>(null);
