@@ -89,6 +89,12 @@ export const pageMetadataEntries = {
     description:
       "Founder-led advisory for enterprise knowledge, AI and agentic solution architecture, and governance and quality architecture."
   },
+  businessValue: {
+    title: "Business Value",
+    seoTitle: "Business Value | Evidence Reuse | ShiftBy",
+    path: "/business-value",
+    description: "Explore how reusing evidence from earlier decisions could reduce repeated work and how to assess its value."
+  },
   resources: {
     title: "Resources & Insights",
     seoTitle: "ShiftBy Resources | Doctrine Essays, Briefs & Research",

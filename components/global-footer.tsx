@@ -60,7 +60,7 @@ export function GlobalFooter() {
                 </Link>
               </li>
               <li>
-                <Link className={styles.link} href="/#business-value">
+                <Link className={styles.link} href="/business-value">
                   Business Value
                 </Link>
               </li>
