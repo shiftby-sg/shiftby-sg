@@ -34,9 +34,15 @@
 
 .heroCopy { min-width: 0; }
 
+.heroCopy,
+.heroCopy > *,
+.split > *,
+.example,
+.cta > * { min-width: 0; }
+
 .eyebrow {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   gap: .8rem;
   color: var(--accent);
@@ -196,16 +202,16 @@
 @media (max-width: 32.25rem) {
   .section { padding-block: 3.5rem; }
   .hero { padding-block: 2.5rem 3rem; gap: 2rem; }
-  .hero h1 { font-size: clamp(2.25rem, 10vw, 3.1rem); }
+  .hero h1 { font-size: clamp(1.75rem, 7.5vw, 2.4rem); }
   .heroCopy > p { font-size: 1.08rem; }
   .split { gap: 2rem; }
-  .split h2 { font-size: clamp(2rem, 9vw, 2.65rem); }
+  .split h2 { font-size: clamp(1.65rem, 7vw, 2.2rem); }
   .copy,
   .lead { font-size: 1.08rem; }
   .steps span,
   .example,
   .questions li { font-size: 1rem; }
-  .example dl div { grid-template-columns: 4.9rem minmax(0, 1fr); gap: .7rem; }
+  .example dl div { grid-template-columns: minmax(0, 4.9rem) minmax(0, 1fr); gap: .7rem; }
   .cta { padding-block: 3.5rem; }
   .cta a { width: 100%; min-width: 0; white-space: normal; }
 }
