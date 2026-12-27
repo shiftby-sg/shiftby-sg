@@ -15,6 +15,9 @@ const capabilities: Record<string, string> = {
   "bounded-ai": "Bounded AI",
   "human-ai-accountability": "Human–AI Accountability"
 };
+const pageTopics: Record<string, string> = {
+  "business-value": "Business Value"
+};
 
 type ArticleTitle = { title: string; slug: string };
 
@@ -32,7 +35,7 @@ export function ContactActions({ articleTitles }: { articleTitles: ArticleTitle[
   const topic = searchParams.get("topic");
   const selectedService = services.find((item) => item.id === service || item.aliases.some((alias) => alias === service));
   const article = articleTitles.find((item) => item.title === topic || item.slug === topic);
-  const title = selectedService?.title ?? (capability ? capabilities[capability] : undefined) ?? article?.title;
+  const title = selectedService?.title ?? (capability ? capabilities[capability] : undefined) ?? article?.title ?? (topic ? pageTopics[topic] : undefined);
   const emailUrl = title
     ? `mailto:anandakrishnam@shiftby.sg?subject=${encodeURIComponent(`ShiftBy enquiry — ${title}`)}`
     : "mailto:anandakrishnam@shiftby.sg";

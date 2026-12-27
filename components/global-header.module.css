@@ -260,6 +260,7 @@
     position: absolute;
     right: 100%;
     visibility: hidden;
+    transform: translateX(-100vw);
   }
 
   .menuToggle {
