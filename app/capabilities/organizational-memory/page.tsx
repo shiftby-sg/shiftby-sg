@@ -14,20 +14,22 @@ function Eyebrow({ children }: { children: string }) {
 
 function ContinuityIllustration() {
   return (
-    <svg className={styles.illustration} viewBox="0 0 360 190" role="img" aria-label="Original context, what changed, and still applicable">
-      <defs>
-        <linearGradient id="memoryPaper" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#dcf7f4" /></linearGradient>
-        <linearGradient id="memoryLavender" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#ebe8ff" /></linearGradient>
-      </defs>
-      <g fill="none" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M86 70h48m-4 0 8-5m-8 5 8 5M212 70h48m-4 0 8-5m-8 5 8 5" stroke="#514bbb" strokeWidth="2" />
-        <circle cx="92" cy="70" r="4" fill="#087874" stroke="none" /><circle cx="218" cy="70" r="4" fill="#514bbb" stroke="none" />
-        <g transform="translate(12 15) skewX(-7)"><rect width="78" height="106" rx="6" fill="url(#memoryPaper)" stroke="#52b5af" strokeWidth="1.5" /><path d="M12 17h34M12 30h54M12 43h54M12 56h54M12 69h54M12 82h35" stroke="#81c9c6" strokeWidth="2" /><path d="M11 43h61v10H11z" fill="#83ded3" stroke="none" /></g>
-        <g transform="translate(138 15) skewX(-7)"><rect width="78" height="106" rx="6" fill="url(#memoryLavender)" stroke="#988aff" strokeWidth="1.5" /><path d="M12 17h34M12 30h54M12 43h54M12 56h54M12 69h54M12 82h35" stroke="#bcb3f6" strokeWidth="2" /><path d="M11 43h61v10H11zM11 43h61M11 56h34" fill="#c4b3ff" stroke="#514bbb" strokeWidth="2" /></g>
-        <g transform="translate(264 15) skewX(-7)"><rect width="78" height="106" rx="6" fill="url(#memoryLavender)" stroke="#988aff" strokeWidth="1.5" /><path d="M12 17h34M12 30h54M12 43h54" stroke="#bcb3f6" strokeWidth="2" /><circle cx="38" cy="72" r="21" fill="#f9f8ff" stroke="#514bbb" strokeWidth="2" /><path d="M53 87l17 17" stroke="#514bbb" strokeWidth="5" /><text x="38" y="80" fill="#514bbb" stroke="none" textAnchor="middle" fontSize="24" fontWeight="700">?</text></g>
-      </g>
-      <g fill="#59616d" fontFamily="var(--font-body), sans-serif" fontSize="16" textAnchor="middle"><text x="51" y="157">Original context</text><text x="177" y="157">What changed</text><text x="303" y="157">Still applicable?</text></g>
-    </svg>
+    <figure className={styles.illustrationFigure}>
+      <svg className={styles.illustration} viewBox="0 0 360 125" aria-hidden="true">
+        <defs>
+          <linearGradient id="memoryPaper" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#dcf7f4" /></linearGradient>
+          <linearGradient id="memoryLavender" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#ebe8ff" /></linearGradient>
+        </defs>
+        <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M86 70h48m-4 0 8-5m-8 5 8 5M212 70h48m-4 0 8-5m-8 5 8 5" stroke="#514bbb" strokeWidth="2" />
+          <circle cx="92" cy="70" r="4" fill="#087874" stroke="none" /><circle cx="218" cy="70" r="4" fill="#514bbb" stroke="none" />
+          <g transform="translate(12 15) skewX(-7)"><rect width="78" height="106" rx="6" fill="url(#memoryPaper)" stroke="#52b5af" strokeWidth="1.5" /><path d="M12 17h34M12 30h54M12 43h54M12 56h54M12 69h54M12 82h35" stroke="#81c9c6" strokeWidth="2" /><path d="M11 43h61v10H11z" fill="#83ded3" stroke="none" /></g>
+          <g transform="translate(138 15) skewX(-7)"><rect width="78" height="106" rx="6" fill="url(#memoryLavender)" stroke="#988aff" strokeWidth="1.5" /><path d="M12 17h34M12 30h54M12 43h54M12 56h54M12 69h54M12 82h35" stroke="#bcb3f6" strokeWidth="2" /><path d="M11 43h61v10H11zM11 43h61M11 56h34" fill="#c4b3ff" stroke="#514bbb" strokeWidth="2" /></g>
+          <g transform="translate(264 15) skewX(-7)"><rect width="78" height="106" rx="6" fill="url(#memoryLavender)" stroke="#988aff" strokeWidth="1.5" /><path d="M12 17h34M12 30h54M12 43h54" stroke="#bcb3f6" strokeWidth="2" /><circle cx="38" cy="72" r="21" fill="#f9f8ff" stroke="#514bbb" strokeWidth="2" /><path d="M53 87l17 17" stroke="#514bbb" strokeWidth="5" /><text x="38" y="80" fill="#514bbb" stroke="none" textAnchor="middle" fontSize="24" fontWeight="700">?</text></g>
+        </g>
+      </svg>
+      <figcaption className={styles.illustrationCaption}><span>Original context</span><span><b aria-hidden="true">→</b> What changed</span><span><b aria-hidden="true">→</b> Still applicable?</span></figcaption>
+    </figure>
   );
 }
 
