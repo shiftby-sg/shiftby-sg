@@ -17,6 +17,9 @@ const eslintConfig = [
       "out/**",
       "dist/**",
       "coverage/**",
+      ".vercel/**",
+      ".next-stale-*/**",
+      "screenshots/**",
       "next-env.d.ts",
       "outputs/**",
       "scratch/**"
