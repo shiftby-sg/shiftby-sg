@@ -1,0 +1,18 @@
+{
+  "page": "Doctrine",
+  "route": "/doctrine",
+  "css_file": "app/doctrine/doctrine.module.css",
+  "sha256": "91b4c288178795e5e232f6b2731b1208c6c4206b99eee78cb10ff4cbdb5a32ca",
+  "byte_size": 8794,
+  "line_count": 477,
+  "selector_count_estimate": 64,
+  "import_required": true,
+  "imported_in_globals": true,
+  "baseline_mode": true,
+  "baseline_fixture_path": "tests/validation/fixtures/css-baseline/doctrine.json",
+  "baseline_fixture_exists": true,
+  "baseline_sha256": "91b4c288178795e5e232f6b2731b1208c6c4206b99eee78cb10ff4cbdb5a32ca",
+  "matches_baseline": true,
+  "generated_from_current_release_candidate": true,
+  "fixture_update_policy": "Only update in a governed future validation-baseline refresh phase."
+}

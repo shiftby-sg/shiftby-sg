@@ -5,6 +5,7 @@
   "scripts": {
     "predev": "tsx scripts/generate-resource-index.ts",
     "dev": "next dev",
+    "pretest:validation": "npm run build",
     "test:validation": "node tests/validation/run-validation-suite.mjs",
     "test:resources": "tsx --test tests/resources-loader.test.mjs tests/resource-pagination.test.mjs",
     "validate:resources": "tsx scripts/validate-resources.ts",
@@ -33,6 +34,7 @@
     "eslint": "^9.17.0",
     "eslint-config-next": "^15.0.0",
     "lighthouse": "^13.4.0",
+    "sharp": "^0.35.6",
     "tsx": "^4.23.15",
     "typescript": "^5.7.0"
   },

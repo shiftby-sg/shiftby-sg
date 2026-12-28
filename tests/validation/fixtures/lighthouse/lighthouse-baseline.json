@@ -1,6 +1,6 @@
 {
   "generated_from_current_release_candidate": true,
-  "fixture_update_policy": "Governed v2.5 baseline refresh after human visual acceptance.",
+  "fixture_update_policy": "Only update in a governed future validation-baseline refresh phase.",
   "thresholds": {
     "performance": 0.7,
     "accessibility": 0.85,
@@ -13,26 +13,26 @@
       "page": "Home",
       "route": "/",
       "scores": {
-        "performance": 0.74,
+        "performance": 1,
         "accessibility": 1,
         "best-practices": 1,
-        "seo": 0.91
+        "seo": 1
       },
       "metrics": {
         "first_contentful_paint": {
-          "numeric_value": 1054.774,
-          "display_value": "1.1 s",
+          "numeric_value": 904.8362,
+          "display_value": "0.9 s",
           "score": 1
         },
         "largest_contentful_paint": {
-          "numeric_value": 2404.774,
-          "display_value": "2.4 s",
-          "score": 0.91
+          "numeric_value": 904.8362,
+          "display_value": "0.9 s",
+          "score": 1
         },
         "total_blocking_time": {
-          "numeric_value": 1141,
-          "display_value": "1,140 ms",
-          "score": 0.22
+          "numeric_value": 1,
+          "display_value": "0 ms",
+          "score": 1
         },
         "cumulative_layout_shift": {
           "numeric_value": 0,
@@ -40,41 +40,41 @@
           "score": 1
         },
         "speed_index": {
-          "numeric_value": 1054.774,
-          "display_value": "1.1 s",
+          "numeric_value": 904.8362,
+          "display_value": "0.9 s",
           "score": 1
         },
         "time_to_interactive": {
-          "numeric_value": 12445.774000000001,
-          "display_value": "12.4 s",
-          "score": 0.14
+          "numeric_value": 1512.2661549999998,
+          "display_value": "1.5 s",
+          "score": 1
         }
       }
     },
     {
-      "page": "Capabilities",
+      "page": "Capabilities Hub",
       "route": "/capabilities",
       "scores": {
-        "performance": 0.75,
+        "performance": 1,
         "accessibility": 1,
         "best-practices": 1,
-        "seo": 0.91
+        "seo": 1
       },
       "metrics": {
         "first_contentful_paint": {
-          "numeric_value": 1057.572,
-          "display_value": "1.1 s",
+          "numeric_value": 903.2509,
+          "display_value": "0.9 s",
           "score": 1
         },
         "largest_contentful_paint": {
-          "numeric_value": 2407.572,
-          "display_value": "2.4 s",
-          "score": 0.91
+          "numeric_value": 903.2509,
+          "display_value": "0.9 s",
+          "score": 1
         },
         "total_blocking_time": {
-          "numeric_value": 1128,
-          "display_value": "1,130 ms",
-          "score": 0.23
+          "numeric_value": 0,
+          "display_value": "0 ms",
+          "score": 1
         },
         "cumulative_layout_shift": {
           "numeric_value": 0,
@@ -82,41 +82,41 @@
           "score": 1
         },
         "speed_index": {
-          "numeric_value": 1057.572,
-          "display_value": "1.1 s",
+          "numeric_value": 903.2509,
+          "display_value": "0.9 s",
           "score": 1
         },
         "time_to_interactive": {
-          "numeric_value": 12585.572,
-          "display_value": "12.6 s",
-          "score": 0.14
+          "numeric_value": 903.2509,
+          "display_value": "0.9 s",
+          "score": 1
         }
       }
     },
     {
-      "page": "Where ShiftBy Helps",
-      "route": "/where-shiftby-helps",
+      "page": "Organizational Memory",
+      "route": "/capabilities/organizational-memory",
       "scores": {
-        "performance": 0.74,
+        "performance": 1,
         "accessibility": 1,
         "best-practices": 1,
-        "seo": 0.91
+        "seo": 1
       },
       "metrics": {
         "first_contentful_paint": {
-          "numeric_value": 1055.3207,
-          "display_value": "1.1 s",
+          "numeric_value": 903.7877000000001,
+          "display_value": "0.9 s",
           "score": 1
         },
         "largest_contentful_paint": {
-          "numeric_value": 2405.3207,
-          "display_value": "2.4 s",
-          "score": 0.91
+          "numeric_value": 903.7877000000001,
+          "display_value": "0.9 s",
+          "score": 1
         },
         "total_blocking_time": {
-          "numeric_value": 1145,
-          "display_value": "1,150 ms",
-          "score": 0.22
+          "numeric_value": 0,
+          "display_value": "0 ms",
+          "score": 1
         },
         "cumulative_layout_shift": {
           "numeric_value": 0,
@@ -124,41 +124,41 @@
           "score": 1
         },
         "speed_index": {
-          "numeric_value": 1055.3207,
-          "display_value": "1.1 s",
+          "numeric_value": 903.7877000000001,
+          "display_value": "0.9 s",
           "score": 1
         },
         "time_to_interactive": {
-          "numeric_value": 12600.3207,
-          "display_value": "12.6 s",
-          "score": 0.14
+          "numeric_value": 903.7877000000001,
+          "display_value": "0.9 s",
+          "score": 1
         }
       }
     },
     {
-      "page": "Perspective",
-      "route": "/perspective",
+      "page": "Bounded AI",
+      "route": "/capabilities/bounded-ai",
       "scores": {
-        "performance": 0.74,
+        "performance": 1,
         "accessibility": 1,
         "best-practices": 1,
-        "seo": 0.91
+        "seo": 1
       },
       "metrics": {
         "first_contentful_paint": {
-          "numeric_value": 1056.9182,
-          "display_value": "1.1 s",
+          "numeric_value": 903.3200999999999,
+          "display_value": "0.9 s",
           "score": 1
         },
         "largest_contentful_paint": {
-          "numeric_value": 2406.9182,
-          "display_value": "2.4 s",
-          "score": 0.91
+          "numeric_value": 903.3200999999999,
+          "display_value": "0.9 s",
+          "score": 1
         },
         "total_blocking_time": {
-          "numeric_value": 1152,
-          "display_value": "1,150 ms",
-          "score": 0.22
+          "numeric_value": 0,
+          "display_value": "0 ms",
+          "score": 1
         },
         "cumulative_layout_shift": {
           "numeric_value": 0,
@@ -166,41 +166,41 @@
           "score": 1
         },
         "speed_index": {
-          "numeric_value": 1056.9182,
-          "display_value": "1.1 s",
+          "numeric_value": 903.3200999999999,
+          "display_value": "0.9 s",
           "score": 1
         },
         "time_to_interactive": {
-          "numeric_value": 12608.9182,
-          "display_value": "12.6 s",
-          "score": 0.14
+          "numeric_value": 903.3200999999999,
+          "display_value": "0.9 s",
+          "score": 1
         }
       }
     },
     {
-      "page": "Explorations",
-      "route": "/explorations",
+      "page": "Human–AI Accountability",
+      "route": "/capabilities/human-ai-accountability",
       "scores": {
-        "performance": 0.74,
+        "performance": 1,
         "accessibility": 1,
         "best-practices": 1,
-        "seo": 0.91
+        "seo": 1
       },
       "metrics": {
         "first_contentful_paint": {
-          "numeric_value": 1057.0041,
-          "display_value": "1.1 s",
+          "numeric_value": 903.5314000000001,
+          "display_value": "0.9 s",
           "score": 1
         },
         "largest_contentful_paint": {
-          "numeric_value": 2407.0041,
-          "display_value": "2.4 s",
-          "score": 0.91
+          "numeric_value": 903.5314000000001,
+          "display_value": "0.9 s",
+          "score": 1
         },
         "total_blocking_time": {
-          "numeric_value": 1132,
-          "display_value": "1,130 ms",
-          "score": 0.22
+          "numeric_value": 0,
+          "display_value": "0 ms",
+          "score": 1
         },
         "cumulative_layout_shift": {
           "numeric_value": 0,
@@ -208,14 +208,14 @@
           "score": 1
         },
         "speed_index": {
-          "numeric_value": 1057.0041,
-          "display_value": "1.1 s",
+          "numeric_value": 903.5314000000001,
+          "display_value": "0.9 s",
           "score": 1
         },
         "time_to_interactive": {
-          "numeric_value": 12589.004100000002,
-          "display_value": "12.6 s",
-          "score": 0.14
+          "numeric_value": 903.5314000000001,
+          "display_value": "0.9 s",
+          "score": 1
         }
       }
     },
@@ -223,26 +223,26 @@
       "page": "Services",
       "route": "/services",
       "scores": {
-        "performance": 0.74,
+        "performance": 1,
         "accessibility": 1,
         "best-practices": 1,
-        "seo": 0.91
+        "seo": 1
       },
       "metrics": {
         "first_contentful_paint": {
-          "numeric_value": 1059.7752,
-          "display_value": "1.1 s",
+          "numeric_value": 902.5461,
+          "display_value": "0.9 s",
           "score": 1
         },
         "largest_contentful_paint": {
-          "numeric_value": 2409.7752,
-          "display_value": "2.4 s",
-          "score": 0.91
+          "numeric_value": 902.5461,
+          "display_value": "0.9 s",
+          "score": 1
         },
         "total_blocking_time": {
-          "numeric_value": 1143,
-          "display_value": "1,140 ms",
-          "score": 0.22
+          "numeric_value": 0,
+          "display_value": "0 ms",
+          "score": 1
         },
         "cumulative_layout_shift": {
           "numeric_value": 0,
@@ -250,14 +250,98 @@
           "score": 1
         },
         "speed_index": {
-          "numeric_value": 1059.7752,
+          "numeric_value": 902.5461,
+          "display_value": "0.9 s",
+          "score": 1
+        },
+        "time_to_interactive": {
+          "numeric_value": 902.5461,
+          "display_value": "0.9 s",
+          "score": 1
+        }
+      }
+    },
+    {
+      "page": "Insights",
+      "route": "/insights",
+      "scores": {
+        "performance": 1,
+        "accessibility": 0.98,
+        "best-practices": 1,
+        "seo": 0.91
+      },
+      "metrics": {
+        "first_contentful_paint": {
+          "numeric_value": 1052.3881,
+          "display_value": "1.1 s",
+          "score": 1
+        },
+        "largest_contentful_paint": {
+          "numeric_value": 1052.3881,
+          "display_value": "1.1 s",
+          "score": 1
+        },
+        "total_blocking_time": {
+          "numeric_value": 0.5,
+          "display_value": "0 ms",
+          "score": 1
+        },
+        "cumulative_layout_shift": {
+          "numeric_value": 0,
+          "display_value": "0",
+          "score": 1
+        },
+        "speed_index": {
+          "numeric_value": 1052.3881,
           "display_value": "1.1 s",
           "score": 1
         },
         "time_to_interactive": {
-          "numeric_value": 12602.7752,
-          "display_value": "12.6 s",
-          "score": 0.14
+          "numeric_value": 1658.5948275,
+          "display_value": "1.7 s",
+          "score": 1
+        }
+      }
+    },
+    {
+      "page": "Business Value",
+      "route": "/business-value",
+      "scores": {
+        "performance": 1,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 1
+      },
+      "metrics": {
+        "first_contentful_paint": {
+          "numeric_value": 902.7882999999999,
+          "display_value": "0.9 s",
+          "score": 1
+        },
+        "largest_contentful_paint": {
+          "numeric_value": 902.7882999999999,
+          "display_value": "0.9 s",
+          "score": 1
+        },
+        "total_blocking_time": {
+          "numeric_value": 0,
+          "display_value": "0 ms",
+          "score": 1
+        },
+        "cumulative_layout_shift": {
+          "numeric_value": 0,
+          "display_value": "0",
+          "score": 1
+        },
+        "speed_index": {
+          "numeric_value": 902.7882999999999,
+          "display_value": "0.9 s",
+          "score": 1
+        },
+        "time_to_interactive": {
+          "numeric_value": 902.7882999999999,
+          "display_value": "0.9 s",
+          "score": 1
         }
       }
     },
@@ -265,26 +349,26 @@
       "page": "About",
       "route": "/about",
       "scores": {
-        "performance": 0.75,
+        "performance": 1,
         "accessibility": 1,
         "best-practices": 1,
-        "seo": 0.91
+        "seo": 1
       },
       "metrics": {
         "first_contentful_paint": {
-          "numeric_value": 1058.0174,
-          "display_value": "1.1 s",
+          "numeric_value": 902.1051,
+          "display_value": "0.9 s",
           "score": 1
         },
         "largest_contentful_paint": {
-          "numeric_value": 2408.0173999999997,
-          "display_value": "2.4 s",
-          "score": 0.91
+          "numeric_value": 902.1051,
+          "display_value": "0.9 s",
+          "score": 1
         },
         "total_blocking_time": {
-          "numeric_value": 1122,
-          "display_value": "1,120 ms",
-          "score": 0.23
+          "numeric_value": 0,
+          "display_value": "0 ms",
+          "score": 1
         },
         "cumulative_layout_shift": {
           "numeric_value": 0,
@@ -292,14 +376,14 @@
           "score": 1
         },
         "speed_index": {
-          "numeric_value": 1058.0174,
-          "display_value": "1.1 s",
+          "numeric_value": 902.1051,
+          "display_value": "0.9 s",
           "score": 1
         },
         "time_to_interactive": {
-          "numeric_value": 12430.0174,
-          "display_value": "12.4 s",
-          "score": 0.14
+          "numeric_value": 902.1051,
+          "display_value": "0.9 s",
+          "score": 1
         }
       }
     },
@@ -307,26 +391,26 @@
       "page": "Contact",
       "route": "/contact",
       "scores": {
-        "performance": 0.75,
+        "performance": 1,
         "accessibility": 1,
         "best-practices": 1,
-        "seo": 0.91
+        "seo": 1
       },
       "metrics": {
         "first_contentful_paint": {
-          "numeric_value": 1057.5454,
-          "display_value": "1.1 s",
+          "numeric_value": 902.5981999999999,
+          "display_value": "0.9 s",
           "score": 1
         },
         "largest_contentful_paint": {
-          "numeric_value": 2257.5454,
-          "display_value": "2.3 s",
-          "score": 0.94
+          "numeric_value": 902.5981999999999,
+          "display_value": "0.9 s",
+          "score": 1
         },
         "total_blocking_time": {
-          "numeric_value": 1123,
-          "display_value": "1,120 ms",
-          "score": 0.23
+          "numeric_value": 0,
+          "display_value": "0 ms",
+          "score": 1
         },
         "cumulative_layout_shift": {
           "numeric_value": 0,
@@ -334,14 +418,98 @@
           "score": 1
         },
         "speed_index": {
-          "numeric_value": 1057.5454,
-          "display_value": "1.1 s",
+          "numeric_value": 902.5981999999999,
+          "display_value": "0.9 s",
           "score": 1
         },
         "time_to_interactive": {
-          "numeric_value": 12430.545399999999,
-          "display_value": "12.4 s",
-          "score": 0.14
+          "numeric_value": 902.5981999999999,
+          "display_value": "0.9 s",
+          "score": 1
+        }
+      }
+    },
+    {
+      "page": "AI Policy",
+      "route": "/ai-policy",
+      "scores": {
+        "performance": 1,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 1
+      },
+      "metrics": {
+        "first_contentful_paint": {
+          "numeric_value": 902.6811,
+          "display_value": "0.9 s",
+          "score": 1
+        },
+        "largest_contentful_paint": {
+          "numeric_value": 902.6811,
+          "display_value": "0.9 s",
+          "score": 1
+        },
+        "total_blocking_time": {
+          "numeric_value": 0,
+          "display_value": "0 ms",
+          "score": 1
+        },
+        "cumulative_layout_shift": {
+          "numeric_value": 0,
+          "display_value": "0",
+          "score": 1
+        },
+        "speed_index": {
+          "numeric_value": 902.6811,
+          "display_value": "0.9 s",
+          "score": 1
+        },
+        "time_to_interactive": {
+          "numeric_value": 902.6811,
+          "display_value": "0.9 s",
+          "score": 1
+        }
+      }
+    },
+    {
+      "page": "Doctrine",
+      "route": "/doctrine",
+      "scores": {
+        "performance": 1,
+        "accessibility": 1,
+        "best-practices": 1,
+        "seo": 1
+      },
+      "metrics": {
+        "first_contentful_paint": {
+          "numeric_value": 902.6766,
+          "display_value": "0.9 s",
+          "score": 1
+        },
+        "largest_contentful_paint": {
+          "numeric_value": 902.6766,
+          "display_value": "0.9 s",
+          "score": 1
+        },
+        "total_blocking_time": {
+          "numeric_value": 0,
+          "display_value": "0 ms",
+          "score": 1
+        },
+        "cumulative_layout_shift": {
+          "numeric_value": 0,
+          "display_value": "0",
+          "score": 1
+        },
+        "speed_index": {
+          "numeric_value": 902.6766,
+          "display_value": "0.9 s",
+          "score": 1
+        },
+        "time_to_interactive": {
+          "numeric_value": 902.6766,
+          "display_value": "0.9 s",
+          "score": 1
         }
       }
     }

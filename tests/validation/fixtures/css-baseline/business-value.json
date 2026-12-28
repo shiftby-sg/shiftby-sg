@@ -1,0 +1,18 @@
+{
+  "page": "Business Value",
+  "route": "/business-value",
+  "css_file": "app/business-value/business-value.module.css",
+  "sha256": "4304114542a27915dd7e2812aad41999371a07d835c3b052f7f76ab7b5fb2008",
+  "byte_size": 7442,
+  "line_count": 48,
+  "selector_count_estimate": 120,
+  "import_required": true,
+  "imported_in_globals": true,
+  "baseline_mode": true,
+  "baseline_fixture_path": "tests/validation/fixtures/css-baseline/business-value.json",
+  "baseline_fixture_exists": true,
+  "baseline_sha256": "4304114542a27915dd7e2812aad41999371a07d835c3b052f7f76ab7b5fb2008",
+  "matches_baseline": true,
+  "generated_from_current_release_candidate": true,
+  "fixture_update_policy": "Only update in a governed future validation-baseline refresh phase."
+}

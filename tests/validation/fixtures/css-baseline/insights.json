@@ -1,0 +1,18 @@
+{
+  "page": "Insights",
+  "route": "/insights",
+  "css_file": "app/insights/resources.module.css",
+  "sha256": "0d5cb38a778d1deb1abae328c2dee58e42918b2d908b380bcaba0319151489b9",
+  "byte_size": 9333,
+  "line_count": 90,
+  "selector_count_estimate": 97,
+  "import_required": true,
+  "imported_in_globals": true,
+  "baseline_mode": true,
+  "baseline_fixture_path": "tests/validation/fixtures/css-baseline/insights.json",
+  "baseline_fixture_exists": true,
+  "baseline_sha256": "0d5cb38a778d1deb1abae328c2dee58e42918b2d908b380bcaba0319151489b9",
+  "matches_baseline": true,
+  "generated_from_current_release_candidate": true,
+  "fixture_update_policy": "Only update in a governed future validation-baseline refresh phase."
+}

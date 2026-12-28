@@ -83,7 +83,7 @@ export default function AboutPage() {
     <section className={styles.cta}>
       <div><p className={styles.kicker}>Let’s talk</p><h2>What decision are you working through?</h2>
         <p>Bring one question to an introductory call with Ananda. Together, you can identify what needs clarifying and whether ShiftBy can help.</p></div>
-      <div className={styles.actions}><Link className={styles.primary} href="/contact">Talk with Ananda <span aria-hidden="true">→</span></Link><Link href="/perspective">Read ShiftBy’s perspective <span aria-hidden="true">→</span></Link></div>
+      <div className={styles.actions}><Link className={styles.primary} href="/contact">Talk with Ananda <span aria-hidden="true">→</span></Link><Link href="/doctrine">Read ShiftBy’s doctrine <span aria-hidden="true">→</span></Link></div>
     </section>
   </div>;
 }

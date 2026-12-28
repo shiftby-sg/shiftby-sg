@@ -1,151 +1,199 @@
 {
   "generated_from_current_release_candidate": true,
-  "baseline_mode": false,
-  "fixture_update_policy": "Governed v2.5 baseline refresh after human visual acceptance.",
+  "baseline_mode": true,
+  "fixture_update_policy": "Only update in a governed future validation-baseline refresh phase.",
   "screenshots": [
     {
       "page": "Home",
       "route": "/",
       "viewport": "desktop",
       "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/home.desktop.png",
-      "sha256": "d18e4c106021c5c7ce8dd3b692d674402e61361ccf1ba52c15d7fb2486cf9050",
-      "generated_in_baseline_mode": false,
-      "refreshed_in_v2_5": true
+      "sha256": "f2fb20d1fa8f8a94223dc3d71e2fcc59ca9b6f776c3d82e00359587492420b3b",
+      "generated_in_baseline_mode": true
     },
     {
       "page": "Home",
       "route": "/",
       "viewport": "mobile",
       "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/home.mobile.png",
-      "sha256": "0a4b4bc0e4c389fb41eeb2711c7ca941cd25a6984f077c859a063b762d2fdb4d",
-      "generated_in_baseline_mode": false,
-      "refreshed_in_v2_5": true
+      "sha256": "753bdd8e0e71fe4edd8c1f4eaa8bbdd0c62b6989ee3793f90f77e9673d742939",
+      "generated_in_baseline_mode": true
     },
     {
-      "page": "Capabilities",
+      "page": "Capabilities Hub",
       "route": "/capabilities",
       "viewport": "desktop",
       "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/capabilities.desktop.png",
-      "sha256": "636192f8fc0c61d1397b42b52065d7c83488779f6ce35834b46afad4218bcbf4",
-      "generated_in_baseline_mode": false,
-      "refreshed_in_v2_5": true
+      "sha256": "322b5fde9e6b5d965273c8b3196ebf74a81089b3b1971c0d353d1f0cf6cbeca2",
+      "generated_in_baseline_mode": true
     },
     {
-      "page": "Capabilities",
+      "page": "Capabilities Hub",
       "route": "/capabilities",
       "viewport": "mobile",
       "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/capabilities.mobile.png",
-      "sha256": "d7aafdcfad1b4b84cd588162b773e7b64d8383a5b040cb585c319d2f3922002e",
-      "generated_in_baseline_mode": false,
-      "refreshed_in_v2_5": true
+      "sha256": "549a24b2d0bea896ed11c28ac0be8ebe9fb1cfb3e6cded56ff56e7c8c31629c3",
+      "generated_in_baseline_mode": true
     },
     {
-      "page": "Where ShiftBy Helps",
-      "route": "/where-shiftby-helps",
+      "page": "Organizational Memory",
+      "route": "/capabilities/organizational-memory",
       "viewport": "desktop",
-      "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/where-shiftby-helps.desktop.png",
-      "sha256": "f3183ddb2f8e6e59b07c199a324034763682deb292192bb0e969a33eff31ab79",
-      "generated_in_baseline_mode": false,
-      "refreshed_in_v2_5": true
+      "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/organizational-memory.desktop.png",
+      "sha256": "da7c6a597387e26261bc696f3d8f14c0c827728af9e648417a6590c86eeab1e8",
+      "generated_in_baseline_mode": true
     },
     {
-      "page": "Where ShiftBy Helps",
-      "route": "/where-shiftby-helps",
+      "page": "Organizational Memory",
+      "route": "/capabilities/organizational-memory",
       "viewport": "mobile",
-      "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/where-shiftby-helps.mobile.png",
-      "sha256": "326dd3173444e454b8421db5f12f93bface8940ad29ab72a194ba1a8c3020c18",
-      "generated_in_baseline_mode": false,
-      "refreshed_in_v2_5": true
+      "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/organizational-memory.mobile.png",
+      "sha256": "5a15aae86db63274e55304868b5ad28352ac4b8dce90f5ecd1b75a17662f8964",
+      "generated_in_baseline_mode": true
     },
     {
-      "page": "Perspective",
-      "route": "/perspective",
+      "page": "Bounded AI",
+      "route": "/capabilities/bounded-ai",
       "viewport": "desktop",
-      "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/perspective.desktop.png",
-      "sha256": "bb38751908177c8c14746f7555e569b51de99a886ba51cf5969352403611ed87",
-      "generated_in_baseline_mode": false,
-      "refreshed_in_v2_5": false
+      "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/bounded-ai.desktop.png",
+      "sha256": "0e410ceefac253e33fab14ecdec94aaafc1cf14dd08155d83af44728bcb516c6",
+      "generated_in_baseline_mode": true
     },
     {
-      "page": "Perspective",
-      "route": "/perspective",
+      "page": "Bounded AI",
+      "route": "/capabilities/bounded-ai",
       "viewport": "mobile",
-      "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/perspective.mobile.png",
-      "sha256": "79a6389ee2f7499dc8b05759afb125caeab9d6cfe60081255d1a42878591d862",
-      "generated_in_baseline_mode": false,
-      "refreshed_in_v2_5": false
+      "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/bounded-ai.mobile.png",
+      "sha256": "2b02d6bbc300cf548aef1d13ae0da3c588810564960cdf0200adaaa458896868",
+      "generated_in_baseline_mode": true
     },
     {
-      "page": "Explorations",
-      "route": "/explorations",
+      "page": "Human–AI Accountability",
+      "route": "/capabilities/human-ai-accountability",
       "viewport": "desktop",
-      "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/explorations.desktop.png",
-      "sha256": "574e421c24ea8fcf3c47efabba1ff98b32972528c91767374032f65337b6c2db",
-      "generated_in_baseline_mode": false,
-      "refreshed_in_v2_5": true
+      "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/human-ai-accountability.desktop.png",
+      "sha256": "a9637e7181fe97c202603faa6e6e22d065682ece84a7edf66375616aee13ffea",
+      "generated_in_baseline_mode": true
     },
     {
-      "page": "Explorations",
-      "route": "/explorations",
+      "page": "Human–AI Accountability",
+      "route": "/capabilities/human-ai-accountability",
       "viewport": "mobile",
-      "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/explorations.mobile.png",
-      "sha256": "ec02f2a711f4c5ae5d2b5ccc3b8183d718e930b1f00f9f9533c1d5028b6b1e0a",
-      "generated_in_baseline_mode": false,
-      "refreshed_in_v2_5": true
+      "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/human-ai-accountability.mobile.png",
+      "sha256": "3956221e4faa988ba1a1f9b5a3d59331ca809c6d8689c97fefc87ae6fe54b39b",
+      "generated_in_baseline_mode": true
     },
     {
       "page": "Services",
       "route": "/services",
       "viewport": "desktop",
       "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/services.desktop.png",
-      "sha256": "819a0e2dc7a1de2c226948e8cee45618242076bf04738b6485e06c151933a325",
-      "generated_in_baseline_mode": false,
-      "refreshed_in_v2_5": true
+      "sha256": "0df056808854e1fb1f0c90ef9183b0938079c258f959e9c30e872d9347383584",
+      "generated_in_baseline_mode": true
     },
     {
       "page": "Services",
       "route": "/services",
       "viewport": "mobile",
       "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/services.mobile.png",
-      "sha256": "3a0ffc806e483221563e12951f74261788fc9e7330dc5c1c1a339174e024ee64",
-      "generated_in_baseline_mode": false,
-      "refreshed_in_v2_5": true
+      "sha256": "cc6256efe376e6d1cabdcdef15e623ffd3221c26fbcfacd8a160e3bd09982a04",
+      "generated_in_baseline_mode": true
+    },
+    {
+      "page": "Insights",
+      "route": "/insights",
+      "viewport": "desktop",
+      "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/insights.desktop.png",
+      "sha256": "797f139347c88ece735adab6d968c55b3437ca063871149c62de44f30129f003",
+      "generated_in_baseline_mode": true
+    },
+    {
+      "page": "Insights",
+      "route": "/insights",
+      "viewport": "mobile",
+      "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/insights.mobile.png",
+      "sha256": "bebf7423920426277801dceed850b17529cfdf04abd13e0fd700f51dfe14c02c",
+      "generated_in_baseline_mode": true
+    },
+    {
+      "page": "Business Value",
+      "route": "/business-value",
+      "viewport": "desktop",
+      "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/business-value.desktop.png",
+      "sha256": "0d8efd4cad28636ac1e1e5d146ec576caa813f6fc62c7e35bcdf063b84e9d185",
+      "generated_in_baseline_mode": true
+    },
+    {
+      "page": "Business Value",
+      "route": "/business-value",
+      "viewport": "mobile",
+      "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/business-value.mobile.png",
+      "sha256": "bbe11017ca84ea91b863cc4449d0038555e0ea2efbfff1826b32b9e774b02e3b",
+      "generated_in_baseline_mode": true
     },
     {
       "page": "About",
       "route": "/about",
       "viewport": "desktop",
       "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/about.desktop.png",
-      "sha256": "b6f49c8b20064d657ee2c9994e3b35017d69dd449684684787c5f8ed2ee58074",
-      "generated_in_baseline_mode": false,
-      "refreshed_in_v2_5": true
+      "sha256": "09b2c045953486fe5fdde1a4f8ac216fad3a29a335a33f9160227b73b0d6d3d4",
+      "generated_in_baseline_mode": true
     },
     {
       "page": "About",
       "route": "/about",
       "viewport": "mobile",
       "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/about.mobile.png",
-      "sha256": "50648d2dcd55d696d71b64d0f7d90640b32cf1eb6f18b194dccd936b97f2a6a4",
-      "generated_in_baseline_mode": false,
-      "refreshed_in_v2_5": true
+      "sha256": "0885afe6da72185da6be95081448f8bbfa408bad89dc2fac421b868df8998ede",
+      "generated_in_baseline_mode": true
     },
     {
       "page": "Contact",
       "route": "/contact",
       "viewport": "desktop",
       "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/contact.desktop.png",
-      "sha256": "f394286027840fa12da8c7922096ca1df4a46743e965d7e46ffffe780a9bb03f",
-      "generated_in_baseline_mode": false,
-      "refreshed_in_v2_5": false
+      "sha256": "b4cf7c840dcfb8d0fac9c6d55a0bc375884900ea79803f36ec5eb4964ea9b604",
+      "generated_in_baseline_mode": true
     },
     {
       "page": "Contact",
       "route": "/contact",
       "viewport": "mobile",
       "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/contact.mobile.png",
-      "sha256": "064e7b7088ac034272772064336da38f8804d213c18ffef6c286ca25abd55397",
-      "generated_in_baseline_mode": false,
-      "refreshed_in_v2_5": false
+      "sha256": "3838ded298da27091b4b7e6c02f912f050fc683998f6f29e6f338f2e788916fd",
+      "generated_in_baseline_mode": true
+    },
+    {
+      "page": "AI Policy",
+      "route": "/ai-policy",
+      "viewport": "desktop",
+      "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/ai-policy.desktop.png",
+      "sha256": "23f0e3c015e84f53cdf13720e945f058cdb2f9cfc5285f09dbce3ed459343fe0",
+      "generated_in_baseline_mode": true
+    },
+    {
+      "page": "AI Policy",
+      "route": "/ai-policy",
+      "viewport": "mobile",
+      "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/ai-policy.mobile.png",
+      "sha256": "6ce5c9a8152904ad4ccd494422ba10bd87f69e309a8d38467dd6023318f71740",
+      "generated_in_baseline_mode": true
+    },
+    {
+      "page": "Doctrine",
+      "route": "/doctrine",
+      "viewport": "desktop",
+      "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/doctrine.desktop.png",
+      "sha256": "f2b34c6fdb79afc091f4f40bac7b6c04f770095c9dd9fcbd7226031668eed4f6",
+      "generated_in_baseline_mode": true
+    },
+    {
+      "page": "Doctrine",
+      "route": "/doctrine",
+      "viewport": "mobile",
+      "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/doctrine.mobile.png",
+      "sha256": "368b0c7fe1af62f31517997007ceccbd76c058d08da0f1fd2f5c7bec103dc8ba",
+      "generated_in_baseline_mode": true
     }
   ]
 }

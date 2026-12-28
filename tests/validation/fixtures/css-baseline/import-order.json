@@ -2,15 +2,16 @@
   "imports": [
     "app/page.module.css",
     "app/capabilities/capabilities.module.css",
-    "components/capabilities/capability.module.css",
-    "components/capabilities/capability.module.css",
-    "components/capabilities/capability.module.css",
+    "app/capabilities/organizational-memory/organizational-memory.module.css",
+    "app/capabilities/bounded-ai/bounded-ai.module.css",
+    "app/capabilities/human-ai-accountability/accountability.module.css",
     "app/services/services.module.css",
-    "app/resources/resources.module.css",
+    "app/insights/resources.module.css",
+    "app/business-value/business-value.module.css",
     "app/about/about.module.css",
-    "app/perspective/perspective.module.css",
     "app/contact/page.module.css",
-    "app/ai-policy/ai-policy.module.css"
+    "app/ai-policy/policy-r15.css",
+    "app/doctrine/doctrine.module.css"
   ],
   "globals_file": "app/globals.css",
   "all_required_imports_present": true,
