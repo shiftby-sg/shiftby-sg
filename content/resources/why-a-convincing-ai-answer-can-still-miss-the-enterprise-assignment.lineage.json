@@ -1,0 +1,40 @@
+{
+  "article": {
+    "contentDigest": "1b5eba11983e017abad0b875ca11fb1863b0eb8f1551c0783c0a98cce93ffb44",
+    "id": "article-run-e050aa839cd8400fa43b29a8305d8d34",
+    "slug": "why-a-convincing-ai-answer-can-still-miss-the-enterprise-assignment",
+    "title": "Why a convincing AI answer can still miss the enterprise assignment",
+    "version": "v2"
+  },
+  "capabilityIDs": [
+    "08922CAB-A070-418A-8A07-D8F77FB1154E"
+  ],
+  "cluster": {
+    "id": "F98B048C-9909-469C-850B-721F44419EA0"
+  },
+  "passages": [
+    {
+      "id": "3088ef08f76c3df7a02bc6ec5f6efd89c831b08a69f32dfb18ed2261f49dea11",
+      "sourceID": "21D1E071-084C-4BA7-9319-A3CB47074EB1"
+    }
+  ],
+  "relationships": [
+    {
+      "fromObjectID": "08922CAB-A070-418A-8A07-D8F77FB1154E",
+      "id": "40EBAD24-2010-4F02-8469-598CFC1BD68C",
+      "predicate": "HAS_CLAIM",
+      "toObjectID": "90BF42D7-0C9A-41DA-A4D2-CF0F905E74D3"
+    }
+  ],
+  "schemaVersion": "shiftby-public-article-lineage-v1",
+  "source": {
+    "id": "21D1E071-084C-4BA7-9319-A3CB47074EB1",
+    "name": "Bounded AI",
+    "systemID": "37941BBE-5B2A-4399-B2E1-4E9520D42473",
+    "webURL": "https://www.shiftby.sg/capabilities/bounded-ai"
+  },
+  "system": {
+    "id": "37941BBE-5B2A-4399-B2E1-4E9520D42473",
+    "name": "Shiftby.sg"
+  }
+}
