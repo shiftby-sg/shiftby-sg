@@ -8,6 +8,7 @@ const nextConfig = {
       { source: "/where-shiftby-helps", destination: "/capabilities", permanent: true },
       { source: "/explorations", destination: "/insights", permanent: true },
       { source: "/perspective", destination: "/doctrine", permanent: true },
+      { source: "/ai-in-practice", destination: "/how-shiftby-uses-openai", permanent: true },
       { source: "/resources", destination: "/insights", permanent: true },
       ...Object.entries(aliases).map(([oldSlug, newSlug]) => ({
         source: `/resources/${oldSlug}`,

@@ -17,3 +17,7 @@ docs/
 .DS_Store
 mockups/
 .vercel
+
+# Local visual-review artifacts and stale build snapshots
+.next-stale-*/
+screenshots/

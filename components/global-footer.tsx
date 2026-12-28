@@ -77,6 +77,7 @@ export function GlobalFooter() {
             <ul className={styles.linkList}>
               <li><Link className={styles.link} href="/insights">Insights</Link></li>
               <li><Link className={styles.link} href="/about">About</Link></li>
+              <li><Link className={styles.link} href="/how-shiftby-uses-openai">How ShiftBy uses OpenAI</Link></li>
               <li><a className={styles.link} href="https://inspiral.dev" rel="noopener noreferrer" target="_blank">Inspiral.dev</a></li>
             </ul>
           </div>

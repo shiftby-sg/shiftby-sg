@@ -1,0 +1,80 @@
+.figure { width: 100%; max-width: 38rem; min-width: 0; margin: 0 auto; container-type: inline-size; }
+.preview { width: 100%; display: block; padding: 0; font: inherit; color: inherit; background: none; border: 0; cursor: zoom-in; }
+.canvas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) 8% minmax(0, 1fr);
+  align-items: center;
+  gap: .35rem 0;
+  padding: 0 2%;
+  font-weight: 600;
+  font-size: clamp(.82rem, 3.1cqi, 1rem);
+  line-height: 1.25;
+}
+.brand { grid-column: 1 / -1; font-weight: 700; color: var(--color-accent); font-size: 1.15em; }
+.arrow, .down { color: var(--color-accent); font-size: 1.3em; }
+.canvas > .down { align-self: end; padding-bottom: 4cqi; }
+.card {
+  grid-column: 1 / -1;
+  position: relative;
+  margin: -4% 2% 1%;
+  transform: rotate(-1deg);
+  padding: 1.6cqi;
+  background: white;
+  border-radius: 2cqi;
+  box-shadow: 0 1cqi 3cqi #1118271c, 0 0 0 1px #dee0e4;
+}
+.strip { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .2rem; padding: 0 1% 1.5%; }
+.strip span:last-child { color: #16654c; }
+.split { display: grid; grid-template-columns: 48% 52%; aspect-ratio: 4 / 1; overflow: hidden; }
+.meaning, .discovery, .article, .evidence { display: block; overflow: hidden; position: relative; width: 100%; }
+.figure img { display: block; position: absolute; height: auto; max-width: none; }
+.meaning { aspect-ratio: 880/600; }
+.meaning img { width: 275.91%; left: -168%; top: -104%; }
+.discovery { aspect-ratio: 1; }
+.discovery img { width: 465.54%; left: -345%; top: -71%; }
+.article { aspect-ratio: 1370/900; }
+.article img { width: 140.15%; left: -37.96%; top: -13.33%; }
+.evidence { aspect-ratio: 1190/930; }
+.evidence img { width: 161.34%; left: -37.8%; top: -13.76%; }
+.expand { display: block; padding: .7rem 0 .2rem; font-weight: 700; color: var(--color-accent); }
+.preview:hover .expand { text-decoration: underline; }
+@media (max-width: 799px) and (max-height: 680px) {
+  .canvas { row-gap: .1rem; }
+  .expand { padding-block: .3rem; }
+  .canvas .clusterLabel { font-size: .9em; }
+}
+@media (max-height: 600px) and (max-width: 799px) {
+  .canvas .clusterLabel { font-size: 0; }
+  .canvas .clusterLabel::before { content: "Clusters"; font-size: .8125rem; }
+  .split { aspect-ratio: 5 / 1; }
+}
+@container (max-width: 19rem) {
+  .strip { font-size: .75rem; }
+}
+.figure figcaption { color: var(--color-ink-muted); text-align: center; font-size: .875rem; line-height: 1.4; }
+@media (max-width: 799px) and (max-height: 740px) {
+  .figure figcaption { display: none; }
+}
+.viewer[open] { display: flex; flex-direction: column; }
+.articleTitle { display: block; margin-bottom: .3rem; }
+.viewer > :not(.scroll) { flex: none; }
+.viewer { color: var(--color-ink); width: min(94vw, 78dvh, 880px); min-width: min(94vw, 360px); max-width: none; max-height: 92dvh; border: 0; border-radius: var(--radius-md); padding: 0 min(1rem, 4vw) .75rem; overscroll-behavior: contain; }
+.viewer::backdrop { background: #11152899; }
+.bar, .tools { display: flex; flex-wrap: wrap; gap: .25rem; align-items: center; justify-content: space-between; padding: .4rem 0; }
+.bar { position: sticky; top: 0; z-index: 1; border-bottom: 1px solid var(--color-line); background: white; }
+.viewer button, .viewer select { cursor: pointer; font: inherit; color: var(--color-accent); background: white; border: 1px solid var(--color-line); border-radius: .4rem; min-height: 44px; min-width: 44px; padding: 0 .35em; }
+.viewer select { flex: 1 1 7em; min-width: 0; max-width: 100%; }
+.viewer button:disabled { opacity: .45; cursor: default; }
+.scroll > div { margin-inline: auto; }
+.scroll { overflow: auto; min-height: min(26dvh, 10rem); max-height: 56dvh; margin: .5rem 0 .75rem; }
+.viewer :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+@container (max-width: 16rem) {
+  .canvas { display: flex; flex-direction: column; }
+  .canvas > .meaning { order: 1; }
+  .canvas > .arrow { order: 2; transform: rotate(90deg); }
+  .canvas > .clusterLabel { order: 3; }
+  .canvas > .discovery { order: 4; width: 70%; }
+  .canvas > .down { order: 5; align-self: center; padding: 0; }
+  .card { order: 6; margin: 0; width: 100%; }
+}
+.zoom { display: flex; gap: .25rem; justify-content: center; flex: 1 0 auto; }

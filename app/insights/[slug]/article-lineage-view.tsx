@@ -45,7 +45,16 @@ export default function ArticleLineageView({ lineage, semanticPath }: {
       }
     }
     if (location.hash === "#sources") dialog.current?.showModal();
-    const onPop = () => { if (location.hash === "#sources") { if (!dialog.current?.open) dialog.current?.showModal(); } else { dialog.current?.close(); if (inlineOpen.current) opener.current?.focus(); } };
+    const onPop = () => {
+      if (location.hash === "#sources") {
+        if (!dialog.current?.open) dialog.current?.showModal();
+      } else {
+        dialog.current?.close();
+        if (inlineOpen.current) opener.current?.focus();
+        inlineOpen.current = false;
+        opener.current = null;
+      }
+    };
     const onOpen = (event: Event) => {
       opener.current = (event as CustomEvent<HTMLButtonElement>).detail;
       inlineOpen.current = true;
