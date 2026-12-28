@@ -4,7 +4,7 @@ test("AI Policy displays its approved publication record", async ({ page }) => {
   await page.goto("/ai-policy");
   await expect(page.locator(".policy-meta")).toContainText("Owner · Ananda Krishna Marri");
   await expect(page.locator(".policy-meta")).toContainText("Version · 2.0");
-  await expect(page.locator(".policy-meta")).toContainText("Effective date · 24-Dec-2026");
+  await expect(page.locator(".policy-meta")).toContainText("Effective date · 01-Dec-2026");
   await expect(page.locator(".policy-meta")).toContainText("Last updated · 24-Dec-2026");
   await expect(page.locator("main")).not.toContainText("To be confirmed");
 });

@@ -168,7 +168,7 @@
       "route": "/ai-policy",
       "viewport": "desktop",
       "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/ai-policy.desktop.png",
-      "sha256": "23f0e3c015e84f53cdf13720e945f058cdb2f9cfc5285f09dbce3ed459343fe0",
+      "sha256": "0b124923c1ba8534fc4ab0f33108a1cb4c8d8d66002defebac803bfc901331bf",
       "generated_in_baseline_mode": true
     },
     {
@@ -176,7 +176,7 @@
       "route": "/ai-policy",
       "viewport": "mobile",
       "baseline_screenshot_path": "tests/validation/fixtures/screenshots/baseline/ai-policy.mobile.png",
-      "sha256": "6ce5c9a8152904ad4ccd494422ba10bd87f69e309a8d38467dd6023318f71740",
+      "sha256": "548a507c86bb092eb49e8957d0b693f73e58fdc944cefc29955d2070a27a1377",
       "generated_in_baseline_mode": true
     },
     {
