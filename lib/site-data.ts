@@ -10,12 +10,12 @@ export const siteTitle = "ShiftBy";
 export const siteTagline = "Execution changes. Understanding preserves confidence.";
 
 export const siteDescription =
-  "ShiftBy helps enterprises reuse knowledge, design bounded AI workflows and clarify human accountability through founder-led architecture advisory.";
+  "ShiftBy helps enterprises reuse knowledge, govern AI execution and maintain human accountability.";
 
 export const primaryNavLinks: RouteDefinition[] = [
   { href: "/services", label: "Services", status: "live" },
   { href: "/governance", label: "Governance", status: "live" },
-  { href: "/ai-in-practice", label: "AI in Practice", status: "live" },
+  { href: "/business-value", label: "Business Value", status: "live" },
   { href: "/insights", label: "Insights", status: "live" },
   { href: "/about", label: "About", status: "live" }
 ];

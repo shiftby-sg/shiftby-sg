@@ -148,7 +148,7 @@ export default function HumanAiAccountabilityPage() {
           <Evidence kind="publication" />
         </div>
         <p className={local.takeaway}>Passing AI checks alone does not authorize publication.</p>
-        <p className={local.note}>ContentStudio is a separately governed extension outside Inspiral’s core. <a href="https://inspiral.dev/">Explore Inspiral ↗</a></p>
+        <p className={local.note}>ContentStudio is a separately governed extension outside Inspiral’s core. <a href="https://inspiral.dev/human-ai-accountability" target="_blank" rel="noreferrer">See Human–AI Accountability in Inspiral ↗</a></p>
       </section>
 
       <section aria-labelledby="cta-title">
