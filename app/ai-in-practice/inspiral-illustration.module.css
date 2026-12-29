@@ -1,0 +1,72 @@
+.diagram {
+  container-type: inline-size;
+  margin: 0 auto;
+  width: min(100%, 36rem);
+  text-align: center;
+  line-height: 1.25;
+  --green: #156d60;
+  --purple: #514bb4;
+}
+.diagram svg {
+  display: block;
+  margin: 0 auto .45rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.inputs, .outputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.inputs { font-size: clamp(.84rem, 3.95cqi, 1.07rem); font-weight: 600; }
+.inputs svg { width: clamp(3.1rem, 14cqi, 4.5rem); }
+.inputs > :first-child svg, .outputs > :first-child svg { color: var(--green); }
+.inputs > :nth-child(2) svg, .outputs > :last-child svg { color: var(--purple); }
+.inputs > :last-child svg { color: #245f95; }
+.core { position: relative; display: grid; place-items: center; margin: .65rem 0 .4rem; padding: 11% 0 13%; }
+.diagram .flow { position: absolute; inset: 0; height: 100%; width: 100%; stroke: none; }
+.orbit {
+  position: relative;
+  width: 75%;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  padding: 3% 0 5%;
+  border-radius: 50%;
+  border: 1.5px solid #a5a0da;
+  background: radial-gradient(ellipse, #edebff 0%, #fafaff 65%, white);
+}
+.orbit svg { width: 32%; margin-bottom: .15rem; }
+.orbit strong { font-size: clamp(1.45rem, 6cqi, 2rem); letter-spacing: -.03em; }
+.orbit span {
+  position: absolute;
+  bottom: 0;
+  transform: translateY(50%);
+  background: white;
+  padding: 0 .5rem;
+  color: var(--purple);
+  font-size: clamp(.9rem, 4.3cqi, 1.15rem);
+  font-weight: 700;
+}
+.outputs {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  font-size: clamp(.9rem, 4cqi, 1.05rem);
+  color: var(--color-ink-muted);
+  text-wrap: balance;
+}
+.diagram figcaption { margin-top: 1rem; font-size: .9rem; color: var(--color-ink-muted); text-wrap: balance; }
+.outputs svg { width: min(48%, 6rem); }
+.outputs strong { display: block; margin: 0 0 .3rem; color: #121720; font-size: 1.07em; }
+@container (max-width: 20rem) {
+  .inputs { grid-template-columns: 36% 28% 36%; font-size: clamp(.72rem, 4.4cqi, .82rem); }
+  .outputs { font-size: .84rem; }
+}
+@container (max-width: 15rem) {
+  .inputs, .outputs { grid-template-columns: 1fr; gap: 1rem; font-size: 1rem; }
+  .inputs > div { display: flex; flex-direction: column; align-items: center; gap: .35rem; }
+  .inputs svg { width: 2rem; margin: 0; }
+  .inputs br { display: none; }
+  .diagram .flow { display: none; }
+  .core { padding: .5rem 0; }
+  .orbit { width: 100%; border-radius: 2rem; padding: .75rem .25rem; }
+  .orbit span { position: static; transform: none; background: transparent; }
+}

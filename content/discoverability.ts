@@ -148,10 +148,17 @@ export const pageMetadataEntries = {
   },
   aiInPractice: {
     title: "AI in Practice",
-    seoTitle: "AI in Practice | How ShiftBy Uses OpenAI | ShiftBy",
+    seoTitle: "AI in Practice | ShiftBy",
     path: "/ai-in-practice",
     description:
-      "How ShiftBy uses OpenAI to develop source-grounded knowledge, build software, run bounded AI workflows, and preserve human release responsibility."
+      "How ShiftBy embeds AI-assisted knowledge, engineering, and governance work while preserving bounded execution and human release responsibility."
+  },
+  howShiftbyUsesOpenAI: {
+    title: "How ShiftBy Uses OpenAI",
+    seoTitle: "How ShiftBy Uses OpenAI | ShiftBy",
+    path: "/how-shiftby-uses-openai",
+    description:
+      "A documented view of how ShiftBy uses OpenAI, Codex, ChatGPT, MCP, Inspiral, and ContentStudio with bounded execution, source grounding, and human release responsibility."
   },
   governance: {
     title: "Governance by Design",
@@ -191,7 +198,8 @@ export const llmsTextLines = [
   "- /business-value: An evidence reuse example and its limits.",
   "- /insights: Published articles and their source context.",
   "- /governance: Governance embedded in ShiftBy's work.",
-  "- /ai-in-practice: How ShiftBy uses OpenAI.",
+  "- /ai-in-practice: How ShiftBy uses AI from ideation through product development and everyday work, with governance in each step.",
+  "- /how-shiftby-uses-openai: Dedicated evidence of how ShiftBy uses OpenAI across Inspiral, ContentStudio, engineering, and governance.",
   "- /about: Origin of the advisory practice and founder credentials (Ananda Krishna Marri, AIGP).",
   "- /perspective: Strategic doctrine on why understanding preserves confidence.",
   "- /doctrine: The foundational 11-clause governing doctrine of ShiftBy: execution changes, understanding preserves confidence.",

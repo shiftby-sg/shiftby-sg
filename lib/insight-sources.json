@@ -14,5 +14,7 @@
   "what-can-reviewers-recover-about-a-past-decision-after-change": "Organizational Memory",
   "when-ai-enabled-work-goes-wrong-who-can-act-and-on-what-evidence": "Human AI Accountability",
   "what-bounded-ai-governs-about-enterprise-context-and-where-it-stops": "Bounded AI",
-  "after-an-ai-enabled-incident-what-can-the-records-establish": "Human AI Accountability"
+  "after-an-ai-enabled-incident-what-can-the-records-establish": "Human AI Accountability",
+  "what-needs-to-travel-with-an-ai-result-before-the-next-step-can-rely-on-it": "Bounded AI",
+  "why-a-convincing-ai-answer-can-still-miss-the-enterprise-assignment": "Bounded AI"
 }

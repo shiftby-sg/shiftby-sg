@@ -107,6 +107,7 @@ export default function HomePage() {
           <p className={styles.eyebrow}>Business value</p>
           <h2 id="value-title">Unlock further value from existing knowledge.</h2>
           <p>Reusing relevant knowledge can reduce repeated work, support informed decisions and reveal new opportunities.</p>
+          <Link href="/business-value">Explore the business value <span aria-hidden="true">→</span></Link>
         </section>
       </div>
 
@@ -137,6 +138,7 @@ export default function HomePage() {
             <li><strong>9</strong> Internal technical standards</li>
           </ul>
           <p>ShiftBy has adopted an initial AI governance baseline informed by the NIST AI Risk Management Framework and its Generative AI Profile. Further improvements remain outstanding.</p>
+          <Link href="/governance">Explore Governance by Design <span aria-hidden="true">→</span></Link>
         </div>
       </section>
 

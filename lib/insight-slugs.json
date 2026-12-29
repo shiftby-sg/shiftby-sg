@@ -21,5 +21,7 @@
   "who-can-stop-ai-enabled-work-and-who-can-authorize-it-to-resume": "stopping-and-resuming-ai-work",
   "why-a-plausible-ai-result-can-be-wrong-for-the-job": "when-plausible-ai-results-are-wrong",
   "why-a-record-s-status-matters-after-you-find-it": "why-record-status-matters",
-  "why-bounded-ai-treats-resource-allowance-as-part-of-the-assignment": "bounded-ai-resource-limits"
+  "why-bounded-ai-treats-resource-allowance-as-part-of-the-assignment": "bounded-ai-resource-limits",
+  "what-needs-to-travel-with-an-ai-result-before-the-next-step-can-rely-on-it": "ai-result-handoff",
+  "why-a-convincing-ai-answer-can-still-miss-the-enterprise-assignment": "ai-answer-assignment-fit"
 }

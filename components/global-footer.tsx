@@ -24,6 +24,11 @@ export function GlobalFooter() {
             <h2 className={styles.groupTitle}>Capabilities</h2>
             <ul className={styles.linkList}>
               <li>
+                <Link className={styles.link} href="/capabilities">
+                  All capabilities
+                </Link>
+              </li>
+              <li>
                 <Link className={styles.link} href="/capabilities/organizational-memory">
                   Organizational Memory
                 </Link>
@@ -67,6 +72,16 @@ export function GlobalFooter() {
               <li>
                 <Link className={styles.link} href="/contact">
                   Contact
+                </Link>
+              </li>
+              <li>
+                <Link className={styles.link} href="/ai-in-practice">
+                  AI in Practice
+                </Link>
+              </li>
+              <li>
+                <Link className={styles.link} href="/how-shiftby-uses-openai">
+                  How ShiftBy uses OpenAI
                 </Link>
               </li>
             </ul>

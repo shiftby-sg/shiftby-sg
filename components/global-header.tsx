@@ -10,10 +10,10 @@ import { contactCta, primaryNavLinks, siteTitle } from "@/lib/site-data";
 import styles from "./global-header.module.css";
 
 const capabilityLinks = [
+  { href: "/capabilities", label: "All capabilities" },
   { href: "/capabilities/organizational-memory", label: "Organizational Memory" },
   { href: "/capabilities/bounded-ai", label: "Bounded AI" },
-  { href: "/capabilities/human-ai-accountability", label: "Human–AI Accountability" },
-  { href: "/doctrine", label: "Governing Doctrine" }
+  { href: "/capabilities/human-ai-accountability", label: "Human–AI Accountability" }
 ];
 
 export function GlobalHeader() {
@@ -127,17 +127,16 @@ export function GlobalHeader() {
 
         <nav aria-label="Primary" className={styles.nav}>
           <details ref={capabilityMenu} className={styles.capabilityMenu} key={pathname}>
-            <summary className={`${styles.navLink} ${pathname.startsWith("/capabilities") || pathname === "/doctrine" ? styles.navLinkActive : ""}`}>Capabilities</summary>
+            <summary className={`${styles.navLink} ${pathname.startsWith("/capabilities") ? styles.navLinkActive : ""}`}>Capabilities</summary>
             <div className={styles.capabilityDropdown} onClick={(event) => {
               if (event.target instanceof Element && event.target.closest("a") && capabilityMenu.current) {
                 capabilityMenu.current.open = false;
               }
             }}>
-              <Link href="/capabilities">All capabilities</Link>
               {capabilityLinks.map((route) => <Link href={route.href} key={route.href}>{route.label}</Link>)}
             </div>
           </details>
-          {primaryNavLinks.slice(1).map((route) => {
+          {primaryNavLinks.map((route) => {
             const isActive = pathname === route.href || (route.href.startsWith("/") && !route.href.includes("#") && pathname.startsWith(route.href));
             return <Link aria-current={isActive ? "page" : undefined} className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`} href={route.href} key={route.href}>{route.label}</Link>;
           })}
@@ -167,10 +166,10 @@ export function GlobalHeader() {
           <div className={styles.mobileCapabilityGroup}>
             <Link aria-current={pathname.startsWith("/capabilities") ? "page" : undefined} className={styles.mobileNavLink} href="/capabilities" onClick={() => setIsMenuOpen(false)}>Capabilities</Link>
             <div className={styles.mobileCapabilityLinks}>
-              {capabilityLinks.map((route) => <Link className={styles.mobileSubLink} href={route.href} key={route.href} onClick={() => setIsMenuOpen(false)}>{route.label}</Link>)}
+              {capabilityLinks.slice(1).map((route) => <Link className={styles.mobileSubLink} href={route.href} key={route.href} onClick={() => setIsMenuOpen(false)}>{route.label}</Link>)}
             </div>
           </div>
-          {primaryNavLinks.slice(1).map((route) => {
+          {primaryNavLinks.map((route) => {
             const isActive = pathname === route.href || (route.href.startsWith("/") && !route.href.includes("#") && pathname.startsWith(route.href));
             return <Link aria-current={isActive ? "page" : undefined} className={`${styles.mobileNavLink} ${isActive ? styles.mobileNavLinkActive : ""}`} href={route.href} key={route.href} onClick={() => setIsMenuOpen(false)}>{route.label}</Link>;
           })}
