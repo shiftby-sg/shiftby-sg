@@ -1,89 +1,39 @@
+import { Enlarge } from "./enlarge";
+import Image from "next/image";
+import type { StaticImageData } from "next/image";
 import Link from "next/link";
 import { pageMetadataEntries } from "@/content/discoverability";
 import { getPageMetadata } from "@/lib/metadata";
 import styles from "./about.module.css";
+import meaningImage from "../how-shiftby-uses-openai/screens/meaning.png";
+import contextImage from "../how-shiftby-uses-openai/screens/context.jpg";
 
 export const metadata = getPageMetadata(pageMetadataEntries.about);
 
+function CapabilityIcon({ type }: { type: "memory" | "bounded" | "accountability" }) {
+  return (
+    <svg className={styles.capabilityIcon} viewBox="0 0 48 48" aria-hidden="true">
+      {type === "memory" && <path d="M4 14 24 4l20 10-20 10Zm0 10 20 10 20-10M4 34l20 10 20-10" />}
+      {type === "bounded" && <><rect x="11" y="11" width="26" height="26" rx="4" /><path d="M17 4v7m7-7v7m7-7v7M17 37v7m7-7v7m7-7v7M4 17h7m-7 7h7m-7 7h7M37 17h7m-7 7h7m-7 7h7" /></>}
+      {type === "accountability" && <><circle cx="17" cy="16" r="7" /><circle cx="33" cy="16" r="7" /><path d="M4 42a13 13 0 0 1 26 0m-4-11a12 12 0 0 1 18 11" /></>}
+    </svg>
+  );
+}
+function CapabilityRow({ type, children }: { type: "memory" | "bounded" | "accountability"; children: React.ReactNode }) {
+  return <div className={styles.capabilityRow}><CapabilityIcon type={type} /><strong>{children}</strong></div>;
+}
+function Evidence({ src, alt, label, children }: { src: string | StaticImageData; alt: string; label: string; children: React.ReactNode }) {
+  return <figure className={styles.evidence}><div className={styles.evidenceLabel}><strong>{label}</strong><Enlarge title={label} src={typeof src === "string" ? src : src.src} alt={alt} /></div><div className={styles.evidenceFrame}><Image src={src} alt={alt} width={880} height={600} unoptimized /></div><figcaption>{children}</figcaption></figure>;
+}
 export default function AboutPage() {
-  return <div className={styles.page}>
-    <section className={styles.hero}>
-      <div>
-        <p className={styles.kicker}>About ShiftBy</p>
-        <h1>Ananda Krishna <span>Marri</span></h1>
-        <p className={styles.role}>Founder &amp; Principal Advisor, ShiftBy</p>
-        <a className={styles.profileLink} href="https://www.linkedin.com/in/anandakrishnam/" target="_blank" rel="noopener noreferrer" aria-label="Ananda Krishna Marri on LinkedIn, opens in a new tab">LinkedIn <span aria-hidden="true">↗</span></a>
-      </div>
-      <div className={styles.heroCopy}>
-        <p>Ananda brings <strong>more than 20 years in enterprise technology</strong>, including leadership roles at Johnson &amp; Johnson Consumer Health and Kenvue.</p>
-        <p>He advises organizations on enterprise knowledge, AI architecture and human accountability.</p>
-        <Link href="/contact">Talk with Ananda <span aria-hidden="true">→</span></Link>
-      </div>
-    </section>
-
-    <section className={styles.section} aria-labelledby="experience-title">
-      <div>
-        <p className={styles.kicker}>Enterprise experience</p>
-        <h2 id="experience-title">Experience across technology, data and risk.</h2>
-        <p>Ananda has led initiatives in supply chain, research and development, data platforms and operational cybersecurity across Asia Pacific.</p>
-      </div>
-      <div>
-        <article className={styles.example}>
-          <h3>Setting risk priorities</h3>
-          <p>Ananda led a cyber risk assessment across seven plants and ten warehouses. The manufacturing operations director accepted a three-year plan to address the highest-priority risks.</p>
-        </article>
-        <p className={styles.credential}><strong>Master of Technology in IT Leadership</strong><br />National University of Singapore</p>
-      </div>
-    </section>
-
-    <section className={styles.section} aria-labelledby="approach-title">
-      <div>
-        <p className={styles.kicker}>Advisory approach</p>
-        <h2 id="approach-title">Start with one decision your team faces.</h2>
-        <p>For example, can an AI agent recommend a policy exception when a required record is missing?</p>
-      </div>
-      <dl className={styles.steps}>
-        <div><dt>Bring</dt><dd>The policy, a sample request and the current approval process.</dd></div>
-        <div><dt>Work through</dt><dd>What the agent may recommend, when it must pause and who can authorize an exception.</dd></div>
-      </dl>
-    </section>
-
-    <section className={styles.section} aria-labelledby="practice-title">
-      <div>
-        <p className={styles.kicker}>In practice</p>
-        <h2 id="practice-title">Building governance into AI systems.</h2>
-        <p>Ananda designed and implemented Inspiral, ShiftBy’s reference architecture for enterprise knowledge and governed AI execution.</p>
-        <p>It connects source evidence, defined AI tasks, validation checks and human decision points.</p>
-      </div>
-      <div className={styles.practice}>
-        <div className={styles.flow} role="img" aria-label="Source evidence connects to AI task and checks, then to a human decision">
-          <svg viewBox="0 0 540 160" className={styles.flowArt} aria-hidden="true">
-            <path d="M125 80H205M335 80H410" fill="none" stroke="#514bbb" strokeWidth="2"/>
-            <g fill="#e3f9f7" stroke="#28aaa4" strokeWidth="2">
-              <path d="M38 20H137Q145 20 143 28L125 132Q124 139 116 139H20Q13 139 15 131L33 28Q34 20 38 20Z"/>
-            </g>
-            <path d="M48 41H109M45 56H123M40 100H111M38 115H96" stroke="#65bfb9" strokeWidth="3"/>
-            <path d="M41 78H119" stroke="#92e0d7" strokeWidth="16"/>
-            <path d="M45 78H112" stroke="#087972" strokeWidth="3"/>
-            <path d="M270 12L333 35V76Q329 121 270 149Q211 121 207 76V35Z" fill="#f2edff" stroke="#aa95fe" strokeWidth="2"/>
-            <path d="M236 78L258 99L304 55" fill="none" stroke="#514bbb" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round"/>
-            <circle cx="455" cy="78" r="63" fill="#f3efff" stroke="#aa95fe" strokeWidth="2"/>
-            <circle cx="455" cy="59" r="20" fill="#dad6ff" stroke="#514bbb" strokeWidth="3"/>
-            <path d="M415 111Q420 82 455 82Q490 82 495 111Q455 129 415 111Z" fill="#dad6ff" stroke="#514bbb" strokeWidth="3"/>
-            <circle cx="494" cy="118" r="25" fill="#e6faf5" stroke="#07817b" strokeWidth="2"/>
-            <path d="M482 118L490 126L506 108" fill="none" stroke="#07817b" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>
-          </svg>
-          <div className={styles.flowLabels}><b>Source evidence</b><b>AI task &amp; checks</b><b>Human decision</b></div>
-        </div>
-        <p>ShiftBy uses ContentStudio to apply these controls to its own article development.</p>
-        <Link href="/#inspiral-in-practice">See how ShiftBy uses Inspiral <span aria-hidden="true">→</span></Link>
-      </div>
-    </section>
-
-    <section className={styles.cta}>
-      <div><p className={styles.kicker}>Let’s talk</p><h2>What decision are you working through?</h2>
-        <p>Bring one question to an introductory call with Ananda. Together, you can identify what needs clarifying and whether ShiftBy can help.</p></div>
-      <div className={styles.actions}><Link className={styles.primary} href="/contact">Talk with Ananda <span aria-hidden="true">→</span></Link><Link href="/perspective">Read ShiftBy’s perspective <span aria-hidden="true">→</span></Link></div>
-    </section>
-  </div>;
+  return <div className={styles.page}><main id="about-content">
+    <section className={`${styles.panel} ${styles.hero}`} aria-labelledby="about-title"><div className={styles.heroCopy}><p className={styles.kicker}>About ShiftBy</p><h1 id="about-title">One founder. A practice focused on <em>enterprise knowledge and AI.</em></h1><p>At ShiftBy, I advise organizations on AI architecture, what work to delegate and who remains accountable.</p></div><div className={styles.profile}><h2>Ananda Krishna <em>Marri</em></h2><p className={styles.role}>Founder &amp; Principal Advisor, ShiftBy</p><a href="https://www.linkedin.com/in/anandakrishnam/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></section>
+    <section className={styles.panel} aria-labelledby="experience-title"><div className={styles.copyBlock}><p className={styles.kicker}>Enterprise experience</p><h2 id="experience-title">The experience behind <em>ShiftBy</em></h2><p>I led technology initiatives across Asia Pacific in supply chain and R&amp;D.</p></div><div className={styles.experiencePanel}><div><strong>Enterprise data</strong><span>Modernizing data and analytics platforms</span></div><div><strong>Research and development</strong><span>Using semantic search and graph databases</span></div><div><strong>Cybersecurity</strong><span>Managing risks across IT and operational technology</span></div></div></section>
+    <section className={styles.panel} aria-labelledby="starting-title"><div className={styles.copyBlock}><p className={styles.kicker}>Starting ShiftBy</p><h2 id="starting-title">Building a business with <em>limited resources</em></h2><p>I started ShiftBy on a limited budget. I wanted to build on earlier research. AI helped me develop ideas and build software.</p></div><div className={styles.roles}><h3>Roles I took on</h3><div className={styles.roleGrid}><div><strong>Owner</strong><span>Run ShiftBy</span></div><div><strong>Architect</strong><span>Design AI and data systems</span></div><div><strong>Developer</strong><span>Build the software</span></div><div><strong>Reviewer</strong><span>Decide what to publish</span></div></div></div></section>
+    <section className={styles.panel} aria-labelledby="capabilities-title"><div className={styles.copyBlock}><p className={styles.kicker}>Developing the capabilities</p><h2 id="capabilities-title">The three capabilities I developed at <em>ShiftBy.</em></h2><p>I designed them to help teams preserve knowledge, set limits on AI and keep responsibility clear.</p><Link href="/doctrine">Explore the Governing Doctrine →</Link></div><div className={styles.capabilityList}><CapabilityRow type="memory">Organizational Memory</CapabilityRow><CapabilityRow type="bounded">Bounded AI</CapabilityRow><CapabilityRow type="accountability">Human–AI Accountability</CapabilityRow></div></section>
+    <section className={`${styles.panel} ${styles.governance}`} aria-labelledby="governance-title"><div className={styles.copyBlock}><p className={styles.kicker}>Developing Governance by Design</p><h2 id="governance-title">Building governance into <em>everyday work</em></h2><p>I developed Governance by Design so people could set limits and review decisions as they work. ShiftBy used NIST-informed guidance for an initial assessment of its own AI risks and controls.</p><Link href="/governance">Explore Governance by Design →</Link></div><div className={styles.wheel}><Image src="/governance/people-wheel.svg" alt="Governance by Design with people at the centre of business processes, data and knowledge, technology and operations" width={520} height={520} unoptimized /><Enlarge title="Governance by Design" src="/governance/people-wheel.svg" alt="Governance by Design with people at the centre of business processes, data and knowledge, technology and operations" /></div></section>
+    <section className={`${styles.panel} ${styles.software}`} aria-labelledby="software-title"><div className={styles.copyBlock}><p className={styles.kicker}>Building the software</p><h2 id="software-title">From ideas to <em>working software</em></h2><p>With AI assistance, I built Inspiral and ContentStudio to put these ideas into practice. Inspiral also serves as ShiftBy’s non-commercial reference architecture.</p></div><div className={styles.evidencePair}><Evidence src={meaningImage} alt="Inspiral links a source to passages" label="Inspiral links sources to passages">I can trace a passage back to the Bounded AI source.</Evidence><Evidence src={contextImage} alt="ContentStudio evidence panel showing the source for a draft" label="ContentStudio shows the source">The evidence panel identifies ShiftBy.sg as the source for this draft.</Evidence></div></section>
+    <section className={`${styles.panel} ${styles.research}`} aria-labelledby="research-title"><div className={styles.copyBlock}><p className={styles.kicker}>Research and publishing at ShiftBy</p><h2 id="research-title">How I use <em>what I built</em></h2><p>I use ChatGPT to explore my research and inspect sources. ContentStudio prepares drafts for ShiftBy.sg. I review the article and decide whether to publish.</p></div><div className={styles.evidencePair}><Evidence src="/organizational-memory/qualified-path.png" alt="A qualified path answer with a View passages control" label="Explore my research">I can select “View passages” to check the sources behind the answer.</Evidence><Evidence src="/governance/publish-approval.png" alt="Article ready for human approval before publishing" label="Review before publishing">The article is awaiting human approval. I decide whether to publish.</Evidence></div><div className={styles.inlineLinks}><Link href="/ai-in-practice">AI in Practice →</Link><Link href="/business-value">Publishing evidence →</Link></div></section>
+    <section className={`${styles.panel} ${styles.closing}`} aria-labelledby="closing-title"><div><p className={styles.kicker}>Work with ShiftBy</p><h2 id="closing-title">Work directly with <em>the founder</em></h2><p>Bring one decision about AI. I’ll draw on my enterprise experience and hands-on engineering work to help you assess it.</p></div><div className={styles.actions}><Link className={styles.primary} href="/contact">Talk with Ananda →</Link><Link href="/services">Explore our services →</Link></div></section>
+</main></div>;
 }
