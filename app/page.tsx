@@ -1,440 +1,192 @@
 import Link from "next/link";
-import type { Metadata } from "next";
-
-import { BrandLogo } from "@/components/BrandLogo";
 import { pageMetadataEntries } from "@/content/discoverability";
 import { getPageMetadata } from "@/lib/metadata";
-
 import styles from "./page.module.css";
 
-export const metadata: Metadata = getPageMetadata(pageMetadataEntries.home);
+export const metadata = getPageMetadata(pageMetadataEntries.home);
+
+const capabilities = [
+  {
+    name: "Organizational Memory",
+    description: "Keep enterprise knowledge and context ready for people and AI agents.",
+    icon: <path d="M2 13 24 2l22 11-22 11ZM2 24l22 11 22-11M2 35l22 11 22-11" />
+  },
+  {
+    name: "Bounded AI",
+    description: "Define boundaries for AI reasoning and execution to help reduce drift.",
+    icon: <>
+      <rect x="9" y="9" width="30" height="30" rx="5" />
+      <path d="M16 2v7m8-7v7m8-7v7M16 39v7m8-7v7m8-7v7M2 16h7m-7 8h7m-7 8h7M39 16h7m-7 8h7m-7 8h7" />
+    </>
+  },
+  {
+    name: "Human–AI Accountability",
+    description: "Clarify who can decide, intervene and answer for outcomes.",
+    icon: <>
+      <circle cx="15" cy="14" r="7" /><circle cx="35" cy="14" r="7" />
+      <path d="M2 40a13 13 0 0 1 26 0m-2-10a12 12 0 0 1 20 10" />
+    </>
+  }
+];
+
+function PassageIllustration() {
+  return (
+    <figure className={styles.figure}>
+      <svg viewBox="0 0 360 174" role="img" aria-label="Highlighted passages from two source documents connect to meanings in one knowledge cluster. The cluster connects to the published article as a whole.">
+        <defs>
+          <linearGradient id="paper" x2="1" y2="1">
+            <stop stopColor="white" /><stop offset="1" stopColor="#efebff" />
+          </linearGradient>
+          <linearGradient id="sourcePaper" x2="1" y2="1">
+            <stop stopColor="white" /><stop offset="1" stopColor="#d7f5f1" />
+          </linearGradient>
+          <g id="sheet">
+            <rect width="124" height="146" rx="7" />
+          </g>
+        </defs>
+        <g transform="translate(44 28) skewX(-12) scale(.62)">
+          <use href="#sheet" fill="url(#sourcePaper)" stroke="#51aaa7" />
+          <path stroke="#89ceca" strokeWidth="3" d="M14 16h65M14 29h96M14 59h84M14 72h96M14 85h88M14 98h96M14 111h78M14 124h92" />
+          <rect x="11" y="36" width="100" height="14" rx="3" fill="#7edbd0" />
+          <path stroke="#087570" strokeWidth="2" d="M16 43h86" />
+        </g>
+        <g transform="translate(26 68) skewX(-12) scale(.62)">
+          <use href="#sheet" fill="url(#paper)" stroke="#a99af3" />
+          <path stroke="#c2b8f6" strokeWidth="3" d="M14 18h57M14 30h96M14 42h96M14 54h80M14 86h96M14 98h82M14 110h96M14 122h56" />
+          <rect x="11" y="63" width="100" height="14" rx="3" fill="#ae93ff" />
+          <path stroke="#7156cb" strokeWidth="2" d="M16 70h82" />
+        </g>
+        <g transform="translate(240 25) skewX(-12) scale(.91)">
+          <use href="#sheet" fill="url(#paper)" stroke="#a99af3" />
+          <path stroke="#c2b8f6" strokeWidth="3" d="M47 17h61M47 29h61M47 41h42M14 69h96M14 81h96M14 93h85M14 105h96M14 117h96M14 129h54" />
+          <path fill="currentColor" d="m14 40 14-25h3l7 25h-6l-2-7H21l-4 7Zm8-10h7l-2-9Z" />
+        </g>
+        <circle cx="172" cy="93" r="43" fill="url(#paper)" stroke="#c5b8ff" />
+        <path d="M155 73 197 93 155 113Z" stroke="#9269ef" strokeWidth="1.6" fill="none" />
+        <g fill="#087570">
+          <path d="M101 55 C125 55 128 73 155 73" fill="none" stroke="#087570" strokeWidth="1.7" />
+          <circle cx="101" cy="55" r="3.2" />
+          <circle cx="155" cy="73" r="6" />
+        </g>
+        <path d="M80 111 C113 122 124 113 155 113 M215 93 H224"
+          fill="none" stroke="currentColor" strokeWidth="1.7" />
+        <g fill="#8954ec">
+          <circle cx="155" cy="113" r="6" />
+          <circle cx="197" cy="93" r="6" />
+        </g>
+        <g fill="currentColor">
+          <circle cx="80" cy="111" r="3.2" />
+          <circle cx="224" cy="93" r="3.2" />
+        </g>
+      </svg>
+      <figcaption aria-hidden="true"><span>Source passages</span><span>Knowledge cluster</span><span>Published Article</span></figcaption>
+    </figure>
+  );
+}
 
 export default function HomePage() {
   return (
-    <div className={styles.page}>
-      {/* ===================================================================
-          VIEWPORT 1: THE HOOK (0–4s)
-          Storyline: The Enduring Reality
-          =================================================================== */}
-      <section aria-labelledby="hero-title" className={`${styles.section} ${styles.hero}`}>
-        <BrandLogo className={styles.heroWatermark} size={580} />
-
-        <div className={styles.heroContent}>
-          <p className={styles.categoryDescriptor}>
-            Executive Advisory · Distributed Execution &amp; AI
-          </p>
-          <h1 className={styles.heroTitle} id="hero-title">
-            <span className={styles.heroTitleLine}>Execution changes.</span>
-            <span className={`${styles.heroTitleLine} ${styles.heroTitleAccent}`}>
-              Understanding preserves confidence.
-            </span>
-          </h1>
-          <p className={styles.heroLead}>
-            Teams reorganize. Systems migrate. Now, AI accelerates tasks and workflows.
-            Confidence has never come from freezing how work gets done—it comes from preserving
-            the understanding required to govern it.
-          </p>
-          <div className={styles.heroActions}>
-            <Link className={styles.buttonPrimary} href="/contact">
-              Schedule Scoping Call &rarr;
-            </Link>
-            <Link className={styles.buttonSecondary} href="/capabilities">
-              Explore Capabilities &rarr;
-            </Link>
-          </div>
-
-          <div className={styles.heroSignals} aria-label="Key Practice Indicators">
-            <span className={styles.heroSignalItem}>
-              <span className={styles.heroSignalDot} />
-              3 Complementary Capabilities
-            </span>
-            <span className={styles.heroSignalItem}>
-              <span className={styles.heroSignalDot} />
-              7 Fixed-Boundary Services
-            </span>
-            <span className={styles.heroSignalItem}>
-              <span className={styles.heroSignalDot} />
-              30-Min Diagnostic Scoping
-            </span>
-          </div>
+    <div className={styles.home}>
+      <section className={styles.hero} aria-labelledby="hero-title">
+        <p className={styles.eyebrow}>Enterprise Knowledge &amp; AI Architecture Advisory</p>
+        <h1 id="hero-title">Execution changes. <span>Understanding preserves confidence.</span></h1>
+        <p>We help enterprises use knowledge and AI to build further value, with <strong>Governance by Design</strong>.</p>
+        <div className={styles.actions}>
+          <Link className={styles.button} href="/contact">Discuss your requirement <span aria-hidden="true">↗</span></Link>
+          <a href="#enterprise-challenge">Explore our approach <span aria-hidden="true">↓</span></a>
         </div>
       </section>
 
-      {/* ===================================================================
-          VIEWPORT 2: THE STORAGE TRAP (4–8s)
-          Storyline: Information vs. Understanding
-          =================================================================== */}
-      <section aria-labelledby="challenge-title" className={styles.quietBand}>
-        <div className={styles.section}>
-          <div className={styles.challengeHeader}>
-            <span className={styles.kicker}>The Storage Trap</span>
-            <h2 className={styles.sectionTitle} id="challenge-title">
-              Enterprises store records. Understanding is what fades.
-            </h2>
-            <p className={styles.sectionSubtitle}>
-              Storing more documentation does not solve the problem—it simply creates
-              static records that preserve what happened, but lose the living rationale behind it. Systems preserve artifacts, but context dissolves:
-            </p>
-          </div>
+      <div className={styles.pair}>
+        <section id="enterprise-challenge" aria-labelledby="challenge-title">
+          <p className={styles.eyebrow}>The enterprise reality</p>
+          <h2 id="challenge-title">Records can survive while context fades.</h2>
+          <p>When AI informs a decision, which evidence applies? Who can act?</p>
+        </section>
+        <section id="business-value" aria-labelledby="value-title">
+          <p className={styles.eyebrow}>Business value</p>
+          <h2 id="value-title">Unlock further value from existing knowledge.</h2>
+          <p>Reusing relevant knowledge can reduce repeated work, support informed decisions and reveal new opportunities.</p>
+        </section>
+      </div>
 
-          <div className={styles.contrastBox} aria-label="Stored Artifacts versus Understanding comparison">
-            <div className={styles.contrastColumn}>
-              <div className={styles.contrastHeader}>
-                <span className={styles.contrastBadgeSurvives}>Survives in Enterprise Systems</span>
-                <h3 className={styles.contrastTitle}>Business Data &amp; Stored Artifacts</h3>
-              </div>
-              <ul className={styles.contrastList}>
-                <li className={`${styles.contrastItem} ${styles.contrastItemSurvives}`}>
-                  ERP batch logs, supplier records, and lakehouse master data
-                </li>
-                <li className={`${styles.contrastItem} ${styles.contrastItemSurvives}`}>
-                  Compliance registers, audit inspection files, and signed policies
-                </li>
-                <li className={`${styles.contrastItem} ${styles.contrastItemSurvives}`}>
-                  Curated vector stores, API schemas, and pipeline logs
-                </li>
-              </ul>
-            </div>
+      <section id="capabilities" aria-labelledby="capabilities-title">
+        <p className={styles.eyebrow}>Our capabilities</p>
+        <h2 id="capabilities-title">Three capabilities for Enterprise Understanding.</h2>
+        <ul className={styles.capabilities}>
+          {capabilities.map(({ name, description, icon }) => (
+            <li key={name}>
+              <svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{icon}</svg>
+              <div><h3>{name}</h3><p>{description}</p></div>
+            </li>
+          ))}
+        </ul>
+        <Link href="/capabilities">Explore capabilities <span aria-hidden="true">→</span></Link>
+      </section>
 
-            <div className={styles.contrastColumn}>
-              <div className={styles.contrastHeader}>
-                <span className={styles.contrastBadgeLost}>Fades Across Transitions</span>
-                <h3 className={styles.contrastTitle}>Systemic Context &amp; Intent</h3>
-              </div>
-              <ul className={styles.contrastList}>
-                <li className={`${styles.contrastItem} ${styles.contrastItemLost}`}>
-                  Why an operational waiver or supplier substitution was approved
-                </li>
-                <li className={`${styles.contrastItem} ${styles.contrastItemLost}`}>
-                  Operating and safety assumptions under which data remains valid
-                </li>
-                <li className={`${styles.contrastItem} ${styles.contrastItemLost}`}>
-                  Who holds legitimate authority and answerability when exceptions occur
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div className={styles.tensionQuoteBlock}>
-            <p className={styles.tensionQuote}>
-              &ldquo;Understanding is not information. It is the connected context that explains
-              meaning, authority, evidence, and consequences.&rdquo;
-            </p>
-            <p className={styles.tensionSupport}>
-              ShiftBy Doctrine on Enterprise Understanding
-            </p>
-          </div>
+      <section className={styles.governance} id="governance" aria-labelledby="governance-title">
+        <div>
+          <p className={styles.eyebrow}>Our architectural approach</p>
+          <h2 id="governance-title">Governance by Design.</h2>
+          <p>Quality, control and accountability built into knowledge and AI architecture from the start.</p>
+        </div>
+        <div>
+          <ul className={styles.counts}>
+            <li><strong>3</strong> Organizational capabilities</li>
+            <li><strong>5</strong> Governance perspectives</li>
+            <li><strong>9</strong> Internal technical standards</li>
+          </ul>
+          <p>ShiftBy has adopted an initial AI governance baseline informed by the NIST AI Risk Management Framework and its Generative AI Profile. Further improvements remain outstanding.</p>
         </div>
       </section>
 
-      {/* ===================================================================
-          VIEWPORT 3: THE UNDERSTANDING PARADOX (8–12s)
-          Storyline: If Humans Cannot Understand, How Will AI?
-          =================================================================== */}
-      <section aria-labelledby="ai-danger-title" className={styles.section}>
-        <div className={styles.challengeHeader}>
-          <span className={styles.kicker}>The Understanding Paradox</span>
-          <h2 className={styles.sectionTitle} id="ai-danger-title">
-            If domain experts cannot reconstruct the context, AI will not infer it either.
-          </h2>
-          <p className={styles.sectionSubtitle}>
-            Understanding has always degraded across human handoffs and system migrations. AI did
-            not create this breakdown—it inherits the context gap and amplifies it at machine speed:
-          </p>
+      <section id="services" aria-labelledby="services-title">
+        <p className={styles.eyebrow}>Advisory services</p>
+        <h2 id="services-title">Architecture advisory for your business.</h2>
+        <p>Engage us for one service or a combination.</p>
+        <ul className={styles.services}>
+          <li><h3>Enterprise Knowledge &amp; Context Architecture</h3><p>Make relevant knowledge easier to recover and reuse.</p></li>
+          <li><h3>AI &amp; Agentic Solution Architecture</h3><p>Define what AI should do and how its work will be assessed.</p></li>
+          <li><h3>AI Governance &amp; Quality Architecture</h3><p>Design controls, evidence checks and accountability into AI workflows.</p></li>
+        </ul>
+        <Link href="/services">Explore services <span aria-hidden="true">→</span></Link>
+      </section>
+
+      <section id="inspiral-in-practice" className={styles.practice} aria-labelledby="inspiral-title">
+        <div>
+          <p className={styles.eyebrow}>In practice</p>
+          <h2 id="inspiral-title">How ShiftBy uses Inspiral.</h2>
+          <p><strong>We use Inspiral to qualify knowledge from our own sources.</strong></p>
+          <p>We use an AI agent to investigate evidence and explore research questions. ContentStudio uses the same knowledge to develop and assess source-grounded articles.</p>
         </div>
-
-        <div className={styles.driftGrid}>
-          <article className={styles.driftCard}>
-            <span className={styles.driftIndex}>01 / An Enduring Problem</span>
-            <h3 className={styles.driftTitle}>Context Has Always Faded</h3>
-            <p className={styles.driftText}>
-              Long before AI, organizations struggled with context loss. When staff leave or systems
-              migrate, enterprise systems preserve recorded transactions, but the human rationale
-              that validated them vanishes.
-            </p>
-          </article>
-
-          <article className={styles.driftCard}>
-            <span className={styles.driftIndex}>02 / The AI Illusion</span>
-            <h3 className={styles.driftTitle}>AI Cannot Infer What Humans Lost</h3>
-            <p className={styles.driftText}>
-              If domain experts cannot reconstruct why a decision was made from stored records, an AI
-              model cannot either. It substitutes statistical plausibility for true understanding.
-            </p>
-          </article>
-
-          <article className={styles.driftCard}>
-            <span className={styles.driftIndex}>03 / The Amplification</span>
-            <h3 className={styles.driftTitle}>Machine Speed Multiplies Drift</h3>
-            <p className={styles.driftText}>
-              Humans hesitate or ask when context is missing. Automated AI workflows execute with
-              unwavering confidence at scale—silently compounding unverified assumptions across systems.
-            </p>
-          </article>
+        <PassageIllustration />
+        <div className={styles.actions}>
+          <a href="https://inspiral.dev/" target="_blank" rel="noopener noreferrer">Explore Inspiral <span aria-hidden="true">↗</span></a>
+          <Link href="/resources/when-ai-enabled-work-goes-wrong-who-can-act-and-on-what-evidence">View published Article <span aria-hidden="true">→</span></Link>
+        </div>
+        <div className={styles.practiceMetrics} aria-label="ContentStudio workflow observations">
+          <div className={styles.practiceMetric}>
+            <strong>3m 14s</strong>
+            <p>Median time from workflow start to a review-ready Article</p>
+          </div>
+          <div className={styles.practiceMetric}>
+            <strong>73%</strong>
+            <p>Recorded AI token usage for assessment, grounding and correction</p>
+          </div>
+          <p className={styles.practiceMetricNote}>ContentStudio · 15–23 Dec 2026 · 22 review-ready Articles · 4.11 million recorded tokens</p>
         </div>
       </section>
 
-      {/* ===================================================================
-          VIEWPORT 4: THE ARCHITECTURE (12–17s)
-          Storyline: Connect, Bound, and Govern
-          =================================================================== */}
-      <section aria-labelledby="capabilities-title" className={styles.quietBand}>
-        <div className={styles.section}>
-          <div className={styles.challengeHeader}>
-            <span className={styles.kicker}>The Three Disciplines</span>
-            <h2 className={styles.sectionTitle} id="capabilities-title">
-              Understanding cannot be archived or automated away. It must be connected, bounded, and governed.
-            </h2>
-            <p className={styles.sectionSubtitle}>
-              Sustaining capability through change requires more than accumulating documentation or relying
-              on automated workflows. ShiftBy establishes three interlocking disciplines
-              that keep enterprise execution grounded:
-            </p>
-          </div>
-
-          <div className={styles.capabilitiesGrid}>
-            {/* Capability 1: Organizational Memory */}
-            <article className={styles.capabilityCard}>
-              <div className={styles.capabilityTop}>
-                <span className={styles.capabilityBadge}>Knowledge Continuity</span>
-                <h3 className={styles.capabilityName}>Organizational Memory</h3>
-                <p className={styles.capabilityContribution}>
-                  Continuity of understanding beyond individual memory.
-                </p>
-                <p className={styles.capabilityDescription}>
-                  Connects rationale and decision lineage to enterprise data so knowledge survives turnover and system migrations.
-                </p>
-                <ul className={styles.capabilityList}>
-                  <li className={styles.capabilityListItem}>Reconstructable decision lineage</li>
-                  <li className={styles.capabilityListItem}>Connected enterprise context graphs</li>
-                  <li className={styles.capabilityListItem}>Context retention across handoffs</li>
-                </ul>
-              </div>
-              <Link
-                className={styles.capabilityLink}
-                href="/capabilities/organizational-memory"
-              >
-                Explore Organizational Memory &rarr;
-              </Link>
-            </article>
-
-            {/* Capability 2: Bounded AI */}
-            <article className={styles.capabilityCard}>
-              <div className={styles.capabilityTop}>
-                <span className={styles.capabilityBadge}>Drift Reduction</span>
-                <h3 className={styles.capabilityName}>Bounded AI</h3>
-                <p className={styles.capabilityContribution}>
-                  Reduced drift across tasks, workflows &amp; tool calls.
-                </p>
-                <p className={styles.capabilityDescription}>
-                  Enforces explicit operational boundaries on inputs, reasoning responsibilities, tool calls, and costs so models cannot drift.
-                </p>
-                <ul className={styles.capabilityList}>
-                  <li className={styles.capabilityListItem}>Explicit reasoning &amp; tool boundaries</li>
-                  <li className={styles.capabilityListItem}>Verified operational context grounding</li>
-                  <li className={styles.capabilityListItem}>Multi-agent coordination safeguards</li>
-                </ul>
-              </div>
-              <Link
-                className={styles.capabilityLink}
-                href="/capabilities/bounded-ai"
-              >
-                Explore Bounded AI &rarr;
-              </Link>
-            </article>
-
-            {/* Capability 3: Human-AI Accountability */}
-            <article className={styles.capabilityCard}>
-              <div className={styles.capabilityTop}>
-                <span className={styles.capabilityBadge}>Legitimate Authority</span>
-                <h3 className={styles.capabilityName}>Human–AI Accountability</h3>
-                <p className={styles.capabilityContribution}>
-                  Sustained human &amp; organizational answerability.
-                </p>
-                <p className={styles.capabilityDescription}>
-                  Ensures legitimate human authority, active intervention rights, and audit trails remain non-delegable.
-                </p>
-                <ul className={styles.capabilityList}>
-                  <li className={styles.capabilityListItem}>Non-delegable human decision rights</li>
-                  <li className={styles.capabilityListItem}>Verifiable audit &amp; reliance trails</li>
-                  <li className={styles.capabilityListItem}>Escalation &amp; kill-switch protocols</li>
-                </ul>
-              </div>
-              <Link
-                className={styles.capabilityLink}
-                href="/capabilities/human-ai-accountability"
-              >
-                Explore Human–AI Accountability &rarr;
-              </Link>
-            </article>
-          </div>
+      <section id="engagement" className={styles.founder} aria-labelledby="engagement-title">
+        <div>
+          <p className={styles.eyebrow}>Founder-led advisory</p>
+          <h2 id="engagement-title">Talk with our founder.</h2>
+          <p><strong>Ananda Krishna Marri</strong><br />Founder &amp; Principal Advisor, ShiftBy</p>
+          <p>More than 20 years in technology, including enterprise architecture and technology leadership.</p>
         </div>
-      </section>
-
-      {/* ===================================================================
-          VIEWPORT 5: STRUCTURED PRACTICE (17–21s)
-          Storyline: Defined Service Offerings
-          =================================================================== */}
-      <section aria-labelledby="services-preview-title" className={styles.section}>
-        <div className={styles.challengeHeader}>
-          <span className={styles.kicker}>Structured Practice</span>
-          <h2 className={styles.sectionTitle} id="services-preview-title">
-            Defined advisory, diagnostic, and assurance engagements.
-          </h2>
-          <p className={styles.sectionSubtitle}>
-            Rather than open-ended consulting retainers, ShiftBy delivers 7 structured,
-            fixed-boundary services:
-          </p>
-        </div>
-
-        <div className={styles.servicesGrid}>
-          <article className={styles.serviceClusterCard}>
-            <div className={styles.serviceClusterHeader}>
-              <h3 className={styles.serviceClusterTitle}>Knowledge &amp; Context Architecture</h3>
-            </div>
-            <p className={styles.breakdownText}>
-              Diagnosing context decay and structuring knowledge for lasting operational reuse.
-            </p>
-            <ul className={styles.serviceClusterItems}>
-              <li>
-                <Link href="/services#ai-knowledge-context-architecture">
-                  AI Knowledge &amp; Context Architecture
-                </Link>
-              </li>
-              <li>
-                <Link href="/services#rag-retrieval-assessment">
-                  RAG &amp; Enterprise Retrieval Assessment
-                </Link>
-              </li>
-            </ul>
-          </article>
-
-          <article className={styles.serviceClusterCard}>
-            <div className={styles.serviceClusterHeader}>
-              <h3 className={styles.serviceClusterTitle}>Bounded Workflow Design</h3>
-            </div>
-            <p className={styles.breakdownText}>
-              Setting explicit operational, reasoning, and tool boundaries for AI tasks and workflows.
-            </p>
-            <ul className={styles.serviceClusterItems}>
-              <li>
-                <Link href="/services#ai-task-agent-workflow-advisory">
-                  AI Task, Agent &amp; Workflow Advisory
-                </Link>
-              </li>
-            </ul>
-          </article>
-
-          <article className={styles.serviceClusterCard}>
-            <div className={styles.serviceClusterHeader}>
-              <h3 className={styles.serviceClusterTitle}>Governance &amp; Oversight Architecture</h3>
-            </div>
-            <p className={styles.breakdownText}>
-              Establishing legitimate authority structures and defensible reliance evidence.
-            </p>
-            <ul className={styles.serviceClusterItems}>
-              <li>
-                <Link href="/services#ai-governance-human-oversight">
-                  AI Governance &amp; Human-Oversight Architecture
-                </Link>
-              </li>
-              <li>
-                <Link href="/governance">See Governance by Design</Link>
-              </li>
-              <li>
-                <Link href="/services#ai-assurance-evidence-review">
-                  AI Assurance &amp; Evidence Review
-                </Link>
-              </li>
-            </ul>
-          </article>
-
-          <article className={styles.serviceClusterCard}>
-            <div className={styles.serviceClusterHeader}>
-              <h3 className={styles.serviceClusterTitle}>Security &amp; Operational Reliability</h3>
-            </div>
-            <p className={styles.breakdownText}>
-              Stress-testing trust boundaries and measuring behavioral drift across system changes.
-            </p>
-            <ul className={styles.serviceClusterItems}>
-              <li>
-                <Link href="/services#ai-security-red-teaming">
-                  AI Security Assessment &amp; Red Teaming
-                </Link>
-              </li>
-              <li>
-                <Link href="/services#ai-evaluation-reliability">
-                  AI Evaluation &amp; Reliability Testing
-                </Link>
-              </li>
-            </ul>
-          </article>
-        </div>
-
-        <div style={{ marginTop: "2.25rem" }}>
-          <Link className={styles.buttonSecondary} href="/services">
-            Browse All 7 Service Offerings &rarr;
-          </Link>
-        </div>
-      </section>
-
-      {/* ===================================================================
-          VIEWPORT 6: THE EVALUATION PROTOCOL (21–25s)
-          Storyline: Zero-Friction Conversion Protocol
-          =================================================================== */}
-      <section aria-labelledby="first-call-title" className={styles.conversionSection}>
-        <div className={styles.conversionHeader}>
-          <span className={styles.kicker}>First Step</span>
-          <h2 className={styles.sectionTitle} id="first-call-title">
-            Start with the question, not a sales pitch.
-          </h2>
-          <p className={styles.sectionSubtitle}>
-            A predictable, zero-pressure evaluation process designed to respect your time
-            and establish immediate clarity:
-          </p>
-        </div>
-
-        <div className={styles.timelineGrid}>
-          <div className={styles.timelineStep}>
-            <span className={styles.stepNumber}>1</span>
-            <h3 className={styles.stepTitle}>30-Minute Context Discussion</h3>
-            <p className={styles.stepDescription}>
-              Direct conversation with founder Ananda Krishna (AIGP) to examine where context is fading,
-              workflows experiencing drift, or boundaries needing definition. Direct peer advisory with zero sales decks or intermediate hand-offs.
-            </p>
-          </div>
-
-          <div className={styles.timelineStep}>
-            <span className={styles.stepNumber}>2</span>
-            <h3 className={styles.stepTitle}>Scoped Boundary Outline</h3>
-            <p className={styles.stepDescription}>
-              Within 48 hours, you receive a scoped summary of potential engagement boundaries,
-              required authorizations, and expected concrete outputs.
-            </p>
-          </div>
-
-          <div className={styles.timelineStep}>
-            <span className={styles.stepNumber}>3</span>
-            <h3 className={styles.stepTitle}>Agreed Scope or Direct Referral</h3>
-            <p className={styles.stepDescription}>
-              If there is mutual alignment, work begins under an agreed fixed boundary. If another
-              specialist partner or internal route is better suited, we point you there directly.
-            </p>
-          </div>
-        </div>
-
-        <div className={styles.conversionCtaWrapper}>
-          <p className={styles.conversionCtaText}>
-            Have a specific workflow, context transition, or AI deployment to evaluate?
-          </p>
-          <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-            <Link className={styles.buttonPrimary} href="/contact">
-              Schedule Scoping Call &rarr;
-            </Link>
-            <Link className={styles.buttonSecondary} href="/resources">
-              Read Executive Briefs &rarr;
-            </Link>
-          </div>
+        <div className={styles.actions}>
+          <Link className={styles.button} href="/contact">Start a conversation <span aria-hidden="true">→</span></Link>
+          <Link href="/about">Explore founder background <span aria-hidden="true">→</span></Link>
         </div>
       </section>
     </div>

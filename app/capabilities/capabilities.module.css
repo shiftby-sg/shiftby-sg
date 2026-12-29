@@ -1,327 +1,61 @@
-.page {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
+.page { container-type: inline-size; --ink: var(--color-ink, #0c1116); --muted: var(--color-ink-muted, #59616d); --accent: var(--color-accent, #5149ba); --line: var(--color-line, #d8d5ef); color: var(--ink); background: #fff; overflow-wrap: break-word; }
+.page :is(h1, h2, p) { margin: 0; }
+.page :is(h1, h2) { font-family: var(--font-display); letter-spacing: -0.04em; line-height: 1.08; }
+.page a { color: var(--accent); }
+.page a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.hero, .capability, .closing { width: 100%; margin-inline: auto; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; gap: clamp(2.5rem, 6vw, 6rem); padding-block: clamp(4rem, 7vw, 6rem); border-bottom: 1px solid var(--line); }
+.eyebrow { display: flex; align-items: center; gap: 0.8rem; color: var(--accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; line-height: 1.3; text-transform: uppercase; }
+.eyebrow::after { content: ""; width: 2.3rem; height: 2px; background: currentColor; flex: none; }
+.hero h1 { max-width: 42rem; margin-top: 1rem; font-size: clamp(2.7rem, 5vw, 4.4rem); }
+.heroCopy > p:last-child { max-width: 38rem; margin-top: 1.5rem; color: var(--muted); font-size: clamp(1.05rem, 1.5vw, 1.3rem); line-height: 1.5; }
+.capabilityNav { border-left: 1px solid var(--line); padding-left: clamp(1.5rem, 3vw, 3rem); }
+.capabilityNav a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); text-decoration: none; font-size: 1.1rem; }
+.capabilityNav a > span:last-child { font-size: 1.5rem; }
+.capabilityNav strong, .capabilityNav small { display: block; }
+.capabilityNav strong { color: var(--accent); font-size: 1.1rem; }
+.capabilityNav small { margin-top: 0.3rem; color: var(--muted); font-size: 1rem; }
+.capability { display: grid; grid-template-areas: "copy example" "link example"; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto; align-content: start; column-gap: clamp(2rem, 6vw, 6rem); row-gap: 1.75rem; min-height: clamp(560px, 66svh, 640px); padding-block: clamp(4rem, 7vw, 6rem); border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+.capabilityCopy { grid-area: copy; }
+.longName { display: inline-block; max-width: 100%; vertical-align: bottom; }
+.capability h2 { margin-top: 1rem; font-size: clamp(2.4rem, 4.5vw, 4rem); }
+.summary { max-width: 38rem; margin-top: 1.5rem !important; color: var(--muted); font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.55; }
+.detailLink { grid-area: link; display: inline-flex; justify-self: start; gap: 0.55rem; max-width: 100%; font-size: 1.1rem; font-weight: 700; text-decoration: none; }
+.detailLink > span:first-child { min-width: 0; }
+.detailLink > span:last-child { flex: none; }
+.example { grid-area: example; align-self: center; padding: clamp(1.5rem, 3vw, 2rem); border-radius: 0.25rem; background: #f3f0ff; font-size: clamp(1rem, 1.3vw, 1.15rem); line-height: 1.5; }
+.exampleTitle { margin-bottom: 0.8rem !important; color: var(--ink); font-weight: 700; }
+.closing { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 1.5rem; padding-block: clamp(3.5rem, 6vw, 5rem); background: #f3f0ff; }
+.closing h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+.primaryLink { display: inline-flex; justify-content: center; gap: 0.6rem; max-width: 100%; padding: 0.85rem 1.35rem; border-radius: 0.5rem; background: var(--accent); color: white !important; font-weight: 700; text-align: center; text-decoration: none; white-space: nowrap; }
+.quietLinks { display: flex; gap: 1.5rem; }
+.quietLinks a { font-weight: 700; white-space: nowrap; }
+@media (max-width: 52rem) { .hero, .capability { grid-template-columns: 1fr; } .capabilityNav { border-left: 0; padding-left: 0; } .capability { grid-template-areas: "copy" "example" "link"; grid-template-rows: auto auto auto; row-gap: 1.5rem; } .closing { grid-template-columns: auto minmax(0, 1fr); } .closing h2 { grid-column: 1 / -1; } .quietLinks { flex-wrap: wrap; } }
+@media (max-width: 560px) { .page { margin-inline: calc(20px - var(--gutter)); } }
+@media (max-width: 32.25rem) { .hero { gap: 2rem; padding-block: 2.5rem 2.75rem; } .hero h1 { font-size: clamp(2.25rem, 10vw, 3.1rem); } .capability { padding-block: 3.5rem; scroll-margin-top: 1rem; } .capability h2 { font-size: clamp(2rem, 9vw, 3rem); } .summary { margin-top: 1.1rem !important; font-size: 1.08rem; } .closing { display: block; text-align: center; padding-block: 3.5rem; } .primaryLink { width: 100%; margin-top: 1.5rem; white-space: normal; } .quietLinks { justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; gap: 1rem 1.5rem; } .quietLinks a { white-space: normal; } }
+@media (max-width: 360px) { .eyebrow::after { display: none; } .page :is(h1, .capability h2, .capabilityNav strong, .detailLink) { overflow-wrap: break-word; } .example { padding-inline: 16px; } }
+
+@container (min-width: 56rem) {
+  .hero, .capability, .closing { padding-inline: clamp(1.5rem, 2.2vw, 2rem); }
 }
 
-.section {
-  width: min(100%, 78rem);
-  margin: 0 auto;
-  padding: clamp(3.5rem, 6vw, 6rem) clamp(1rem, 3.5vw, 2rem);
+@container (max-width: 52rem) {
+  .hero, .capability { grid-template-columns: minmax(0, 1fr); }
+  .capabilityNav { border-left: 0; padding-left: 0; }
+  .capability { grid-template-areas: "copy" "example" "link"; grid-template-rows: auto auto auto; row-gap: 1.5rem; min-height: 0; }
+  .closing { grid-template-columns: auto minmax(0, 1fr); }
+  .closing h2 { grid-column: 1 / -1; }
+  .quietLinks { flex-wrap: wrap; }
 }
 
-.quietBand {
-  background: color-mix(in oklch, var(--color-surface-strong, #ffffff) 65%, var(--color-bg));
-  border-top: 1px solid var(--color-line);
-  border-bottom: 1px solid var(--color-line);
-}
-
-.kicker {
-  display: inline-block;
-  font-family: var(--font-display);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  margin-bottom: 0.875rem;
-}
-
-/* Hero */
-.hero {
-  padding-top: clamp(4rem, 7vw, 6.5rem);
-  padding-bottom: clamp(3rem, 5vw, 4.5rem);
-  max-width: 52rem;
-}
-
-.heroTitle {
-  font-family: var(--font-display);
-  font-size: clamp(2.25rem, 5vw, 3.75rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  color: var(--color-ink);
-  margin: 0 0 1.5rem;
-}
-
-.quoteBlock {
-  padding: 1.5rem 1.75rem;
-  background: var(--color-surface, #ffffff);
-  border-left: 4px solid var(--color-accent);
-  border-radius: 0 var(--radius-md, 0.75rem) var(--radius-md, 0.75rem) 0;
-  box-shadow: var(--shadow-soft);
-  margin-bottom: 2rem;
-}
-
-.quoteText {
-  font-family: var(--font-display);
-  font-size: clamp(1.125rem, 1.8vw, 1.3125rem);
-  font-weight: 600;
-  line-height: 1.45;
-  color: var(--color-ink);
-  margin: 0 0 0.5rem;
-}
-
-.quoteSource {
-  font-size: 0.875rem;
-  color: var(--color-ink-muted);
-  margin: 0;
-}
-
-.heroSubtitle {
-  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
-  line-height: 1.6;
-  color: var(--color-ink-muted);
-  margin: 0 0 2rem;
-}
-
-.heroActions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
-}
-
-.buttonPrimary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.8125rem 1.5rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  border-radius: var(--radius-md, 0.75rem);
-  background: var(--color-accent);
-  color: #ffffff;
-  text-decoration: none;
-  transition: background 0.15s ease, transform 0.15s ease;
-}
-
-.buttonPrimary:hover {
-  background: color-mix(in oklch, var(--color-accent) 88%, black);
-  color: #ffffff;
-  transform: translateY(-1px);
-}
-
-.buttonSecondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.8125rem 1.5rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  border-radius: var(--radius-md, 0.75rem);
-  background: transparent;
-  color: var(--color-ink);
-  border: 1px solid var(--color-line);
-  text-decoration: none;
-  transition: border-color 0.15s ease, background 0.15s ease;
-}
-
-.buttonSecondary:hover {
-  border-color: var(--color-ink-muted);
-  background: color-mix(in oklch, var(--color-line) 40%, transparent);
-}
-
-/* Sections */
-.sectionHeader {
-  max-width: 48rem;
-  margin-bottom: 2.75rem;
-}
-
-.sectionTitle {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.02em;
-  color: var(--color-ink);
-  margin: 0 0 1rem;
-}
-
-.sectionLead {
-  font-size: 1.0625rem;
-  line-height: 1.6;
-  color: var(--color-ink-muted);
-  margin: 0;
-}
-
-/* Capability Grid */
-.capabilityGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.75rem;
-}
-
-.capabilityCard {
-  background: var(--color-surface, #ffffff);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-xl, 1.25rem);
-  padding: 2.25rem 2rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: var(--shadow-soft);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.capabilityCard:hover {
-  transform: translateY(-3px);
-  border-color: var(--color-accent);
-  box-shadow: var(--shadow-card);
-}
-
-.capabilityHeader {
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-  margin-bottom: 1rem;
-}
-
-.capabilityBadge {
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-}
-
-.capabilityName {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: var(--color-ink);
-  margin: 0;
-}
-
-.capabilityContribution {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.45;
-  color: var(--color-ink);
-  margin: 0;
-}
-
-.capabilityBody {
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--color-ink-muted);
-  margin: 0 0 2rem;
-}
-
-.capabilityFooter {
-  margin-top: auto;
-}
-
-.capabilityLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--color-accent);
-  text-decoration: none;
-  transition: gap 0.15s ease;
-}
-
-.capabilityCard:hover .capabilityLink {
-  gap: 0.625rem;
-}
-
-/* Integration Grid */
-.integrationGrid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.75rem;
-  margin-bottom: 2.5rem;
-}
-
-.integrationBlock {
-  background: var(--color-surface, #ffffff);
-  border: 1px solid var(--color-line);
-  border-radius: var(--radius-lg, 1rem);
-  padding: 1.75rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.625rem;
-}
-
-.integrationTitle {
-  font-family: var(--font-display);
-  font-size: 1.125rem;
-  font-weight: 700;
-  color: var(--color-ink);
-  margin: 0;
-}
-
-.integrationText {
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: var(--color-ink-muted);
-  margin: 0;
-}
-
-/* Note on Adaptive Execution */
-.noteBox {
-  background: color-mix(in oklch, var(--color-accent) 5%, var(--color-surface, #ffffff));
-  border: 1px dashed color-mix(in oklch, var(--color-accent) 45%, var(--color-line));
-  border-radius: var(--radius-lg, 1rem);
-  padding: 1.75rem 2rem;
-}
-
-.noteTitle {
-  font-family: var(--font-display);
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--color-ink);
-  margin: 0 0 0.5rem;
-}
-
-.noteText {
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: var(--color-ink-muted);
-  margin: 0;
-}
-
-/* CTA Container */
-.ctaContainer {
-  width: min(100%, 78rem);
-  margin: 0 auto;
-  padding: clamp(3rem, 6vw, 4.5rem) clamp(1rem, 3.5vw, 2rem);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.ctaTitle {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  font-weight: 700;
-  color: var(--color-ink);
-  margin: 0 0 1rem;
-  max-width: 44rem;
-}
-
-.ctaSubtitle {
-  font-size: 1.0625rem;
-  color: var(--color-ink-muted);
-  max-width: 36rem;
-  margin: 0 0 2rem;
-  line-height: 1.6;
-}
-
-@media (min-width: 993px) {
-  .capabilityHeader {
-    min-height: 7.5rem;
-  }
-}
-
-@media (max-width: 992px) {
-  .capabilityGrid,
-  .integrationGrid {
-    grid-template-columns: 1fr;
-  }
+@container (max-width: 32.25rem) {
+  .hero { gap: 2rem; padding-block: 2.5rem 2.75rem; }
+  .hero h1 { max-width: 100%; font-size: clamp(32px, 10.5cqw, 50px); overflow-wrap: normal; }
+  .capability { padding-block: 3.5rem; scroll-margin-top: 1rem; }
+  .capability h2 { font-size: clamp(2rem, 9vw, 3rem); }
+  .summary { margin-top: 1.1rem !important; font-size: 1.08rem; }
+  .closing { display: block; text-align: center; padding-block: 3.5rem; }
+  .primaryLink { width: 100%; margin-top: 1.5rem; white-space: normal; }
+  .quietLinks { justify-content: center; flex-wrap: wrap; margin-top: 1.4rem; gap: 1rem 1.5rem; }
+  .quietLinks a { white-space: normal; }
 }
