@@ -195,7 +195,7 @@ function Publishing() {
         title="ContentStudio snapshot"
         preview={
           <>
-            <span className={s.dashboard}>View dashboard ↗</span>
+            <span className={s.dashboard}>View dashboard</span>
             <Metrics
               items={[
                 [9, "Clusters used"],
@@ -329,7 +329,7 @@ function FurtherUses({ graphic = false }: { graphic?: boolean }) {
     <Details
       title="Where else could knowledge help?"
       graphic={graphic}
-      preview={graphic ? <ReuseDiagram /> : "Explore further uses ↗"}
+      preview={graphic ? <ReuseDiagram /> : "Explore further uses"}
     >
       <p>
         Beyond questions and articles, teams could explore other uses for the
@@ -534,7 +534,7 @@ export default function BusinessValuePage() {
 
           <Details
             title="Three sources. 59 clusters."
-            preview="Explore discovery evidence ↗"
+            preview="Explore discovery evidence"
           >
             <p>
               Inspiral identified 2,369 meanings in 30 passages. It included
@@ -582,7 +582,7 @@ export default function BusinessValuePage() {
             An editor reviews the article and decides whether to publish.
           </p>
 
-          <Details title="What the checks showed." preview="View evidence ↗">
+          <Details title="What the checks showed." preview="View evidence">
             <p>
               Of 41 article records, five failed during generation. Of the 36
               articles generated, 21 received article or title corrections.

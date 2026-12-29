@@ -65,7 +65,7 @@ export default function KnowledgeConversation() {
           </span>
           <span id="bounded-ai-summary" className={s.summary}>Agents can choose actions within limits.</span>
         </span>
-        <span className={s.enlarge}>Enlarge conversation&nbsp;↗</span>
+        <span className={s.enlarge}>Enlarge conversation <span aria-hidden="true">⤢</span></span>
       </button>
       <dialog ref={dialog} className={s.dialog} aria-label="Bounded AI conversation">
         <div className={s.controls}>

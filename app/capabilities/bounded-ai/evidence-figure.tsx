@@ -17,7 +17,7 @@ export function EvidenceFigure({ src, alt, title, className }: EvidenceProps) {
       <button type="button" className={className} aria-haspopup="dialog" aria-label={`Enlarge ${title}`}
         onClick={() => setOpen(true)}>
         {image}
-        <span className={styles.enlarge}>Enlarge&nbsp;↗</span>
+        <span className={styles.enlarge}>Enlarge <span aria-hidden="true">⤢</span></span>
       </button>
       {open && <EvidenceViewer title={title} src={src} alt={alt} onClose={() => setOpen(false)}>
         <p>{alt}</p>

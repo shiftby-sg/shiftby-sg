@@ -49,7 +49,7 @@ const perspectives = [
 function Evidence({ name, show, label }: {name: string; show: (name: string) => void; label?: string}) {
  const item = media[name];
  return <button className={styles.evidence} type="button" onClick={() => show(name)}>
-   <Image src={base + item[0]} width={600} height={300} alt="" /><span>{label ?? item[1]}&nbsp;↗</span>
+   <Image src={base + item[0]} width={600} height={300} alt="" /><span>{label ?? item[1]}</span>
  </button>;
 }
 function PublicationEvidence() {
@@ -133,8 +133,8 @@ export default function GovernanceContent() {
   <div className={styles.memoryLinks}>
    <Link className={styles.link} href="/capabilities/organizational-memory">Explore Organizational Memory →</Link>
    <div role="group" aria-label="Source examples">
-    <button type="button" aria-haspopup="dialog" onClick={() => setOpen("cluster")}>Trace a question ↗</button>
-    <button type="button" aria-haspopup="dialog" onClick={() => setOpen("lineage")}>Trace an article ↗</button>
+    <button type="button" aria-haspopup="dialog" onClick={() => setOpen("cluster")}>Trace a question</button>
+    <button type="button" aria-haspopup="dialog" onClick={() => setOpen("lineage")}>Trace an article</button>
    </div>
   </div>
  </section>
@@ -151,8 +151,8 @@ export default function GovernanceContent() {
     <Image src={base + media.ready[0]} width={3440} height={1180} alt="Seven stages from source selection to the final source check" />
    </figure>
    <div className={styles.outcomes}>
-    <button onClick={() => setOpen("ready")} type="button"><strong>Ready for approval</strong><span>All seven stages completed ↗</span></button>
-    <button onClick={() => setOpen("held")} type="button"><strong>Review required</strong><span>A source check put the article on hold ↗</span></button>
+    <button onClick={() => setOpen("ready")} type="button"><strong>Ready for approval</strong><span>All seven stages completed</span></button>
+    <button onClick={() => setOpen("held")} type="button"><strong>Review required</strong><span>A source check put the article on hold</span></button>
    </div>
   </div>
  </section>

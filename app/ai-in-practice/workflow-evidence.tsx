@@ -17,7 +17,7 @@ export default function WorkflowEvidence() {
       <button className={styles.action} type="button" aria-haspopup="dialog" onClick={() => {
         dialog.current?.showModal();
         dialog.current?.scrollTo(0, 0);
-      }}>See the review steps ↗</button>
+      }}>See the review steps</button>
       <dialog ref={dialog} className={styles.dialog} aria-labelledby="evidence-title">
         <form method="dialog">
           <h3 id="evidence-title">Article review process</h3>

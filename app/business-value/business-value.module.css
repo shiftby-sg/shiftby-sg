@@ -699,3 +699,6 @@
   word-break: normal;
   hyphens: auto;
 }
+.dialog h2 { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+.dialog h3 { min-width: 0; max-width: 100%; white-space: normal; overflow-wrap: anywhere; word-break: break-word; }
+.page .dialog h3 { overflow-wrap: anywhere; word-break: break-word; hyphens: none; }

@@ -10,7 +10,7 @@ export function Enlarge({ src, alt, title }: { src: string; alt: string; title: 
     <>
       <button type="button" className={styles.enlarge} aria-haspopup="dialog"
         aria-label={`Enlarge ${title}`} onClick={() => setOpen(true)}>
-        Enlarge ↗
+        Enlarge <span aria-hidden="true">⤢</span>
       </button>
       {open && (
         <EvidenceViewer src={src} alt={alt} title={title} onClose={() => setOpen(false)}>

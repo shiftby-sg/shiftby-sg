@@ -20,7 +20,7 @@ const evidence: Evidence[] = [
 
 function Eyebrow({ children }: { children: string }) { return <p className={styles.eyebrow}>{children}<span aria-hidden="true" /></p>; }
 function EvidenceButton({ item, onOpen }: { item: Evidence; onOpen: () => void }) {
-  return <figure className={styles.mediaFigure}><button type="button" className={styles.mediaButton} aria-haspopup="dialog" onClick={onOpen} aria-label={`Enlarge ${item.title}`}><Image src={item.src} alt={item.alt} width={900} height={620} unoptimized /></button><figcaption>{item.title} <span aria-hidden="true">↗</span></figcaption></figure>;
+  return <figure className={styles.mediaFigure}><button type="button" className={styles.mediaButton} aria-haspopup="dialog" onClick={onOpen} aria-label={`Enlarge ${item.title}`}><Image src={item.src} alt={item.alt} width={900} height={620} unoptimized /></button><figcaption>{item.title}</figcaption></figure>;
 }
 
 export default function OrganizationalMemoryContent() {

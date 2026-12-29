@@ -46,7 +46,7 @@ export default function GovernanceEvidence() {
           <span className={styles.graph}><Image src={graph} alt="" unoptimized /></span>
         </span>
       </span>
-      <span className={styles.enlarge}>Enlarge views ↗</span>
+      <span className={styles.enlarge}>Enlarge views <span aria-hidden="true">⤢</span></span>
     </button>
     <dialog ref={dialog} className={styles.viewer} aria-labelledby="governance-view-title">
       <div className={styles.bar}>

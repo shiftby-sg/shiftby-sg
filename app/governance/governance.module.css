@@ -98,7 +98,7 @@
   gap: 8px;
   padding-block: 12px;
 }
-.dialogHeader h2 { margin: 0; align-self: center; font-size: clamp(1.375rem, 3vw * var(--text-scale), 2.25rem) }
+.dialogHeader h2 { flex: 1 1 auto; width: 0; min-width: 0; max-width: 100%; margin: 0; align-self: center; font-size: clamp(1.375rem, 3vw * var(--text-scale), 2.25rem); white-space: normal; overflow-wrap: anywhere; word-break: break-all }
 .dialogHeader .close { position: static; flex: none; cursor: pointer }
 .zoom + .zoom { margin-inline-start: 6px; }
 .zoom {
@@ -313,3 +313,4 @@
 }
 
 .page .kicker, .page b { overflow-wrap: normal; hyphens: auto; }
+.page .dialogHeader h2 { overflow-wrap: anywhere; word-break: break-all; hyphens: none; }

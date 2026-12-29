@@ -38,7 +38,7 @@ export function Evidence({ kind }: { kind: keyof typeof evidence }) {
       <button className={styles.preview} aria-haspopup="dialog" aria-label={`Enlarge ${title}`}
         aria-describedby={`${kind}-status`} onClick={() => setOpen(true)}>
         <span className={styles[kind]}>{screenshot}</span>
-        <span className={styles.meta}><span id={`${kind}-status`}>{caption}</span><b>Enlarge ↗</b></span>
+        <span className={styles.meta}><span id={`${kind}-status`}>{caption}</span><b>Enlarge <span aria-hidden="true">⤢</span></b></span>
       </button>
       {open && <EvidenceViewer title={title} src={src} alt={alt} onClose={() => setOpen(false)}>
         <p>{summary}</p>

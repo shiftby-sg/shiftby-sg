@@ -92,7 +92,7 @@ export default function HomePage() {
         <h1 id="hero-title">Execu&shy;tion changes. <span>Under&shy;standing pre&shy;serves confi&shy;dence.</span></h1>
         <p>We help enterprises reuse knowledge, improve business processes and apply AI with <strong>Governance by Design</strong>.</p>
         <div className={styles.actions}>
-          <Link className={styles.button} href="/contact">Discuss your business needs <span aria-hidden="true">↗</span></Link>
+          <Link className={styles.button} href="/contact">Discuss your business needs <span aria-hidden="true">→</span></Link>
           <a href="#enterprise-challenge">Explore our approach <span aria-hidden="true">↓</span></a>
         </div>
       </section>

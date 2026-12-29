@@ -52,7 +52,7 @@ export default function ProductViews() {
             <span className={styles.split}><Capture view={draft} /><Capture view={source} /></span>
           </span>
         </span>
-        <span className={styles.expand}>Enlarge product views&nbsp;<span aria-hidden="true">↗</span></span>
+        <span className={styles.expand}>Enlarge product views <span aria-hidden="true">⤢</span></span>
       </button>
       <figcaption>
         <span>ContentStudio links the draft to its source. </span>
