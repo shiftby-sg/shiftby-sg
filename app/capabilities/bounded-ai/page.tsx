@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
-import { CapabilitySwitcher } from "@/components/capabilities/CapabilitySwitcher";
+import { CapabilityClosing } from "../capability-closing";
+import { EvidenceFigure } from "./evidence-figure";
 import { pageMetadataEntries } from "@/content/discoverability";
 import { getPageMetadata } from "@/lib/metadata";
 
@@ -10,49 +11,32 @@ import styles from "./bounded-ai.module.css";
 export const metadata: Metadata = getPageMetadata(pageMetadataEntries.boundedAi);
 
 const boundaries = [
-  ["01", "Inputs", "What context is required?"],
-  ["02", "Reasoning", "What may AI infer or recommend?"],
-  ["03", "Actions", "Which tools and effects are allowed?"],
-  ["04", "Results", "What must be checked before use?"],
-  ["05", "Resources", "What limits apply to time, cost and tokens across retries?"]
+  ["01", "Inputs", "What information and context may AI use?"],
+  ["02", "Reasoning responsibilities", "What may AI interpret, infer or recommend?"],
+  ["03", "Execution flow", "Which actions, handoffs and next steps are permitted?"],
+  ["04", "Outputs", "What must the result convey, and when can it be used?"],
+  ["05", "Resource use", "What limits apply to time, tokens and cost?"]
 ];
 
 const evidenceQuestions = [
-  "What was the task allowed to do?",
-  "What actually ran, and under which limits?",
-  "Did the result pass the checks required for its purpose?",
-  "What happened when a limit or check failed?"
+  "What was authorized?",
+  "What happened and under what conditions?",
+  "Which checks passed?",
+  "How were exceptions handled?"
 ];
 
 function BoundaryDiagram() {
   return (
     <figure className={styles.diagram} aria-labelledby="diagram-caption">
       <div className={styles.diagramTopline}>
-        <span className={styles.diagramStatus}><span aria-hidden="true" /> Task boundary</span>
-        <span>Defined before execution</span>
+        <strong className={styles.diagramStatus}><span aria-hidden="true" /> Task boundary</strong>
       </div>
-      <div className={styles.diagramFlow} aria-label="A bounded AI task moves from an assigned request through permitted work to a checked result">
-        <div className={styles.diagramNode}>
-          <span className={styles.nodeIndex}>01</span>
-          <strong>Request</strong>
-          <span>Purpose · context</span>
-        </div>
-        <span className={styles.flowArrow} aria-hidden="true">→</span>
-        <div className={`${styles.diagramNode} ${styles.diagramNodePrimary}`}>
-          <span className={styles.nodeIndex}>02</span>
-          <strong>AI task</strong>
-          <span>Reason · act · pause</span>
-        </div>
-        <span className={styles.flowArrow} aria-hidden="true">→</span>
-        <div className={styles.diagramNode}>
-          <span className={styles.nodeIndex}>03</span>
-          <strong>Check</strong>
-          <span>Pass · correct · review</span>
-        </div>
+      <div className={styles.diagramFlow} aria-label="Assigned work, permitted work and result requirements">
+        <div className={styles.diagramNode}><strong>Assigned work</strong><span>Purpose and context</span></div>
+        <div className={`${styles.diagramNode} ${styles.diagramNodePrimary}`}><strong>Permitted work</strong><span>Reasoning and permitted actions</span></div>
+        <div className={styles.diagramNode}><strong>Result requirements</strong><span>Meaning and acceptance conditions</span></div>
       </div>
-      <figcaption id="diagram-caption">
-        The task can proceed only within its assigned purpose, permissions and limits.
-      </figcaption>
+      <figcaption id="diagram-caption"><Link href="/doctrine">Governing Doctrine</Link> guides who can authorize AI work and who remains responsible.</figcaption>
     </figure>
   );
 }
@@ -62,108 +46,56 @@ export default function BoundedAiPage() {
     <div className={styles.page}>
       <section className={`${styles.section} ${styles.hero}`} aria-labelledby="bounded-ai-title">
         <div className={styles.heroCopy}>
-          <p className={styles.kicker}>AI governance · Bounded AI</p>
-          <h1 id="bounded-ai-title">Keep AI work within agreed limits.</h1>
-          <p className={styles.heroLead}>
-            Bounded AI helps teams define what AI may do, check its work and decide when it must pause or involve a person.
-          </p>
-          <p className={styles.heroNote}>
-            The aim is useful judgment within defined conditions, not predetermined answers or autonomy for its own sake.
-          </p>
+          <p className={styles.kicker}>Bounded AI</p>
+          <h1 id="bounded-ai-title">Keep AI work within <em>agreed limits.</em></h1>
+          <p className={styles.heroLead}>Organizations set and maintain limits for AI tasks, agents and coordinated workflows to reduce the risk of drift.</p>
         </div>
         <BoundaryDiagram />
       </section>
 
       <section className={`${styles.section} ${styles.quietBand}`} aria-labelledby="suitability-title">
-        <div className={styles.sectionIntro}>
-          <p className={styles.kicker}>Why boundaries matter</p>
-          <h2 id="suitability-title">A plausible answer can still exceed its brief.</h2>
-          <p>Leaders need to know whether the result fits the assigned business responsibility, including its qualifications.</p>
+        <div className={styles.sectionIntro}><p className={styles.kicker}>Why boundaries matter</p><h2 id="suitability-title">Completed work can still <em>miss its purpose.</em></h2></div>
+        <div className={styles.comparison}>
+          <article className={styles.comparisonItem}><p className={styles.eyebrow}>Completion</p><h3>Did the task finish?</h3><p>The task returned a result.</p></article>
+          <article className={`${styles.comparisonItem} ${styles.comparisonSummary}`}><p className={styles.eyebrow}>Fitness for purpose</p><h3>Does the result meet the need?</h3><p>Check its meaning, evidence and conditions for use.</p></article>
         </div>
-        <div className={styles.comparison} aria-label="Supplier assessment compared with AI summary">
-          <article className={styles.comparisonItem}>
-            <p className={styles.eyebrow}>Supplier assessment</p>
-            <p className={styles.comparisonQuote}>“Suitable for a <mark>pilot only</mark>.”</p>
-            <p className={styles.comparisonDetail}>The qualification limits where the recommendation can be used.</p>
-          </article>
-          <article className={`${styles.comparisonItem} ${styles.comparisonSummary}`}>
-            <p className={styles.eyebrow}>AI summary</p>
-            <p className={styles.comparisonQuote}>“Suitable.”</p>
-            <p className={styles.comparisonDetail}>The summary drops the condition. It sounds clear, but changes the meaning.</p>
-          </article>
-        </div>
-        <p className={styles.sectionTakeaway}>Clear boundaries and checks help keep the qualification attached, so an unverified summary is not treated as ready for wider use.</p>
+        <p className={styles.sectionTakeaway}><strong>Drift</strong> is an unintended change in scope, context, responsibilities, expected results or permitted next steps.</p>
       </section>
 
       <section className={styles.section} aria-labelledby="boundaries-title">
-        <div className={styles.sectionIntro}>
-          <p className={styles.kicker}>What must be bounded</p>
-          <h2 id="boundaries-title">Set the limits before work begins.</h2>
-          <p>Each task needs explicit conditions for its inputs, judgment, actions, result and resources.</p>
-        </div>
-        <ol className={styles.boundaryList}>
-          {boundaries.map(([number, title, question]) => (
-            <li key={number}>
-              <span className={styles.boundaryNumber}>{number}</span>
-              <h3>{title}</h3>
-              <p>{question}</p>
-            </li>
-          ))}
-        </ol>
-        <p className={styles.sectionTakeaway}>Limits include cumulative time, token and cost allowances across retries and delegated work.</p>
+        <div className={styles.sectionIntro}><p className={styles.kicker}>Five boundaries</p><h2 id="boundaries-title">Set clear limits <em>before work begins.</em></h2><p>Apply these limits to tasks, agents and workflows.</p></div>
+        <ol className={styles.boundaryList}>{boundaries.map(([number, title, question]) => <li key={number}><span>{number}</span><h3>{title}</h3><p>{question}</p></li>)}</ol>
+        <p className={styles.sectionTakeaway}>Reuse agreed methods and business rules. Budget for checks, retries and corrections.</p>
       </section>
 
       <section className={`${styles.section} ${styles.quietBand}`} aria-labelledby="pause-title">
-        <div className={styles.sectionIntro}>
-          <p className={styles.kicker}>When to pause</p>
-          <h2 id="pause-title">A failed check changes what happens next.</h2>
-          <p>Unclear policy context is not permission to guess or continue as if the check passed.</p>
-        </div>
-        <div className={styles.policyPanel}>
-          <p className={styles.eyebrow}>Illustrative example · Policy exception</p>
-          <h3>Has the applicable policy been confirmed?</h3>
-          <div className={styles.policyBranches}>
-            <article>
-              <span className={styles.branchLabel}>Policy unclear — Pause</span>
-              <p>Stop this decision path and ask for the missing policy or a reviewer’s assessment.</p>
-            </article>
-            <article>
-              <span className={styles.branchLabel}>Policy confirmed — Draft</span>
-              <p>AI may prepare a recommendation for review within the confirmed policy.</p>
-            </article>
-          </div>
-          <p className={styles.authorityNote}>Only an authorized approver can grant the exception. A draft or a passed check does not grant authority.</p>
+        <div className={styles.split}>
+          <div className={styles.sectionIntro}><p className={styles.kicker}>Controlled execution</p><h2 id="pause-title">Check before <em>continuing.</em></h2><p>Check that the result meets business requirements and is supported by evidence.</p></div>
+          <div className={styles.policyPanel}><h3>If a check fails</h3><div className={styles.policyBranches}>
+            <article><strong>Correct</strong><p>Revise within agreed limits.</p></article><article><strong>Restrict</strong><p>Continue only permitted work.</p></article><article><strong>Review</strong><p>Seek review when required.</p></article><article><strong>Stop</strong><p>Stop if required conditions remain unmet.</p></article>
+          </div><p className={styles.authorityNote}>Approved rules, delegated authority or human review determine whether work can continue.</p><p className={styles.authorityNote}>Passing a check alone does not authorize action.</p></div>
         </div>
       </section>
 
       <section className={styles.section} aria-labelledby="evidence-title">
-        <div className={styles.sectionIntro}>
-          <p className={styles.kicker}>Evidence for leaders</p>
-          <h2 id="evidence-title">Show what the boundary did.</h2>
-          <p>Evidence should connect the assigned responsibility to the run, checks, exceptions and next action.</p>
+        <div className={styles.traceability}>
+          <div className={styles.sectionIntro}><p className={styles.kicker}>Execution visibility</p><h2 id="evidence-title">Make actions and decisions <em>traceable.</em></h2><p>Identify where work went off course and where to intervene.</p><ol className={styles.evidenceList}>{evidenceQuestions.map((question, index) => <li key={question}><span>{String(index + 1).padStart(2, "0")}</span><p>{question}</p></li>)}</ol></div>
+          <div><EvidenceFigure src="/governance/b3acd.png" alt="Workflow run with source grounding marked Review Required" title="Source grounding review" className={styles.groundingFigure} /><p className={styles.caption}>The article was generated. Source grounding required further review.</p><details className={styles.driftDetails}><summary>How can we tell if drift has decreased?</summary><p>Assess comparable, representative runs against clear expectations and a stated baseline or justified comparison. Checks alone do not prove that drift has decreased.</p></details></div>
         </div>
-        <ol className={styles.evidenceList}>
-          {evidenceQuestions.map((question, index) => (
-            <li key={question}><span>{String(index + 1).padStart(2, "0")}</span><p>{question}</p></li>
-          ))}
-        </ol>
-        <aside className={styles.baselineNote}>
-          <strong>What counts as reduced drift?</strong>
-          <p>Drift means departing from agreed purpose, context, responsibilities, result requirements or permitted progression. It does not mean statistical or model drift.</p>
-          <p>Compare representative runs against explicit expectations and a stated baseline or justified comparator. Controls alone do not prove a reduction.</p>
-        </aside>
       </section>
 
-      <section className={`${styles.section} ${styles.ctaBand}`} aria-labelledby="bounded-cta-title">
-        <div>
-          <p className={styles.kicker}>Apply Bounded AI</p>
-          <h2 id="bounded-cta-title">Define the boundary before the workflow depends on AI.</h2>
-          <p>ShiftBy helps teams design explicit responsibilities, checks, pause conditions and resource limits for AI tasks and agents.</p>
+      <section className={`${styles.section} ${styles.practiceBand}`} aria-labelledby="practice-title">
+        <p className={styles.kicker}>ShiftBy in practice</p><h2 id="practice-title">We apply these boundaries <em>in our own work.</em></h2>
+        <p className={styles.lead}>In Inspiral, we set limits on the inputs, actions and outputs of registered AI tasks.</p><p className={styles.lead}>ContentStudio uses Inspiral’s knowledge clusters to draft ShiftBy articles for review.</p>
+        <div className={styles.practiceGrid}>
+          <div><h3>Workflow checks</h3><EvidenceFigure src="/governance/eec1f.png" alt="Recorded ContentStudio workflow with article quality checks" title="Article quality review" className={styles.workflowFigure} /><p className={styles.caption}>A separate run completed two review rounds.</p></div>
+          <div><h3>Human approval</h3><EvidenceFigure src="/governance/article-quality-and-approval.png" alt="Article quality checks and Ready for your approval panel" title="Human approval" className={styles.approvalFigure} /><p className={styles.caption}>Six checks passed. Approval pending.</p></div>
         </div>
-        <Link className={styles.ctaLink} href="/services#bounded-ai">Explore Bounded AI services <span aria-hidden="true">→</span></Link>
+        <strong className={styles.decision}>People decide whether to publish.</strong>
+        <div className={styles.practiceFooter}><p>ContentStudio is a separately governed extension outside Inspiral’s core.</p><Link href="https://inspiral.dev/">Explore Inspiral ↗</Link></div>
       </section>
 
-      <CapabilitySwitcher currentSlug="bounded-ai" />
+      <CapabilityClosing current="bounded-ai" />
     </div>
   );
 }

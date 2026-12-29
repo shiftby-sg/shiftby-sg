@@ -11,7 +11,7 @@ const views = [
     label: "Knowledge",
     image: path,
     alt: "Inspiral Knowledge card in ChatGPT showing a Bounded AI capability linked to a condition.",
-    caption: "MCP retrieves the qualified knowledge. MCP UI shows when it applies and links to seven supporting passages.",
+    caption: "Our read-only connection uses MCP to retrieve knowledge from Inspiral. This view shows when it applies and links to seven supporting passages.",
   },
   {
     label: "Answer",
@@ -49,12 +49,12 @@ export default function KnowledgeConversation() {
           </span>
         </span>
         <span className={s.card}>
-          <strong>Retrieve with MCP</strong>
+          <strong>Find relevant knowledge</strong>
           <span className={s.path}>
             <Image src={path} alt={views[0].alt} unoptimized />
           </span>
           <span className={s.evidence}>
-            <strong>Explore with MCP UI</strong>
+            <strong>Check the sources</strong>
             <span>7 linked passages</span>
           </span>
         </span>
@@ -65,7 +65,7 @@ export default function KnowledgeConversation() {
           </span>
           <span id="bounded-ai-summary" className={s.summary}>Agents can choose actions within limits.</span>
         </span>
-        <span className={s.enlarge}>Enlarge conversation ↗</span>
+        <span className={s.enlarge}>Enlarge conversation&nbsp;↗</span>
       </button>
       <dialog ref={dialog} className={s.dialog} aria-label="Bounded AI conversation">
         <div className={s.controls}>

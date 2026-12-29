@@ -1,19 +1,8 @@
-import aliases from "./lib/insight-slugs.json" with { type: "json" };
+import { PHASE_DEVELOPMENT_SERVER } from "next/constants.js";
 
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  reactStrictMode: true,
-  async redirects() {
-    return [
-      { source: "/where-shiftby-helps", destination: "/capabilities", permanent: true },
-      { source: "/explorations", destination: "/insights", permanent: true },
-      { source: "/resources", destination: "/insights", permanent: true },
-      ...Object.entries(aliases).map(([oldSlug, newSlug]) => ({
-        source: `/resources/${oldSlug}`,
-        destination: `/insights/${newSlug}`,
-        permanent: true
-      }))
-    ];
-  }
-};
-export default nextConfig;
+export default function nextConfig(phase) {
+  return {
+    distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next",
+    reactStrictMode: true
+  };
+}

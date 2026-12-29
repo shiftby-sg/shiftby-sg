@@ -36,6 +36,8 @@ export function GlobalHeader() {
 
     // Keep the full row measurable as fonts load or the user changes text size.
     const observer = new ResizeObserver(() => {
+      const height = inner.parentElement?.getBoundingClientRect().height;
+      if (height) document.documentElement.style.setProperty("--site-header-height", `${height}px`);
       const style = getComputedStyle(inner);
       const available = inner.getBoundingClientRect().width
         - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
@@ -43,8 +45,13 @@ export function GlobalHeader() {
         + actions.getBoundingClientRect().width + 2 * parseFloat(style.columnGap);
       setCompact(required > available);
     });
-    for (const element of [inner, brand, nav, actions]) observer.observe(element);
-    return () => observer.disconnect();
+    // Compact mode changes the row padding even when its content size stays the same.
+    observer.observe(inner, { box: "border-box" });
+    for (const element of [brand, nav, actions]) observer.observe(element);
+    return () => {
+      observer.disconnect();
+      document.documentElement.style.removeProperty("--site-header-height");
+    };
   }, []);
 
   useEffect(() => {
@@ -127,13 +134,13 @@ export function GlobalHeader() {
 
         <nav aria-label="Primary" className={styles.nav}>
           <details ref={capabilityMenu} className={styles.capabilityMenu} key={pathname}>
-            <summary className={`${styles.navLink} ${pathname.startsWith("/capabilities") ? styles.navLinkActive : ""}`}>Capabilities</summary>
+            <summary aria-current={pathname === "/capabilities" ? "page" : undefined} className={`${styles.navLink} ${pathname.startsWith("/capabilities") ? styles.navLinkActive : ""}`}>Capabilities</summary>
             <div className={styles.capabilityDropdown} onClick={(event) => {
               if (event.target instanceof Element && event.target.closest("a") && capabilityMenu.current) {
                 capabilityMenu.current.open = false;
               }
             }}>
-              {capabilityLinks.map((route) => <Link href={route.href} key={route.href}>{route.label}</Link>)}
+              {capabilityLinks.map((route) => <Link aria-current={pathname === route.href ? "page" : undefined} href={route.href} key={route.href}>{route.label}</Link>)}
             </div>
           </details>
           {primaryNavLinks.map((route) => {
@@ -164,9 +171,9 @@ export function GlobalHeader() {
       {isMenuOpen ? (
         <nav ref={mobileNav} aria-label="Mobile Navigation" className={styles.mobileDrawer} id="mobile-navigation">
           <div className={styles.mobileCapabilityGroup}>
-            <Link aria-current={pathname.startsWith("/capabilities") ? "page" : undefined} className={styles.mobileNavLink} href="/capabilities" onClick={() => setIsMenuOpen(false)}>Capabilities</Link>
+            <Link aria-current={pathname === "/capabilities" ? "page" : undefined} className={styles.mobileNavLink} href="/capabilities" onClick={() => setIsMenuOpen(false)}>Capabilities</Link>
             <div className={styles.mobileCapabilityLinks}>
-              {capabilityLinks.slice(1).map((route) => <Link className={styles.mobileSubLink} href={route.href} key={route.href} onClick={() => setIsMenuOpen(false)}>{route.label}</Link>)}
+              {capabilityLinks.slice(1).map((route) => <Link aria-current={pathname === route.href ? "page" : undefined} className={styles.mobileSubLink} href={route.href} key={route.href} onClick={() => setIsMenuOpen(false)}>{route.label}</Link>)}
             </div>
           </div>
           {primaryNavLinks.map((route) => {

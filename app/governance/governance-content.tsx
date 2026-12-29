@@ -121,7 +121,7 @@ export default function GovernanceContent() {
  <a className={styles.link} href="https://inspiral.dev/use-cases/shiftby">See ContentStudio in practice ↗</a></section>
  <section id="organizational-memory" className={`${styles.section} ${styles.memory}`}>
   <div className={styles.copy}>
-   <p className={styles.kicker}>Organizational Memory</p>
+   <p className={styles.kicker}>Organi&shy;zational Memory</p>
    <h2>What knowledge can we rely on?</h2>
    <p>In Inspiral, we link knowledge to its sources and context so people can judge when it applies.</p>
   </div>
@@ -206,7 +206,7 @@ export default function GovernanceContent() {
  <section className={styles.section}>
   <div className={styles.wide}>
    <p className={styles.kicker}>Operations and risk</p>
-   <h2>Monitoring work and managing risk</h2>
+   <h2>Mon&shy;itor&shy;ing work and managing risk</h2>
    <div className={styles.risk}>
     <div>
      <h3>A sample of Inspiral runs</h3>
@@ -232,7 +232,9 @@ export default function GovernanceContent() {
    </div>
   </div>
  </section>
- <section className={styles.section+" "+styles.closing}><div className={styles.copy}><p className={styles.kicker}>Your business opportunity</p><h2>What could your people achieve with AI?</h2><p>Let’s identify where AI could help, which risks to manage and where human judgment matters.</p><Link className={styles.cta} href="/contact">Discuss your business needs →</Link></div><ul><li>Research you rarely have time for</li><li>Knowledge that’s hard to find</li><li>Routine tasks that leave little time for review</li></ul></section>
+ <section className={styles.section+" "+styles.closing}><div className={styles.copy}><p className={styles.kicker}>Your business opportunity</p><h2>What could your people achieve with AI?</h2><p>Let’s identify where AI could help, which risks to manage and where human judgment matters.</p><Link className={styles.cta} href="/contact">Discuss your business needs →</Link>
+ <div><Link className={styles.link} href="/business-value">Explore Business Value<span aria-hidden="true">&nbsp;→</span></Link></div>
+ </div><ul><li>Research you rarely have time for</li><li>Knowledge that’s hard to find</li><li>Routine tasks that leave little time for review</li></ul></section>
  <dialog ref={dialog} className={styles.dialog} data-wheel={open === "wheel"} data-publication={open === "publish"} onCancel={event => {
    event.preventDefault();
    setOpen(null);

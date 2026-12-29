@@ -1,5 +1,6 @@
 node_modules
 .next
+.next-dev
 .generated
 out
 dist
@@ -16,3 +17,6 @@ plan/
 docs/
 .DS_Store
 mockups/
+
+/zarchive/tests/validation/runs/
+/zarchive/tests/validation/reports/

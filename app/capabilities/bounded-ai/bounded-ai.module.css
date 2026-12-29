@@ -44,7 +44,7 @@
   max-width: 13ch;
   margin: 0;
   font-family: var(--font-display, inherit);
-  font-size: clamp(2.65rem, 5.2vw, 5rem);
+  font-size: clamp(2.65rem, 5.2vw * var(--text-scale), 5rem);
   font-weight: 700;
   letter-spacing: -0.045em;
   line-height: 0.99;
@@ -55,7 +55,7 @@
   max-width: 34rem;
   margin: 1.5rem 0 0;
   color: var(--bounded-ink);
-  font-size: clamp(1.18rem, 1.65vw, 1.55rem);
+  font-size: clamp(1.18rem, 1.65vw * var(--text-scale), 1.55rem);
   font-weight: 500;
   line-height: 1.45;
 }
@@ -140,7 +140,7 @@
   max-width: 20ch;
   margin: 0;
   font-family: var(--font-display, inherit);
-  font-size: clamp(1.9rem, 3.4vw, 3.2rem);
+  font-size: clamp(1.9rem, 3.4vw * var(--text-scale), 3.2rem);
   font-weight: 700;
   letter-spacing: -0.035em;
   line-height: 1.08;
@@ -152,7 +152,7 @@
   max-width: 46rem;
   margin: 1rem 0 0;
   color: var(--bounded-muted);
-  font-size: clamp(1.05rem, 1.45vw, 1.28rem);
+  font-size: clamp(1.05rem, 1.45vw * var(--text-scale), 1.28rem);
   line-height: 1.55;
 }
 
@@ -174,7 +174,7 @@
 
 .comparisonSummary { border-left: 0.25rem solid var(--bounded-accent); }
 .eyebrow { margin: 0 0 0.8rem; color: var(--bounded-accent); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; line-height: 1.4; text-transform: uppercase; }
-.comparisonQuote { margin: 0; font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 700; line-height: 1.35; }
+.comparisonQuote { margin: 0; font-size: clamp(1.25rem, 2vw * var(--text-scale), 1.75rem); font-weight: 700; line-height: 1.35; }
 .comparisonQuote strong { font-weight: 700; }
 .comparisonQuote mark { padding: 0 0.08em; color: inherit; background: color-mix(in oklch, var(--bounded-accent) 15%, white); font-weight: 700; }
 .comparisonDetail { margin: 0.8rem 0 0; color: var(--bounded-muted); font-size: 1rem; line-height: 1.5; }
@@ -221,8 +221,8 @@
   background: var(--bounded-lavender);
 }
 
-.policyPanel h3 { margin: 0 0 1.2rem; font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 1.35; }
-.policyBranches { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+.policyPanel h3 { margin: 0 0 1.2rem; font-size: clamp(1.3rem, 2vw * var(--text-scale), 1.7rem); line-height: 1.35; }
+.policyBranches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .policyBranches article { min-width: 0; padding: 1.15rem; border: 1px solid color-mix(in oklch, var(--bounded-accent) 22%, transparent); border-radius: 0.75rem; background: color-mix(in oklch, white 72%, transparent); }
 .branchLabel { display: block; color: var(--bounded-accent); font-size: 1.05rem; font-weight: 700; line-height: 1.4; }
 .policyBranches p { margin: 0.55rem 0 0; font-size: 1rem; line-height: 1.5; }
@@ -276,7 +276,7 @@
 @media (max-width: 600px) {
   .section { padding: 3rem 1.125rem; }
   .hero { padding-top: 2.75rem; padding-bottom: 3rem; }
-  .hero h1 { font-size: clamp(2.5rem, 11vw, 3.5rem); line-height: 1.02; }
+  .hero h1 { font-size: clamp(2.5rem, 11vw * var(--text-scale), 3.5rem); line-height: 1.02; }
   .heroLead { margin-top: 1.2rem; font-size: 1.17rem; }
   .heroNote { font-size: 0.98rem; }
   .diagram { padding: 1rem; border-radius: 1rem; }
@@ -287,7 +287,7 @@
   .flowArrow { display: none; }
   .diagram figcaption { font-size: 0.86rem; }
   .sectionIntro { margin-bottom: 1.5rem; }
-  .sectionIntro h2, .ctaBand h2 { font-size: clamp(1.8rem, 8vw, 2.45rem); }
+  .sectionIntro h2, .ctaBand h2 { font-size: clamp(1.8rem, 8vw * var(--text-scale), 2.45rem); }
   .sectionIntro > p:last-child, .ctaBand > div > p:last-child { margin-top: 0.8rem; font-size: 1.03rem; }
   .comparison, .policyBranches { grid-template-columns: minmax(0, 1fr); }
   .comparisonItem { padding: 1.15rem; }
@@ -306,10 +306,10 @@
 
 @media (max-width: 600px) {
   .section { padding-inline: 18px; }
-  .hero h1 { font-size: clamp(2rem, 11vw, 2.5rem); overflow-wrap: normal; }
-  .kicker { font-size: clamp(12px, 0.68rem, 22px); letter-spacing: 0.05em; overflow-wrap: normal; }
+  .hero h1 { font-size: clamp(2rem, 11vw * var(--text-scale), 2.5rem); overflow-wrap: normal; }
+  .kicker { font-size: 0.75rem; letter-spacing: 0.05em; overflow-wrap: normal; }
   .heroNote { font-size: 0.875rem; }
-  .sectionIntro h2, .ctaBand h2 { font-size: clamp(1.35rem, 8vw, 2rem); overflow-wrap: normal; }
+  .sectionIntro h2, .ctaBand h2 { font-size: clamp(1.35rem, 8vw * var(--text-scale), 2rem); overflow-wrap: normal; }
   .diagram { width: calc(100% + 36px); margin-left: -18px; padding: 12px; }
   .diagramNode { display: flex; flex-direction: column; gap: 0.2rem; }
   .diagramNode { padding: 12px; }
@@ -319,17 +319,17 @@
 @media (max-width: 400px) {
   .comparisonItem { padding: 12px; }
   .comparisonQuote { font-size: 1rem; }
-  .comparisonItem .comparisonDetail { font-size: clamp(14px, 0.68rem, 22px); }
-  .eyebrow { font-size: clamp(13px, 0.65rem, 21px); letter-spacing: 0.04em; }
-  .sectionTakeaway { padding: 12px; font-size: clamp(14px, 0.75rem, 24px); }
+  .comparisonItem .comparisonDetail { font-size: 0.875rem; }
+  .eyebrow { font-size: 0.8125rem; letter-spacing: 0.04em; }
+  .sectionTakeaway { padding: 12px; font-size: 0.875rem; }
   .policyPanel, .policyBranches article, .baselineNote { padding: 12px; }
   .policyPanel { width: calc(100% + 36px); margin-left: -18px; }
   .boundaryList li, .evidenceList li { grid-template-columns: minmax(0, 1fr); }
-  .boundaryList p { grid-column: 1; font-size: clamp(14px, 0.75rem, 24px); }
-  .evidenceList p, .policyBranches p, .baselineNote p { font-size: clamp(14px, 0.75rem, 24px); }
-  .policyBranches article p { font-size: clamp(14px, 0.68rem, 22px); }
-  .page .policyPanel h3 { font-size: clamp(17px, 0.85rem, 28px); }
-  .ctaBand > div > p:last-child { font-size: clamp(16px, 0.75rem, 24px); }
+  .boundaryList p { grid-column: 1; font-size: 0.875rem; }
+  .evidenceList p, .policyBranches p, .baselineNote p { font-size: 0.875rem; }
+  .policyBranches article p { font-size: 0.875rem; }
+  .page .policyPanel h3 { font-size: 1.0625rem; }
+  .ctaBand > div > p:last-child { font-size: 1rem; }
   .branchLabel { font-size: 0.8rem; }
 }
 
@@ -352,4 +352,149 @@
   .page :global([class*="switcherCard"]) {
     min-width: 0;
   }
+}
+
+/* R3.3 capability story refinements */
+.page {
+  --bounded-accent: var(--color-accent, #514db4);
+  --bounded-ink: var(--color-ink, #111318);
+  --bounded-muted: var(--color-ink-muted, #59616b);
+  color: var(--bounded-ink);
+}
+
+.page :is(h1, h2, h3, p, li, strong, a, summary) { overflow-wrap: anywhere; hyphens: manual; }
+.section { container-type: inline-size; }
+.heroCopy { min-width: 0; }
+.heroLead { max-width: 42rem; }
+.heroNote { display: none; }
+.diagramTopline { justify-content: flex-start; }
+.diagramFlow { gap: .75rem; }
+.diagramNodePrimary { border-color: color-mix(in oklch, var(--bounded-accent) 42%, var(--bounded-line)); background: var(--bounded-lavender); }
+.diagramNodePrimary strong { color: var(--bounded-accent); }
+.sectionIntro { margin-left: 0; margin-right: 0; }
+.sectionIntro > p:last-child { margin-bottom: 0; }
+.comparisonItem h3 { margin: 0; font-size: clamp(1.25rem, 2vw * var(--text-scale), 1.65rem); line-height: 1.22; }
+.comparisonItem > p:last-child { margin-top: .7rem; }
+@container (max-width: 32rem) {
+  .policyBranches { grid-template-columns: minmax(0, 1fr); }
+  .boundaryList li { grid-template-columns: 2rem minmax(0, 1fr); }
+  .boundaryList p { grid-column: 2; }
+}
+.policyBranches article strong { color: var(--bounded-accent); font-size: 1.05rem; }
+.authorityNote + .authorityNote { margin-top: .75rem; }
+.split { align-items: start; }
+.evidenceList { margin-top: 1.4rem; }
+.evidenceFigure { margin: 0; min-width: 0; }
+.evidenceFigure > button { width: 100%; background: none; padding: 0; border: none; text-align: left; display: block; color: var(--bounded-accent); cursor: zoom-in; }
+.evidenceFigure > button:focus-visible { outline: 3px solid var(--bounded-accent); outline-offset: 3px; }
+.evidenceFigure img { display: block; width: 100%; height: auto; margin: 0; border: 1px solid var(--bounded-line); border-radius: 12px; }
+.enlarge { display: inline-block; margin-top: .45rem; font-size: .9rem; font-weight: 600; }
+@container (max-width: 44rem) or (min-width: 54rem) {
+  /* Show the last three workflow columns. Enlarge opens the full seven-stage run. */
+  .groundingFigure img { aspect-ratio: 1.48; object-fit: cover; object-position: right top; }
+}
+@container (min-width: 54rem) {
+  .traceability {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 4cqi;
+    align-items: center;
+  }
+  .traceability .sectionIntro { margin-bottom: 0; }
+  .traceability .evidenceList li { grid-template-columns: 1.6rem minmax(0, 1fr); gap: .75rem; }
+}
+.caption { margin-top: .55rem; color: var(--bounded-muted); font-size: .98rem; line-height: 1.45; }
+.driftDetails { margin-top: 1rem; }
+.driftDetails summary { color: var(--bounded-accent); font-weight: 700; cursor: pointer; }
+.driftDetails p { margin-top: .6rem; color: var(--bounded-muted); font-size: .98rem; line-height: 1.55; }
+.practiceBand { border-block: 1px solid var(--bounded-line); background: color-mix(in oklch, var(--color-accent-soft, #f1efff) 32%, var(--color-bg, #fafafa)); }
+.practiceBand > h2, .closingBand > h2 { max-width: 28ch; margin: 0; font-family: var(--font-display, inherit); font-size: clamp(2rem, 3.4vw * var(--text-scale), 3.2rem); line-height: 1.08; letter-spacing: -.035em; }
+.practiceBand > .lead { max-width: 52rem; margin-top: 1rem; color: var(--bounded-muted); font-size: clamp(1.05rem, 1.45vw * var(--text-scale), 1.25rem); line-height: 1.5; }
+.practiceGrid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); margin-top: 2.1rem; }
+.practiceGrid > div > h3 { margin: 0 0 .7rem; color: var(--bounded-accent); font-size: 1.1rem; }
+.decision { display: block; margin-top: 1rem; padding: .8rem 1rem; border-left: 3px solid currentColor; background: #e4f5ef; color: #115e51; font-size: 1.25rem; }
+.practiceFooter { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 1.7rem; padding-top: 1rem; border-top: 1px solid var(--bounded-line); }
+.practiceFooter p { margin: 0; color: var(--bounded-muted); font-size: .98rem; }
+.practiceFooter a { color: var(--bounded-accent); font-weight: 700; }
+.closingBand { background: color-mix(in oklch, var(--color-accent-soft, #f1efff) 48%, var(--color-bg, #fafafa)); }
+.closingBand > p { margin-top: .9rem; color: var(--bounded-muted); font-size: 1.05rem; }
+.closingBand > p a { color: var(--bounded-accent); font-weight: 700; }
+.closingBand :global([class*="switcherSection"]) { margin: 2rem 0 0; padding: 0; background: transparent; }
+.closingBand :global([class*="switcherInner"]) { max-width: none; padding: 0; }
+.closingBand :global([class*="switcherHeader"]) { display: none; }
+
+@media (max-width: 900px) {
+  .practiceGrid { grid-template-columns: 1fr; gap: 1.4rem; }
+  .practiceFooter { align-items: flex-start; flex-direction: column; }
+  .closingBand :global([class*="switcherGrid"]) { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+  .heroLead { font-size: 1.05rem; }
+  .boundaryList li { grid-template-columns: 2.2rem minmax(0, 1fr); }
+  .boundaryList p { grid-column: 2; }
+  .practiceBand > h2, .closingBand > h2 { font-size: clamp(1.8rem, 8vw * var(--text-scale), 2.45rem); }
+  .practiceBand > .lead { font-size: 1rem; }
+  .decision { font-size: 1.08rem; }
+  .closingBand :global([class*="switcherCard"]) { padding: 1rem; }
+}
+
+@media (max-width: 360px) {
+  .hero h1 { font-size: 2rem; }
+  .sectionIntro h2, .practiceBand > h2, .closingBand > h2 { font-size: 1.4rem; }
+}
+
+@container (max-width: 16rem) {
+  .closingBand :global([class*="switcherSection"]) { margin-inline: -18px; }
+  .closingBand :global([class*="switcherCard"]) { padding: 16px 12px; }
+  .sectionIntro h2, .practiceBand > h2, .closingBand > h2 { text-wrap: wrap; }
+  .boundaryList li { grid-template-columns: minmax(0, 1fr); }
+  .boundaryList p { grid-column: 1; }
+}
+
+@container (max-width: 256px) {
+  .boundaryList h3 { font-size: 1rem; }
+}
+
+@media (max-width: 600px) {
+  .page { margin-inline: min(0px, 18px - var(--gutter)); }
+}
+
+.hero figcaption a { color: var(--bounded-accent); font-weight: 700; }
+:global(#main-content):has(.page) { width: 100%; }
+.page { max-width: 1440px; margin-inline: auto; }
+.hero h1 { font-size: 2rem; }
+.sectionIntro h2, .practiceBand > h2 { font-size: 1.5rem; }
+@media (min-width: 375px) {
+  .hero h1 { font-size: 2.25rem; }
+  .sectionIntro h2, .practiceBand > h2 { font-size: 1.75rem; }
+}
+@media (min-width: 600px) {
+  .hero h1 { font-size: 2.65rem; }
+  .sectionIntro h2, .practiceBand > h2 { font-size: 2rem; }
+}
+@media (min-width: 960px) {
+  .hero h1 { font-size: 3.3rem; }
+  .sectionIntro h2, .practiceBand > h2 { font-size: 2.25rem; }
+}
+@media (min-width: 1280px) {
+  .hero h1 { font-size: 4.3rem; }
+  .sectionIntro h2, .practiceBand > h2 { font-size: 3rem; }
+}
+@container (max-width: 40rem) {
+  .practiceGrid { grid-template-columns: minmax(0,1fr); }
+  .practiceFooter { flex-wrap: wrap; }
+}
+
+@media (max-width: 600px) {
+  .section:has(.traceability), .practiceBand { padding-block: 28px; }
+  .traceability .sectionIntro { margin-bottom: 14px; }
+  .traceability .evidenceList { margin-block: 12px 0; }
+  .traceability .evidenceList li { padding-block: 8px; grid-template-columns: 1.6rem minmax(0, 1fr); gap: .6rem; }
+  .practiceBand > .lead { margin-block: 10px 0; }
+  .practiceGrid { margin-top: 18px; gap: 18px; }
+  .practiceGrid > div > h3 { margin-bottom: 6px; }
+  .enlarge { margin-top: 4px; }
+  .caption { margin-block: 3px 0; }
+  .practiceFooter { margin-top: 14px; padding-top: 12px; gap: 8px; }
 }

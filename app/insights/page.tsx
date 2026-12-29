@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { wrapHeading } from "@/lib/heading-wrap";
 import { insightHref } from "@/lib/insight-slugs";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
@@ -81,7 +82,7 @@ export default async function ResourcesHubPage({ searchParams }: { searchParams:
                   ) : <span className={styles.categoryBadge}>{article.category}</span>}
                 </div>
                 <div className={styles.rowContent}>
-                  <h3 className={styles.cardTitle}><InsightsArticleLink href={`${insightHref(article.slug)}`}>{article.title}</InsightsArticleLink></h3>
+                  <h3 className={styles.cardTitle}><InsightsArticleLink href={`${insightHref(article.slug)}`}>{wrapHeading(article.title)}</InsightsArticleLink></h3>
                   {article.slug === featured?.slug && !isFiltered ? null : <p className={styles.cardExcerpt}>{article.excerpt}</p>}
                   <span className={styles.metaItem}>{article.readingTime}</span>
                 </div>

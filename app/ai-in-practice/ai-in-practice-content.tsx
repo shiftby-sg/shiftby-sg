@@ -71,7 +71,7 @@ export default function AIInPracticeContent() {
           <Path steps={[
             ["idea", "ChatGPT", "We explore ideas and develop capabilities."],
             ["draft", "Codex", "We build, test and improve software."],
-            ["file", "OpenAI models", "Inspiral’s ContentStudio drafts articles and checks claims against sources."]
+            ["file", "OpenAI models", "ContentStudio drafts articles and checks claims against sources."]
           ]} />
           <p className={styles.boundary}>These activities use only ShiftBy’s own information.</p>
         </div>
@@ -117,7 +117,7 @@ export default function AIInPracticeContent() {
         <div>
           <p className={styles.eyebrow}>Your business</p>
           <h2 id="next-title">Where could AI add value to <em>your business?</em></h2>
-          <p>Let’s explore how your organisation can use its knowledge and AI to improve decisions, work more effectively and retain clear accountability.</p>
+          <p>Let’s explore how your organization can use its knowledge and AI to improve decisions, work more effectively and retain clear accountability.</p>
           <Link className={styles.contact} href="/contact">Discuss your business needs →</Link>
         </div>
         <nav className={styles.links} aria-label="Related pages">

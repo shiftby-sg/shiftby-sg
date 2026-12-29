@@ -100,9 +100,9 @@ export const pageMetadataEntries = {
   },
   businessValue: {
     title: "Business Value",
-    seoTitle: "Business Value | Evidence Reuse | ShiftBy",
+    seoTitle: "Business Value | Knowledge Reuse and AI | ShiftBy",
     path: "/business-value",
-    description: "Explore how reusing evidence from earlier decisions could reduce repeated work and how to assess its value."
+    description: "See how ShiftBy reuses knowledge, sets limits for AI work and keeps people accountable for decisions through Governance by Design."
   },
   resources: {
     title: "Insights",
@@ -117,13 +117,6 @@ export const pageMetadataEntries = {
     path: "/about",
     description:
       "Why ShiftBy exists: organizations preserve artifacts, but understanding is harder to preserve."
-  },
-  perspective: {
-    title: "Perspective",
-    seoTitle: "ShiftBy Perspective | Doctrine for Preserving Understanding",
-    path: "/perspective",
-    description:
-      "The ShiftBy perspective on preserving understanding as execution changes across people, systems, suppliers, automation, and AI."
   },
   doctrine: {
     title: "Governing Doctrine",
@@ -195,13 +188,12 @@ export const llmsTextLines = [
   "- /capabilities/bounded-ai: Drift reduction in AI reasoning and workflows.",
   "- /capabilities/human-ai-accountability: Sustained answerability and legitimate authority.",
   "- /services: Founder-led architecture advisory services.",
-  "- /business-value: An evidence reuse example and its limits.",
+  "- /business-value: How ShiftBy reuses knowledge and governs AI work, with evidence from its publishing process.",
   "- /insights: Published articles and their source context.",
   "- /governance: Governance embedded in ShiftBy's work.",
   "- /ai-in-practice: How ShiftBy uses AI from ideation through product development and everyday work, with governance in each step.",
   "- /how-shiftby-uses-openai: Dedicated evidence of how ShiftBy uses OpenAI across Inspiral, ContentStudio, engineering, and governance.",
   "- /about: Origin of the advisory practice and founder credentials (Ananda Krishna Marri, AIGP).",
-  "- /perspective: Strategic doctrine on why understanding preserves confidence.",
   "- /doctrine: The foundational 11-clause governing doctrine of ShiftBy: execution changes, understanding preserves confidence.",
   "- /contact: 3-step conversation timeline and direct advisory contact channels.",
   "- /ai-policy: Governance doctrine, bounded discretion, and non-delegable human responsibility.",

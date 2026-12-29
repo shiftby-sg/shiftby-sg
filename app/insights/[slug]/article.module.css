@@ -1,7 +1,9 @@
 .articleWrapper {
+  container: article-page / inline-size;
   display: flex;
   flex-direction: column;
   width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .container {
@@ -44,7 +46,7 @@
 .contextTitle {
   margin: 0 0 1.75rem;
   font-family: var(--font-display);
-  font-size: clamp(1.375rem, 2vw, 1.625rem);
+  font-size: clamp(1.375rem, 2vw * var(--text-scale), 1.625rem);
   line-height: 1.25;
   font-weight: 700;
 }
@@ -319,6 +321,11 @@
 }
 
 @media (max-width: 64rem) {
+  .container {
+    /* The site layout already provides the outer gutters. */
+    padding-inline: 0;
+  }
+
   .contentLayout {
     display: flex;
     flex-direction: column;
@@ -353,6 +360,7 @@
 
 /* Header */
 .articleHeader {
+  container-type: inline-size;
   margin-bottom: 2.75rem;
 }
 
@@ -383,7 +391,7 @@
 
 .title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-size: clamp(2rem, 4.5vw * var(--text-scale), 3.25rem);
   font-weight: 700;
   line-height: 1.15;
   letter-spacing: -0.025em;
@@ -391,8 +399,20 @@
   margin: 0 0 1.25rem;
 }
 
+@container (max-width: 15rem) {
+  .title {
+    hyphens: auto;
+  }
+}
+
+@container (max-width: 240px) {
+  .title {
+    font-size: 1.5rem;
+  }
+}
+
 .subtitle {
-  font-size: clamp(1.125rem, 1.8vw, 1.3125rem);
+  font-size: clamp(1.125rem, 1.8vw * var(--text-scale), 1.3125rem);
   line-height: 1.6;
   color: var(--color-ink-muted);
   margin: 0 0 2rem;
@@ -400,6 +420,7 @@
 
 .authorRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
   padding-top: 1.25rem;
@@ -496,7 +517,7 @@
 
 .sectionHeading {
   font-family: var(--font-display);
-  font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+  font-size: clamp(1.375rem, 2.5vw * var(--text-scale), 1.875rem);
   font-weight: 700;
   color: var(--color-ink);
   margin: 0 0 1.25rem;
@@ -524,7 +545,7 @@
   margin-bottom: 2.25rem;
   color: var(--color-ink);
   font-family: var(--font-display);
-  font-size: clamp(1.375rem, 2vw, 1.75rem);
+  font-size: clamp(1.375rem, 2vw * var(--text-scale), 1.75rem);
   font-weight: 400;
   line-height: 1.45;
 }
@@ -533,7 +554,7 @@
   margin: 2.75rem 0 1.25rem;
   color: var(--color-ink);
   font-family: var(--font-display);
-  font-size: clamp(1.375rem, 2.5vw, 1.875rem);
+  font-size: clamp(1.375rem, 2.5vw * var(--text-scale), 1.875rem);
   font-weight: 700;
   letter-spacing: -0.015em;
   line-height: 1.25;
@@ -543,7 +564,7 @@
   margin: 2rem 0 1rem;
   color: var(--color-ink);
   font-family: var(--font-display);
-  font-size: clamp(1.125rem, 2vw, 1.375rem);
+  font-size: clamp(1.125rem, 2vw * var(--text-scale), 1.375rem);
   font-weight: 700;
   line-height: 1.3;
 }
@@ -577,16 +598,37 @@
 }
 
 .articleBody table {
-  display: block;
   width: 100%;
+  min-width: 34rem;
+  border-collapse: collapse;
+}
+
+.tableFrame {
+  container: article-table / inline-size;
+  margin: 1.5rem 0;
+}
+
+.articleBody .tableHint {
+  margin: 0 0 .5rem;
+  font-size: .875rem;
+  color: var(--color-ink-muted);
+}
+
+@container article-table (min-width: 34rem) {
+  .tableHint { display: none; }
+}
+
+.tableScroll {
   max-width: 100%;
   overflow-x: auto;
-  border-collapse: collapse;
-  margin: 1.5rem 0;
+  overscroll-behavior-inline: contain;
 }
 
 .articleBody th,
 .articleBody td {
+  min-width: 10rem;
+  overflow-wrap: normal;
+  hyphens: auto;
   padding: .65rem .8rem;
   border: 1px solid var(--color-line);
   text-align: left;
@@ -664,7 +706,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.8125rem 1.5rem;
+  padding: 0.8125rem min(1.5rem, 4vw);
+  max-width: 100%;
+  overflow-wrap: normal;
   font-size: 0.9375rem;
   font-weight: 600;
   border-radius: var(--radius-md, 0.75rem);
@@ -700,3 +744,17 @@
 .lineageClose { position: sticky; top: 0; float: right; z-index: 3; min-width: 2.75rem; min-height: 2.75rem; background: #fff; }
 .lineageActions > * { min-height: 2.75rem; }
 @media (max-width: 40rem) { .lineageHeader { flex-wrap: wrap; } .lineageActions { flex-direction: column; align-items: stretch; } }
+
+/* Keep enlarged headings readable without arbitrary letter breaks. */
+.articleWrapper.articleWrapper :is(h1, h2, h3),
+.articleWrapper.articleWrapper :is(h1, h2, h3) :is(a, span, em, strong) {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: auto;
+}
+
+.articleWrapper :is(strong, .categoryBadge) { overflow-wrap: normal; hyphens: auto; }
+@container article-page (max-width: 64rem) {
+  .contentLayout { display: flex; flex-direction: column; }
+  .contextRail { margin: 0 0 2rem; padding-left: 0; border-left: 0; }
+}

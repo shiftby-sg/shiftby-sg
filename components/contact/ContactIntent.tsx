@@ -62,26 +62,28 @@ export function ContactActions({ articleTitles }: { articleTitles: ArticleTitle[
   };
 
   return <div className={styles.actions} id="contact-options">
-    <a className={styles.primary} href={bookingUrl} target="_blank" rel="noopener noreferrer" aria-label="Book a 30-minute call in Outlook, opens in a new tab">Book a 30-minute call <span aria-hidden="true">↗</span></a>
-    <a ref={emailActionRef} className={styles.emailAction} href={emailUrl}>Email Ananda <span aria-hidden="true">→</span></a>
+    <a className={styles.primary} href={bookingUrl} target="_blank" rel="noopener noreferrer" aria-label="Book a 30-minute call in Outlook, opens in a new tab">Book a 30-minute call&nbsp;<span aria-hidden="true">↗</span></a>
+    <a ref={emailActionRef} className={styles.emailAction} href={emailUrl}>Email Ananda&nbsp;<span aria-hidden="true">→</span></a>
     <a className={styles.emailAddress} href={emailUrl}>anandakrishnam@shiftby.sg</a>
     <p className={styles.reminder}>Please leave out confidential details and internal documents.</p>
-    {title ? <div className={styles.intent}>
-      <p className={styles.intentLabel}>Enquiry topic</p>
-      <p className={styles.intentTitle}>{title}</p>
+    <div className={styles.intent}>
+      {title && <>
+        <p className={styles.intentLabel}>Enquiry topic</p>
+        <p className={styles.intentTitle} aria-live="polite">{title}</p>
+      </>}
       <div className={styles.intentControls}>
-        <button ref={changeButtonRef} type="button" aria-expanded={changing} aria-controls={changing ? "contact-topic-picker" : undefined} onClick={() => setChanging((value) => !value)}>Change</button>
-        <button type="button" onClick={() => choose("")}>Clear</button>
+        <button ref={changeButtonRef} type="button" aria-expanded={changing} aria-controls={changing ? "contact-topic-picker" : undefined} onClick={() => setChanging((value) => !value)}>{title ? "Change" : "Add an email topic (optional)"}</button>
+        {title && <button type="button" onClick={() => choose("")}>Clear</button>}
       </div>
       {changing ? <div id="contact-topic-picker" className={styles.picker}>
         <label htmlFor="contact-service-choice">Choose an enquiry topic</label>
         <select id="contact-service-choice" defaultValue="" onChange={(event) => choose(event.target.value === "none" ? "" : event.target.value)}>
           <option value="">Choose a service</option>
           {services.map((item) => <option value={item.id} key={item.id}>{item.title}</option>)}
-          <option value="none">No selected topic</option>
+          {title && <option value="none">No selected topic</option>}
         </select>
       </div> : null}
-      <p className={styles.contextNote}>The email subject includes this topic and can be edited. Booking opens Outlook separately; you can mention the topic there.</p>
-    </div> : null}
+      {title && <p className={styles.contextNote}>The email subject includes this topic and can be edited. Booking opens Outlook separately; you can mention the topic there.</p>}
+    </div>
   </div>;
 }

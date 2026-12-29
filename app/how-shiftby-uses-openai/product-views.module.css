@@ -7,7 +7,7 @@
   gap: .35rem 0;
   padding: 0 2%;
   font-weight: 600;
-  font-size: clamp(.82rem, 3.1cqi, 1rem);
+  font-size: clamp(.82rem, 1.5vw * var(--text-scale), 1rem);
   line-height: 1.25;
 }
 .brand { grid-column: 1 / -1; font-weight: 700; color: var(--color-accent); font-size: 1.15em; }
@@ -48,12 +48,13 @@
   .canvas .clusterLabel::before { content: "Clusters"; font-size: .8125rem; }
   .split { aspect-ratio: 5 / 1; }
 }
-@container (max-width: 19rem) {
+@container (max-width: 304px) {
   .strip { font-size: .75rem; }
 }
 .figure figcaption { color: var(--color-ink-muted); text-align: center; font-size: .875rem; line-height: 1.4; }
+.figure figcaption strong { color: var(--color-ink); }
 @media (max-width: 799px) and (max-height: 740px) {
-  .figure figcaption { display: none; }
+  .figure figcaption > span { display: none; }
 }
 .viewer[open] { display: flex; flex-direction: column; }
 .articleTitle { display: block; margin-bottom: .3rem; }

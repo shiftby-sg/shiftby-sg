@@ -18,8 +18,8 @@
   text-wrap: balance;
   hyphens: auto;
 }
-.page h1 { font-size: clamp(2rem, 1.75rem + 3vw, 4.25rem); max-width: 23ch; }
-.page h2 { font-size: clamp(2rem, 1.45rem + 2.6vw, 3.8rem); }
+.page h1 { font-size: clamp(2rem, 1.75rem + 3vw * var(--text-scale), 4.25rem); max-width: 23ch; }
+.page h2 { font-size: clamp(2rem, 1.45rem + 2.6vw * var(--text-scale), 3.8rem); }
 .page h3 { font-size: 1.1rem; line-height: 1.25; }
 .page p { line-height: 1.48; color: var(--color-ink-muted); }
 .page .eyebrow, .example figcaption {
@@ -33,9 +33,9 @@
 .page h1 + p, .page h2 + p {
   margin-top: 1rem;
   max-width: 58ch;
-  font-size: clamp(1rem, 1.4vw, 1.22rem);
+  font-size: clamp(1rem, 1.4vw * var(--text-scale), 1.22rem);
 }
-.page h1 + p { font-size: clamp(1.1rem, 1.6vw, 1.4rem); }
+.page h1 + p { font-size: clamp(1.1rem, 1.6vw * var(--text-scale), 1.4rem); }
 .path { list-style: none; margin: 0; padding: 0; }
 .uses .path li > div { align-self: center; }
 .path li {
@@ -94,6 +94,8 @@
 @container (max-width: 17rem) {
   .path li { display: block; }
   .path li::before { display: none; }
+}
+@media (max-width: 308px) {
   .page h1, .page h2 { font-size: 1.4rem; }
 }
 .page section:last-child { padding-block: clamp(2rem, 4vw, 4rem); }
@@ -131,11 +133,15 @@
 .boundary a, .dialog a { font-weight: 700; color: var(--color-accent); }
 @container (max-width: 30rem) {
   .page .inspiral { padding-block: 1.25rem; gap: .9rem; }
-  .inspiral h2 { font-size: 1.9rem; }
   .inspiral h2 + p { margin-top: .65rem; }
+}
+@media (max-width: 516px) {
+  .inspiral h2 { font-size: 1.9rem; }
 }
 @container (min-width: 60rem) {
   .hold, .ready { padding: 1.2rem; }
+}
+@media (min-width: 1000px) {
   .page h3 { font-size: 1.25rem; }
   .path, .hold, .ready, .action { font-size: 1.125rem; }
 }
@@ -204,3 +210,13 @@
 @media (max-height: 28rem), (max-width: 22rem) {
   .dialog form { position: static; }
 }
+
+/* Keep enlarged headings readable without arbitrary letter breaks. */
+.page.page :is(h1, h2, h3),
+.page.page :is(h1, h2, h3) :is(a, span, em, strong) {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: auto;
+}
+
+.page a { overflow-wrap: normal; hyphens: auto; }

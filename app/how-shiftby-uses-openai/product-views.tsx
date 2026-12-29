@@ -52,9 +52,12 @@ export default function ProductViews() {
             <span className={styles.split}><Capture view={draft} /><Capture view={source} /></span>
           </span>
         </span>
-        <span className={styles.expand}>Enlarge product views <span aria-hidden="true">↗</span></span>
+        <span className={styles.expand}>Enlarge product views&nbsp;<span aria-hidden="true">↗</span></span>
       </button>
-      <figcaption>Inspiral groups related claims into knowledge clusters. ContentStudio links the draft to its Bounded AI source.</figcaption>
+      <figcaption>
+        <span>ContentStudio links the draft to its source. </span>
+        After six checks pass, <strong>an editor decides whether to publish.</strong>
+      </figcaption>
       <dialog ref={dialog} className={styles.viewer} aria-labelledby="views-title">
         <div className={styles.bar}>
           <strong id="views-title">Product views</strong>

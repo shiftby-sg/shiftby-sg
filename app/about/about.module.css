@@ -9,13 +9,13 @@
 .kicker{display:flex;align-items:center;gap:.8rem;color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:.13em;line-height:1.35;text-transform:uppercase}
 .kicker::after{content:"";width:2.4rem;height:2px;background:currentColor}
 .copyBlock{display:grid;align-content:start;gap:1rem}
-.copyBlock h2,.hero h1,.closing h2{font-size:clamp(2rem,4.7vw,4.35rem)}
-.copyBlock p,.profile p,.heroCopy>p,.closing p{color:var(--muted);font-size:clamp(1rem,1.55vw,1.25rem);line-height:1.55}
+.copyBlock h2,.hero h1,.closing h2{font-size:clamp(2rem,4.7vw * var(--text-scale),4.35rem)}
+.copyBlock p,.profile p,.heroCopy>p,.closing p{color:var(--muted);font-size:clamp(1rem,1.55vw * var(--text-scale),1.25rem);line-height:1.55}
 .copyBlock>a{margin-top:.1rem}
 .heroCopy{display:grid;gap:1.3rem}
 .hero h1 em,.copyBlock h2 em,.closing h2 em,.profile h2 em{font-style:normal;color:var(--accent)}
 .profile{border-left:2px solid var(--color-accent-soft);padding-left:clamp(1rem,3vw,2rem);display:grid;align-content:start;gap:.55rem}
-.profile h2{font-size:clamp(1.6rem,3vw,2.45rem)}
+.profile h2{font-size:clamp(1.6rem,3vw * var(--text-scale),2.45rem)}
 .profile .role{font-weight:700;color:var(--ink);font-size:1rem}
 .profile>a{margin-bottom:1rem}
 .experiencePanel{background:var(--color-accent-soft);border-radius:var(--radius-md);padding:1.15rem 1.35rem;display:grid}
@@ -29,7 +29,7 @@
 .roleGrid>div{border-top:1px solid var(--line);padding:1rem 0;display:grid;gap:.2rem}
 .capabilityList{display:grid;container-type:inline-size}
 .capabilityRow{display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--line);padding:1rem 0;min-width:0}
-.capabilityRow strong{font-size:clamp(1rem,1.4vw,1.25rem)}
+.capabilityRow strong{font-size:clamp(1rem,1.4vw * var(--text-scale),1.25rem)}
 .capabilityIcon{width:2.1rem;height:2.1rem;flex:none;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .governance{background:color-mix(in oklch,var(--color-accent-soft),white 35%)}
 .wheel{display:grid;justify-items:center;gap:.5rem}
@@ -37,7 +37,7 @@
 .software,.research{align-items:start;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
 .evidencePair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:clamp(1rem,3vw,2.5rem);align-items:start}
 .evidence{margin:0;min-width:0}
-.evidenceLabel{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem;margin-bottom:.7rem;font-size:clamp(.95rem,1.35vw,1.15rem)}
+.evidenceLabel{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem;margin-bottom:.7rem;font-size:clamp(.95rem,1.35vw * var(--text-scale),1.15rem)}
 .evidenceLabel strong{max-width:100%;line-height:1.2}
 .enlarge{background:transparent;border:0;padding:0;min-height:44px;font:inherit;font-size:.875rem;font-weight:700;color:var(--accent);cursor:pointer}
 .enlarge:hover{text-decoration:underline}
@@ -57,7 +57,7 @@
 .hero{min-height:calc(100svh - var(--site-header-height,4.5rem));align-content:center}
 .closing{grid-template-columns:1fr}
 .inlineLinks{grid-column:auto;margin-top:0}
-.copyBlock h2,.hero h1,.closing h2{font-size:clamp(2rem,8vw,3.2rem)}
+.copyBlock h2,.hero h1,.closing h2{font-size:clamp(2rem,8vw * var(--text-scale),3.2rem)}
 }
 @media(max-width:42rem){
 .panel{padding-inline:min(1.25rem,4vw);padding-block:3.5rem}
@@ -67,7 +67,7 @@
 .research .evidence:last-child .evidenceFrame{aspect-ratio:4.7}
 .roleGrid{grid-template-columns:1fr}
 .experiencePanel{padding-inline:min(1rem,4vw)}
-.copyBlock h2,.hero h1,.closing h2{font-size:clamp(2rem,9vw,2.8rem)}
+.copyBlock h2,.hero h1,.closing h2{font-size:clamp(2rem,9vw * var(--text-scale),2.8rem)}
 }
 
 @container (max-width: 13rem) {
@@ -86,7 +86,21 @@
 
 @container (max-width: 12rem) {
   .panel { padding-inline: 2vw; }
-  .panel .kicker { font-size: .75rem; letter-spacing: .08em; }
+  .panel .kicker { letter-spacing: .08em; }
   .kicker::after { display: none; }
+}
+
+@container (max-width: 192px) {
+  .panel .kicker { font-size: .75rem; }
   .hero h1, .copyBlock h2, .closing h2 { font-size: 1.5rem; }
 }
+
+/* Keep enlarged headings readable without arbitrary letter breaks. */
+.page.page :is(h1, h2, h3),
+.page.page :is(h1, h2, h3) :is(a, span, em, strong) {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: auto;
+}
+
+.page .kicker, .page strong { overflow-wrap: normal; hyphens: auto; }

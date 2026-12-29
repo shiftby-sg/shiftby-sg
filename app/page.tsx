@@ -13,7 +13,7 @@ const capabilities = [
   },
   {
     name: "Bounded AI",
-    description: "Define boundaries for AI reasoning and execution to help reduce drift.",
+    description: "Keep AI tasks, agents and workflows within agreed limits to help reduce drift.",
     icon: <>
       <rect x="9" y="9" width="30" height="30" rx="5" />
       <path d="M16 2v7m8-7v7m8-7v7M16 39v7m8-7v7m8-7v7M2 16h7m-7 8h7m-7 8h7M39 16h7m-7 8h7m-7 8h7" />
@@ -89,10 +89,10 @@ export default function HomePage() {
     <div className={styles.home}>
       <section className={styles.hero} aria-labelledby="hero-title">
         <p className={styles.eyebrow}>Enterprise Knowledge &amp; AI Architecture Advisory</p>
-        <h1 id="hero-title">Execution changes. <span>Understanding preserves confidence.</span></h1>
-        <p>We help enterprises use knowledge and AI to build further value, with <strong>Governance by Design</strong>.</p>
+        <h1 id="hero-title">Execu&shy;tion changes. <span>Under&shy;standing pre&shy;serves confi&shy;dence.</span></h1>
+        <p>We help enterprises reuse knowledge, improve business processes and apply AI with <strong>Governance by Design</strong>.</p>
         <div className={styles.actions}>
-          <Link className={styles.button} href="/contact">Discuss your requirement <span aria-hidden="true">↗</span></Link>
+          <Link className={styles.button} href="/contact">Discuss your business needs <span aria-hidden="true">↗</span></Link>
           <a href="#enterprise-challenge">Explore our approach <span aria-hidden="true">↓</span></a>
         </div>
       </section>
@@ -101,19 +101,19 @@ export default function HomePage() {
         <section id="enterprise-challenge" aria-labelledby="challenge-title">
           <p className={styles.eyebrow}>The enterprise reality</p>
           <h2 id="challenge-title">Records can survive while context fades.</h2>
-          <p>When AI informs a decision, which evidence applies? Who can act?</p>
+          <p>When people leave or systems change, can your teams still explain why decisions were made?</p>
         </section>
         <section id="business-value" aria-labelledby="value-title">
           <p className={styles.eyebrow}>Business value</p>
           <h2 id="value-title">Unlock further value from existing knowledge.</h2>
-          <p>Reusing relevant knowledge can reduce repeated work, support informed decisions and reveal new opportunities.</p>
+          <p>Reusing what your organization knows can reduce repeated work, support decisions and uncover new opportunities.</p>
           <Link href="/business-value">Explore the business value <span aria-hidden="true">→</span></Link>
         </section>
       </div>
 
       <section id="capabilities" aria-labelledby="capabilities-title">
         <p className={styles.eyebrow}>Our capabilities</p>
-        <h2 id="capabilities-title">Three capabilities for Enterprise Understanding.</h2>
+        <h2 id="capabilities-title">Three capa&shy;bilities for Enterprise Under&shy;standing.</h2>
         <ul className={styles.capabilities}>
           {capabilities.map(({ name, description, icon }) => (
             <li key={name}>
@@ -128,8 +128,8 @@ export default function HomePage() {
       <section className={styles.governance} id="governance" aria-labelledby="governance-title">
         <div>
           <p className={styles.eyebrow}>Our architectural approach</p>
-          <h2 id="governance-title">Governance by Design.</h2>
-          <p>Quality, control and accountability built into knowledge and AI architecture from the start.</p>
+          <h2 id="governance-title">Govern&shy;ance by Design.</h2>
+          <p>We build governance into everyday work, with clear responsibilities, decision authority and quality checks.</p>
         </div>
         <div>
           <ul className={styles.counts}>
@@ -137,14 +137,14 @@ export default function HomePage() {
             <li><strong>5</strong> Governance perspectives</li>
             <li><strong>9</strong> Internal technical standards</li>
           </ul>
-          <p>ShiftBy has adopted an initial AI governance baseline informed by the NIST AI Risk Management Framework and its Generative AI Profile. Further improvements remain outstanding.</p>
+          <p>Our initial AI governance baseline draws on the NIST AI Risk Management Framework and its Generative AI Profile. Further improvements remain outstanding.</p>
           <Link href="/governance">Explore Governance by Design <span aria-hidden="true">→</span></Link>
         </div>
       </section>
 
       <section id="services" aria-labelledby="services-title">
         <p className={styles.eyebrow}>Advisory services</p>
-        <h2 id="services-title">Architecture advisory for your business.</h2>
+        <h2 id="services-title">Archi&shy;tecture advisory for your business.</h2>
         <p>Engage us for one service or a combination.</p>
         <ul className={styles.services}>
           <li><h3>Enterprise Knowledge &amp; Context Architecture</h3><p>Make relevant knowledge easier to recover and reuse.</p></li>
@@ -158,37 +158,26 @@ export default function HomePage() {
         <div>
           <p className={styles.eyebrow}>In practice</p>
           <h2 id="inspiral-title">How ShiftBy uses Inspiral.</h2>
-          <p><strong>We use Inspiral to qualify knowledge from our own sources.</strong></p>
-          <p>We use an AI agent to investigate evidence and explore research questions. ContentStudio uses the same knowledge to develop and assess source-grounded articles.</p>
+          <p><strong>We built Inspiral to put our three capabilities and Governance by Design into practice.</strong></p>
+          <p>We explore our knowledge with AI. ContentStudio uses the same knowledge to draft and check articles. An editor decides what to publish.</p>
         </div>
         <PassageIllustration />
         <div className={styles.actions}>
-          <a href="https://inspiral.dev/" target="_blank" rel="noopener noreferrer">Explore Inspiral <span aria-hidden="true">↗</span></a>
-          <Link href="/insights/who-can-act-when-ai-goes-wrong">View published Article <span aria-hidden="true">→</span></Link>
-        </div>
-        <div className={styles.practiceMetrics} aria-label="ContentStudio workflow observations">
-          <div className={styles.practiceMetric}>
-            <strong>3m 14s</strong>
-            <p>Median time from workflow start to a review-ready Article</p>
-          </div>
-          <div className={styles.practiceMetric}>
-            <strong>73%</strong>
-            <p>Recorded AI token usage for assessment, grounding and correction</p>
-          </div>
-          <p className={styles.practiceMetricNote}>ContentStudio · 15–23 Dec 2026 · 22 review-ready Articles · 4.11 million recorded tokens</p>
+          <Link href="/ai-in-practice">AI in Practice <span aria-hidden="true">→</span></Link>
+          <Link href="/insights/who-can-act-when-ai-goes-wrong">Read a published Article <span aria-hidden="true">→</span></Link>
         </div>
       </section>
 
       <section id="engagement" className={styles.founder} aria-labelledby="engagement-title">
         <div>
           <p className={styles.eyebrow}>Founder-led advisory</p>
-          <h2 id="engagement-title">Talk with our founder.</h2>
+          <h2 id="engagement-title">Work directly with our founder.</h2>
           <p><strong>Ananda Krishna Marri</strong><br />Founder &amp; Principal Advisor, ShiftBy</p>
-          <p>More than 20 years in technology, including enterprise architecture and technology leadership.</p>
+          <p>Ananda brings more than 20 years of technology experience, including enterprise architecture, technology leadership and hands-on AI engineering.</p>
         </div>
         <div className={styles.actions}>
-          <Link className={styles.button} href="/contact">Start a conversation <span aria-hidden="true">→</span></Link>
-          <Link href="/about">Explore founder background <span aria-hidden="true">→</span></Link>
+          <Link className={styles.button} href="/contact">Talk with Ananda <span aria-hidden="true">→</span></Link>
+          <Link href="/about">About ShiftBy <span aria-hidden="true">→</span></Link>
         </div>
       </section>
     </div>

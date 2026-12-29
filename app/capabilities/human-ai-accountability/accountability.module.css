@@ -1,96 +1,145 @@
-.page.page {
+:global(#main-content):has(.page) { width: 100%; }
+.page {
+  background: white;
+  color: var(--color-ink);
+  line-height: 1.44;
   overflow-wrap: anywhere;
   container-type: inline-size;
 }
-
-.page h1, .page h2, .page a { text-wrap: balance; }
-.page h1 span { display: block; }
-.page strong { color: var(--ink); }
-
-.page .eyebrow { display: flex; align-items: center; }
-.eyebrow b { flex: none; max-width: 100%; font-weight: inherit; }
-.page .eyebrow span {
-  container-type: inline-size;
-  flex: 0 1 3.1rem;
-  margin: 0;
-  background: none;
-}
-
-@container (min-width: 3.1rem) {
-  .eyebrow span::after {
-    content: "";
-    display: block;
-    margin-left: .8rem;
-    height: 2px;
-    background: currentColor;
-  }
-}
-
-.caption {
-  margin-top: 1rem;
-  text-align: center;
-  color: var(--muted);
-  font-size: .9rem;
-  line-height: 1.45;
-}
-
-.roles {
+.page :is(h1,h2,h3,p,figure,ol,dl,dd) { margin: 0; }
+.page > section {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  min-height: min(900px, calc(100svh - 74px));
+  padding: 32px max(5%, (100% - 1160px) / 2);
+  border-bottom: 1px solid var(--color-line);
+}
+.page > section:nth-child(even) { background: #f3f6fd; }
+.page > section:first-child { background: linear-gradient(135deg,#eef0ff,white 55%); }
+.page :is(h1,h2) {
+  font-size: 1.94rem;
+  line-height: 1.08;
+  letter-spacing: -.037em;
   text-wrap: balance;
+  max-width: 32ch;
+}
+.page :is(em,dt,a,summary,.eyebrow,.meta b,.evidence h3,.cards span) {
+  color: var(--color-accent);
+  font-weight: 700;
+  font-style: normal;
+}
+.page :is(p,dd,.meta) { color: var(--color-ink-muted); }
+.page .cards > a { font-weight: 400; }
+.page a:hover { text-decoration: underline; }
+.page .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: .78rem;
+  margin-bottom: 14px;
+}
+.eyebrow { display: flex; align-items: center; gap: 12px; }
+.eyebrow span { height: 2px; background: currentColor; flex: 0 1 32px; }
+.page .lead,.page .note { margin-top: 16px; max-width: 65ch; }
+.page .note { padding-top: 14px; border-top: 1px solid var(--color-line); }
+.page .takeaway {
+  color: #116a59;
+  border-left: 3px solid #188974;
+  padding-left: 12px;
+  margin-top: 20px;
+  font-weight: 700;
+}
+.page .split { gap: 28px; align-items: center; }
+.roles,.compare,.actions,.cards,.evidence { display: grid; gap: 12px; }
+.roles {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 4px;
   text-align: center;
-  color: var(--muted);
-  line-height: 1.45;
-  align-items: start;
-  font-size: clamp(.875rem, 1.2vw, 1.1rem);
-  font-weight: 500;
+  font-size: .92rem;
+  font-weight: 700;
+  text-wrap: balance;
 }
-
-.roles > div { display: grid; align-items: center; gap: .75rem; min-width: 0; }
-.roles svg { background: linear-gradient(#7770d0, #7770d0) center / 100% 2px no-repeat; }
-.roles > div:first-child svg { background-position: right center; background-size: 50% 2px; }
-.roles > div:last-child svg { background-position: left center; background-size: 50% 2px; }
-
-.distinctions { color: var(--muted); line-height: 1.5; }
-.distinctions div {
-  display: grid;
-  gap: .35rem;
-  padding: 1rem 0;
-  border-top: 1px solid #dad6ef;
+.roles svg { width: 100%; display: block; }
+.page .compare,.cards,.evidence { margin-top: 20px; }
+.compare > div,.actions > div,.cards > * {
+  padding: 14px 16px;
+  background: white;
+  border: 1px solid #d0d6e3;
+  border-radius: 14px;
 }
-
-.distinctions dt { font-weight: 700; color: var(--accent); }
-.distinctions dd { margin: 0; }
-
-.page section a {
-  white-space: normal;
-  text-align: center;
-  min-width: 0;
-  max-width: 100%;
+.compare > div:last-child,.cards [aria-current] { background: #f8f7ff; border-color: #756dcf; }
+.page .compare dd { font-weight: 500; margin-top: 8px; color: var(--color-ink); }
+.rows div,.questions li { border-top: 1px solid var(--color-line); padding: 14px 0; }
+.rows div:last-child,.questions li:last-child { border-bottom: 1px solid var(--color-line); }
+.page .questions { padding-left: 2em; list-style: decimal-leading-zero; font-weight: 500; }
+.questions li::marker { color: var(--color-accent); font-weight: 700; }
+.page summary { padding: 12px 0; cursor: pointer; }
+.page .practice { padding: 16px max(5%, (100% - 1280px) / 2); }
+.page .practice > .note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; max-width: none; font-size: .9em; }
+.evidence h3 { font-size: 1.1em; }
+.evidence button { cursor: pointer; border: none; background: none; padding: 0; color: var(--color-accent); }
+.preview { display: block; text-align: left; width: 100%; }
+.preview:hover b { text-decoration: underline; }
+/* The two excerpts frame the original decision controls. Dialogs retain the full images. */
+.knowledge,.publication {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+  outline: 1px solid #d2d8e8;
+  margin: 8px 0;
 }
-
-@container (max-width: 18rem) {
-  .roles { grid-template-columns: 1fr; gap: .5rem; text-align: left; }
-  .roles > div { grid-template-columns: min(24%, 4rem) minmax(0, 1fr); gap: .5rem; }
-  .roles svg { background-image: none; }
+.preview img { position: absolute; height: auto; max-width: none; }
+.knowledge { aspect-ratio: 680/299; }
+.knowledge img { width: 204.41%; left: 0; top: -333.5%; }
+.publication { aspect-ratio: 1075/235; }
+.publication img { width: 288.56%; left: -184.56%; top: -557%; }
+.meta { display: flex; justify-content: space-between; gap: 4px 10px; font-size: .94em; flex-wrap: wrap; }
+.meta span { flex: 1 1 13em; }
+.meta b { white-space: nowrap; }
+.cards > * { display: grid; gap: 5px; font-size: .94em; }
+.cards h3 { font-size: 1.12em; color: var(--color-ink); }
+.cards span { align-self: end; }
+.service { justify-self: start; margin-top: 16px; }
+@container (max-width: 21rem) {
+  .page > section { padding-inline: 4%; }
+  .roles { grid-template-columns: 1fr; text-align: left; }
+  .roles > div { display: grid; grid-template-columns: 20% 1fr; align-items: center; gap: 10px; }
+  .eyebrow span { display: none; }
+  .cards > * { padding: 12px 9px; }
 }
-
-@container (min-width: 64rem) {
-  .page h1 { font-size: min(4.2cqw, 3.75rem); }
-  .page .distinctions div { grid-template-columns: 9rem 1fr; }
-  .page dl:not(.distinctions) div { grid-template-columns: 8rem 1fr; }
+@container (min-width: 35rem) {
+  .actions,.evidence { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
+  .publication { aspect-ratio: 1075/473; }
+  .publication img { top: -224%; }
 }
-
-@container (max-width: 64rem) {
-  .page section > div:has(> dl), .page dl div { grid-template-columns: 1fr; }
-  .page section:has(> a), .page section > div:has(h2), .page section:has(h1) {
-    grid-template-columns: 1fr;
-  }
-  .page section a { justify-self: start; }
+@container (min-width: 960px) {
+  .page > section { font-size: 1.25rem; padding-block: 48px; }
+  .page .split,.page .compare { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 48px; }
+  .page :is(h1,h2) { font-size: 3.35rem; }
+  .page .eyebrow { font-size: .9rem; }
+  .page .lead { font-size: 1.38rem; }
+  .roles { font-size: 1.15rem; gap: 16px; }
+  .compare > div,.actions > div,.cards > * { padding: 24px; }
+  .page .compare dd { font-size: 1.45rem; }
+  .rows div,.questions li { padding-block: 21px; }
+  .cards { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+  .cards > * { grid-template-rows: auto 1fr auto; gap: 14px; }
+  .evidence { gap: 44px; }
+  .page .compare,.cards,.evidence { margin-top: 32px; }
 }
-
-@container (max-width: 24rem) {
-  .page section { padding-inline: 4cqw; }
-  .page section a { padding-inline: .5rem; }
-  .page h2 { font-size: clamp(1.1rem, 6cqw, 1.5rem); }
+@container (min-width: 960px) and (max-width: 59.99rem) {
+  .page .split, .page .compare, .cards { grid-template-columns: 1fr; gap: 24px; }
+  .roles svg { max-height: 240px; }
+  .cards > * { grid-template-columns: 38% 1fr; grid-template-rows: auto auto; }
+  .cards span { grid-column: 2; }
+}
+@container (max-width: 11rem) {
+  /* Keep “capabilities” intact at 200% text without reducing the heading size. */
+  .page > section:last-child h2 { margin-inline: -6px; letter-spacing: -.055em; }
+  .page .questions { padding-left: 1.6em; }
+}
+@container (max-width: 34.99rem) {
+  .practice .lead, .practice .takeaway, .practice .evidence, .practice > .note { margin-top: 10px; }
+  .practice > .note { padding-top: 10px; }
 }

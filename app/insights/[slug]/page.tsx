@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { wrapHeading, wrapHeadingChildren } from "@/lib/heading-wrap";
 import { storedSlug, insightHref } from "@/lib/insight-slugs";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -205,7 +206,7 @@ export default async function ResourceArticlePage({ params }: PageProps) {
             <span className={styles.metaItem}>{article.readingTime}</span>
           </div>
 
-          <h1 className={styles.title} tabIndex={-1}>{article.title}</h1>
+          <h1 className={styles.title} tabIndex={-1}>{wrapHeading(article.title)}</h1>
           {article.subtitle ? <p className={styles.subtitle}>{article.subtitle}</p> : null}
 
           <div className={styles.authorRow}>
@@ -230,7 +231,13 @@ export default async function ResourceArticlePage({ params }: PageProps) {
 
             {/* Article Body */}
             <div className={styles.articleBody} data-testid="article-body">
-              <ReactMarkdown remarkPlugins={[remarkGfm]}>{article.markdown.replace(/^## Executive Takeaways\s*\n[\s\S]*?(?=\n## |$)/, "").trim()}</ReactMarkdown>
+              <ReactMarkdown remarkPlugins={[remarkGfm]} components={{
+                h1: ({ children }) => <h1>{wrapHeadingChildren(children)}</h1>,
+                h2: ({ children }) => <h2>{wrapHeadingChildren(children)}</h2>,
+                h3: ({ children }) => <h3>{wrapHeadingChildren(children)}</h3>,
+                strong: ({ children }) => <strong>{wrapHeadingChildren(children)}</strong>,
+                table: ({ children }) => <div className={styles.tableFrame}><p className={styles.tableHint}>Scroll to read all columns →</p><div className={styles.tableScroll} role="region" aria-label="Article table — scroll horizontally to read all columns" tabIndex={0}><table>{children}</table></div></div>,
+              }}>{article.markdown.replace(/^## Executive Takeaways\s*\n[\s\S]*?(?=\n## |$)/, "").trim()}</ReactMarkdown>
             </div>
             {publicLineage ? <ArticleSourceEnd /> : null}
           </div>

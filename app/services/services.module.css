@@ -1,3 +1,7 @@
+:global(html):has(.page) {
+  scroll-padding-top: var(--site-header-height, 5rem);
+}
+
 .page {
   container-type: inline-size;
   overflow-wrap: anywhere;
@@ -66,7 +70,7 @@
 
 .hero h1 {
   margin-top: 1rem;
-  font-size: clamp(2.7rem, 4.5vw, 4.3rem);
+  font-size: clamp(2.7rem, 4.5vw * var(--text-scale), 4.3rem);
 }
 
 .hero h1 span {
@@ -78,13 +82,13 @@
   max-width: 38rem;
   margin-top: 1.5rem;
   color: var(--muted);
-  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  font-size: clamp(1.05rem, 1.5vw * var(--text-scale), 1.3rem);
   line-height: 1.5;
 }
 
 .serviceNav h2 {
   margin-bottom: 1rem;
-  font-size: clamp(1.5rem, 2.2vw, 2rem);
+  font-size: clamp(1.5rem, 2.2vw * var(--text-scale), 2rem);
 }
 
 .serviceNav a {
@@ -117,6 +121,10 @@
 }
 
 .service {
+  --section-inset: clamp(4rem, 6vw, 6rem);
+  /* Land the service question directly below the sticky header. */
+  --anchor-offset: calc(16px - var(--section-inset));
+  scroll-margin-top: var(--anchor-offset);
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
@@ -125,7 +133,7 @@
     "link evidence";
   grid-template-rows: auto 1fr;
   column-gap: clamp(2.5rem, 6vw, 6rem);
-  padding: clamp(4rem, 6vw, 6rem) 0;
+  padding: var(--section-inset) 0;
   border-bottom: 1px solid var(--line);
 }
 
@@ -136,14 +144,14 @@
 .serviceCopy h2 {
   max-width: 37rem;
   margin-top: 1rem;
-  font-size: clamp(2rem, 3.4vw, 3.45rem);
+  font-size: clamp(2rem, 3.4vw * var(--text-scale), 3.45rem);
 }
 
 .summary {
   max-width: 35rem;
   margin-top: 1.35rem !important;
   color: var(--muted);
-  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-size: clamp(1.05rem, 1.4vw * var(--text-scale), 1.25rem);
   line-height: 1.55;
 }
 
@@ -236,7 +244,7 @@
 
 .output h3,
 .responsibilities h3 {
-  font-size: clamp(1.35rem, 2vw, 2rem);
+  font-size: clamp(1.35rem, 2vw * var(--text-scale), 2rem);
 }
 
 .output p {
@@ -247,6 +255,7 @@
 }
 
 .legacyAnchor {
+  scroll-margin-top: var(--anchor-offset);
   position: absolute;
   top: 0;
   left: 0;
@@ -301,7 +310,7 @@
 
 .contactBand h2 {
   margin-top: 0.9rem;
-  font-size: clamp(2rem, 3.5vw, 3.1rem);
+  font-size: clamp(2rem, 3.5vw * var(--text-scale), 3.1rem);
 }
 
 .contactBand p:last-child {
@@ -310,6 +319,20 @@
   color: var(--muted);
   font-size: 1.08rem;
   line-height: 1.5;
+}
+
+.contactActions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  max-width: 100%;
+  flex: none;
+}
+
+.contactActions .textLink {
+  margin-top: 0;
+  max-width: 100%;
 }
 
 .contactLink {
@@ -388,22 +411,13 @@
     padding-block: 3rem;
   }
 
-  .hero h1 {
-    font-size: clamp(2.35rem, 10vw, 3.1rem);
-  }
-
   .service {
+    --section-inset: 2rem;
     row-gap: 1rem;
-    padding-block: 2rem;
-  }
-
-  .serviceCopy h2 {
-    font-size: clamp(2rem, 9vw, 2.65rem);
   }
 
   .example {
     padding: 1.25rem;
-    font-size: 1rem;
   }
 
   .branch {
@@ -452,14 +466,54 @@
   }
 }
 
-@container (max-width: 16rem) {
+@container (max-width: 516px) {
+
+  .hero h1 {
+    font-size: clamp(2.35rem, 10vw * var(--text-scale), 3.1rem);
+  }
+
+  .serviceCopy h2 {
+    font-size: clamp(2rem, 9vw * var(--text-scale), 2.65rem);
+  }
+
+  .example {
+    font-size: 1rem;
+  }
+}
+
+/* Keep the longest service name intact as text doubles on narrow screens. */
+@media (max-width: 460px) {
   .hero h1,
   .serviceCopy h2,
   .contactBand h2 {
-    hyphens: auto;
+    font-size: 2.1rem;
+    text-wrap: balance;
   }
+}
+
+@media (max-width: 424px) {
+  .hero h1, .serviceCopy h2, .contactBand h2 { font-size: 1.85rem; }
+}
+
+@media (max-width: 370px) {
+  .hero h1, .serviceCopy h2, .contactBand h2 { font-size: 1.625rem; }
+}
+
+@media (max-width: 340px) {
+  .hero h1, .serviceCopy h2, .contactBand h2 { font-size: 1.5rem; }
+}
+
+@container (max-width: 16rem) {
 
   .eyebrow::after {
+    display: none;
+  }
+
+  .serviceNav a, .textLink {
+    display: block;
+  }
+
+  .serviceNav a span, .textLink span {
     display: none;
   }
 
@@ -468,3 +522,12 @@
     padding-inline: 0.5rem;
   }
 }
+
+@container (max-width: 256px) {
+
+  .serviceNav a, .textLink {
+    font-size: 1rem;
+  }
+}
+
+.serviceNav a { overflow-wrap: normal; hyphens: auto; }

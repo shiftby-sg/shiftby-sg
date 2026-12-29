@@ -17,7 +17,7 @@
   stroke-linecap: round;
 }
 .inputs, .outputs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.inputs { font-size: clamp(.84rem, 3.95cqi, 1.07rem); font-weight: 600; }
+.inputs { font-size: 1.07rem; font-weight: 600; }
 .inputs svg { width: clamp(3.1rem, 14cqi, 4.5rem); }
 .inputs > :first-child svg, .outputs > :first-child svg { color: var(--green); }
 .inputs > :nth-child(2) svg, .outputs > :last-child svg { color: var(--purple); }
@@ -36,7 +36,7 @@
   background: radial-gradient(ellipse, #edebff 0%, #fafaff 65%, white);
 }
 .orbit svg { width: 32%; margin-bottom: .15rem; }
-.orbit strong { font-size: clamp(1.45rem, 6cqi, 2rem); letter-spacing: -.03em; }
+.orbit strong { font-size: 2rem; letter-spacing: -.03em; white-space: nowrap; }
 .orbit span {
   position: absolute;
   bottom: 0;
@@ -44,12 +44,12 @@
   background: white;
   padding: 0 .5rem;
   color: var(--purple);
-  font-size: clamp(.9rem, 4.3cqi, 1.15rem);
+  font-size: 1.15rem;
   font-weight: 700;
 }
 .outputs {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  font-size: clamp(.9rem, 4cqi, 1.05rem);
+  font-size: 1.05rem;
   color: var(--color-ink-muted);
   text-wrap: balance;
 }
@@ -57,16 +57,22 @@
 .outputs svg { width: min(48%, 6rem); }
 .outputs strong { display: block; margin: 0 0 .3rem; color: #121720; font-size: 1.07em; }
 @container (max-width: 20rem) {
-  .inputs { grid-template-columns: 36% 28% 36%; font-size: clamp(.72rem, 4.4cqi, .82rem); }
+  .inputs { grid-template-columns: 36% 28% 36%; }
+}
+@media (max-width: 380px) {
+  .inputs { font-size: .82rem; }
   .outputs { font-size: .84rem; }
 }
 @container (max-width: 15rem) {
-  .inputs, .outputs { grid-template-columns: 1fr; gap: 1rem; font-size: 1rem; }
+  .inputs, .outputs { grid-template-columns: 1fr; gap: 1rem; }
   .inputs > div { display: flex; flex-direction: column; align-items: center; gap: .35rem; }
   .inputs svg { width: 2rem; margin: 0; }
   .inputs br { display: none; }
   .diagram .flow { display: none; }
   .core { padding: .5rem 0; }
-  .orbit { width: 100%; border-radius: 2rem; padding: .75rem .25rem; }
-  .orbit span { position: static; transform: none; background: transparent; }
+  .orbit { width: 100%; border-radius: 2rem; padding: .75rem 0; }
+  .orbit span { position: static; transform: none; background: transparent; padding-inline: 0; overflow-wrap: normal; hyphens: auto; }
+}
+@media (max-width: 280px) {
+  .inputs, .outputs { font-size: 1rem; }
 }

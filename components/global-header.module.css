@@ -256,10 +256,15 @@
 
 .header[data-compact="true"] {
   .inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1rem;
     padding-block: .6rem;
   }
 
-  .actions { margin-left: auto; }
+  .brand { min-width: 0; }
+  .actions { margin-left: auto; width: max-content; max-width: calc(100% - 60px); }
+  .ctaButton { width: 100%; min-height: 44px; white-space: normal; text-align: center; }
 
 
   .nav {
@@ -271,6 +276,7 @@
 
   .menuToggle {
     display: flex;
+    flex-shrink: 0;
   }
 
   .mobileDrawer {
@@ -299,7 +305,8 @@
     border-bottom: 1px solid color-mix(in oklch, var(--color-line) 60%, transparent);
   }
 
-  .mobileNavLinkActive {
+  .mobileNavLinkActive,
+  .mobileCapabilityGroup a[aria-current="page"] {
     color: var(--color-accent);
     font-weight: 600;
   }
@@ -322,7 +329,7 @@
 
 @container (max-width: 23rem) {
   .inner {
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: 8px;
     padding: 0.375rem 12px;
   }
@@ -333,13 +340,21 @@
     font-size: 1rem;
   }
 
-  .actions {
-    position: absolute;
-    right: 100%;
-    visibility: hidden;
-  }
-
   .menuToggle {
     flex: none;
   }
+}
+
+/* Preserve a single row when enlarged text leaves too little room for the wordmark. */
+@container (max-width: 16rem) {
+  .header[data-compact="true"] .inner {
+    gap: 8px;
+    padding: 8px 12px;
+  }
+  .brand > span:last-child { display: none; }
+  .brand, .menuToggle { width: 44px; height: 44px; min-height: 44px; justify-content: center; }
+  .menuToggle { padding: 8px; }
+  .menuIcon { width: 20px; height: 14px; }
+  .header[data-compact="true"] .actions { max-width: calc(100% - 104px); }
+  .header[data-compact="true"] .ctaButton { padding: 6px 10px; }
 }

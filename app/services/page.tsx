@@ -20,7 +20,7 @@ const services = [
     title: "Enterprise Knowledge & Context Architecture",
     summary: "We help enterprises design how people and AI find, understand and reuse knowledge across systems while preserving its meaning, evidence and conditions.",
     example: "An AI assistant retrieves two versions of a policy. Which version applies to this request, under what conditions and based on what evidence?",
-    output: "A knowledge architecture and source map defining how relevant knowledge is connected, qualified, retrieved and kept current for its intended use.",
+    output: "A knowledge architecture and source map showing where information comes from, when it applies and how to keep it current.",
     link: "/capabilities/organizational-memory",
     linkLabel: "Explore Organizational Memory",
     branching: false,
@@ -33,7 +33,7 @@ const services = [
     title: "AI & Agentic Solution Architecture",
     summary: "We design how AI agents, business rules, systems and people work together to help keep AI work aligned with its intended purpose and assigned responsibilities.",
     example: "Has the applicable policy been confirmed?",
-    output: "A solution architecture and workflow design defining agent responsibilities, system integrations, permitted actions, quality checks and human intervention.",
+    output: "A solution design showing how systems connect, what agents may do, which checks apply and when people step in.",
     link: "/capabilities/bounded-ai",
     linkLabel: "Explore Bounded AI",
     branching: true,
@@ -52,7 +52,7 @@ const services = [
     title: "AI Governance & Quality Architecture",
     summary: "We help enterprises design quality checks, operational controls and human oversight so AI recommendations can be assessed, challenged and acted on by authorized people.",
     example: "An AI agent recommends granting an exception. Who can approve it, what evidence must they examine, and when should they intervene?",
-    output: "A governance and evaluation plan defining decision rights, quality criteria, evidence requirements, intervention and escalation procedures.",
+    output: "A governance and evaluation plan covering decision rights, quality checks, required evidence and when to intervene or escalate.",
     link: "/capabilities/human-ai-accountability",
     linkLabel: "Explore Human–AI Accountability",
     branching: false,
@@ -73,7 +73,7 @@ function ServiceExample({ service }: { service: Service }) {
         <div className={styles.branch} aria-label="Possible workflow outcomes">
           <div>
             <strong>Yes</strong>
-            <span>AI drafts a recommendation for review.</span>
+            <span>AI drafts a proposal for review.</span>
           </div>
           <div>
             <strong>Unclear</strong>
@@ -124,8 +124,8 @@ export default function ServicesPage() {
             Enterprise knowledge and AI <span>architecture advisory</span>
           </h1>
           <p>
-            We review existing designs and help shape new ones. Start with the
-            question your team needs to answer.
+            We review existing designs and help shape new ones.{" "}
+            <Link href="/governance">Governance by Design</Link> informs all three services.
           </p>
         </div>
         <nav aria-label="Choose a service" className={styles.serviceNav}>
@@ -201,9 +201,14 @@ export default function ServicesPage() {
               requirement is enough to start.
             </p>
           </div>
-          <Link className={styles.contactLink} href="/contact">
-            Discuss your requirement <span aria-hidden="true">→</span>
-          </Link>
+          <div className={styles.contactActions}>
+            <Link className={styles.contactLink} href="/contact">
+              Discuss your requirement <span aria-hidden="true">→</span>
+            </Link>
+            <Link className={styles.textLink} href="/business-value">
+              Explore Business Value <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </section>
       </div>
     </div>
