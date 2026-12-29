@@ -40,8 +40,8 @@ test("a large catalogue is sliced into bounded, linked pages", () => {
     assert.equal(parseResourcePage(invalid, 84), null);
   }
   assert.equal(parseResourcePage(undefined, 84), 1);
-  assert.equal(resourcesHref({ category: "explainer", topic: "TYPE-017:temporal-context" }, 2), "/resources?category=explainer&topic=TYPE-017%3Atemporal-context&page=2");
-  assert.equal(resourcesHref({}, 1), "/resources");
+  assert.equal(resourcesHref({ category: "explainer", topic: "TYPE-017:temporal-context" }, 2), "/insights?category=explainer&topic=TYPE-017%3Atemporal-context&page=2");
+  assert.equal(resourcesHref({}, 1), "/insights");
 });
 
 test("the generated listing index omits bodies and validates source Markdown", (t) => {

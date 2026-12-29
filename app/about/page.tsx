@@ -1,215 +1,40 @@
+import { Enlarge } from "./enlarge";
+import { governanceWheelAlt } from "@/content/governance-wheel";
+import Image from "next/image";
+import type { StaticImageData } from "next/image";
 import Link from "next/link";
 import { pageMetadataEntries } from "@/content/discoverability";
 import { getPageMetadata } from "@/lib/metadata";
-
 import styles from "./about.module.css";
+import meaningImage from "../how-shiftby-uses-openai/screens/meaning.png";
+import contextImage from "../how-shiftby-uses-openai/screens/context.jpg";
 
 export const metadata = getPageMetadata(pageMetadataEntries.about);
 
-export default function AboutPage() {
+function CapabilityIcon({ type }: { type: "memory" | "bounded" | "accountability" }) {
   return (
-    <div className={styles.page}>
-      {/* 1. Observation Hero */}
-      <section className={styles.section} aria-labelledby="observation-title">
-        <div className={styles.proseStack}>
-          <span className={styles.kicker}>About ShiftBy</span>
-          <h1 id="observation-title">The perspective begins with an observation.</h1>
-          <p className={styles.lead}>
-            Organizations constantly change. Strategies evolve. Leadership rotates.
-            Systems are decommissioned and replaced. Operating models restructure.
-            AI accelerates execution across autonomous workflows.
-          </p>
-          <p>
-            Yet confidence does not come from preserving execution.
-            Confidence comes from preserving understanding.
-          </p>
-          <div className={styles.observationBox} aria-label="Core doctrine contrast">
-            <p>Organizations preserve artifacts.</p>
-            <p>Understanding is harder to preserve.</p>
-          </div>
-          <p>
-            Understanding is not merely information. Enterprises already possess immense
-            quantities of information: repositories, tickets, logs, design documents,
-            and data warehouses.
-          </p>
-          <p>
-            Understanding is the context that connects decisions, assumptions,
-            evidence, boundaries, accountability, and outcomes. Information records
-            what happened. Understanding explains why it mattered, what constraints
-            governed it, and who holds legitimate authority over it.
-          </p>
-        </div>
-      </section>
-
-      {/* 2. Founder Credential & Observation Origin */}
-      <section className={styles.quietBand} aria-labelledby="origin-title">
-        <div className={styles.section}>
-          <div className={styles.proseStack}>
-            <span className={styles.kicker}>Practice Origin &amp; Scale</span>
-            <h2 id="origin-title">A pattern observed across decades of enterprise scale.</h2>
-            <p>
-              The observation did not emerge in the abstract. It arose from direct,
-              cross-disciplinary leadership spanning enterprise architecture,
-              cybersecurity investigations, operational resilience, and complex
-              transformations across Fortune-scale technology, healthcare, and
-              consumer enterprises in APAC.
-            </p>
-          </div>
-
-          <aside className={styles.founderCard} aria-label="Founder credentials and framing">
-            <div className={styles.founderHeader}>
-              <p className={styles.founderName}>Ananda Krishna Marri</p>
-              <p className={styles.founderRole}>Founder &amp; Principal Advisor, ShiftBy</p>
-              <span className={styles.founderBadge}>
-                IAPP Certified AI Governance Professional (AIGP)
-              </span>
-            </div>
-            <div className={styles.proseStack}>
-              <p>
-                &ldquo;Across global enterprise landscapes, technologies cycled, operating models
-                restructured, and regulatory pressures intensified. Yet the same core questions
-                consistently recurred:
-              </p>
-              <p style={{ fontStyle: "italic", color: "var(--about-fg)" }}>
-                What was decided? What evidence supported it? What unstated assumptions
-                shaped it? Who understood the operating context? How does accountability carry
-                forward when the team turns over or the agent executes autonomously?
-              </p>
-              <p>
-                The consistency of this pattern across decades made it clear: organizations
-                do not suffer from a deficit of documentation. They suffer from systemic
-                context decay.&rdquo;
-              </p>
-            </div>
-          </aside>
-
-          <div className={styles.contrastTrio} aria-label="The decay pattern">
-            <div className={styles.contrastItem}>
-              <span>Storage</span>
-              <p>Data remained available in databases.</p>
-            </div>
-            <div className={styles.contrastItem}>
-              <span>Visibility</span>
-              <p>Artifacts remained indexed in search.</p>
-            </div>
-            <div className={styles.contrastItem}>
-              <span>Decay</span>
-              <p>Understanding became harder to recover.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. AI and Drift Amplification */}
-      <section className={styles.section} aria-labelledby="ai-amplification-title">
-        <div className={styles.proseStack}>
-          <span className={styles.kicker}>The Catalyst: Autonomous AI</span>
-          <h2 id="ai-amplification-title">AI did not create the challenge. AI makes it urgent.</h2>
-          <p className={styles.lead}>
-            When humans execute tasks slowly, tacit context and verbal alignment
-            often mask structural gaps in organizational understanding.
-          </p>
-          <p>
-            When autonomous agents, multi-model pipelines, and RAG architectures are introduced,
-            they execute at speeds that rapidly outrun informal human alignment. An agent
-            given unbounded discretion will generate plausible, cited answers that slowly
-            drift from institutional policy. A workflow spanning multiple models will lose
-            provenance across hops.
-          </p>
-          <p>
-            AI accelerates execution. Without explicit boundaries and structured memory,
-            it accelerates drift just as efficiently.
-          </p>
-        </div>
-      </section>
-
-      {/* 4. The Three Capabilities & Governing Outcome */}
-      <section className={styles.quietBand} aria-labelledby="capabilities-title">
-        <div className={styles.section}>
-          <div className={styles.proseStack}>
-            <span className={styles.kicker}>Codified Methodology</span>
-            <h2 id="capabilities-title">How ShiftBy addresses the challenge.</h2>
-            <p>
-              ShiftBy establishes three interlocking capabilities designed to ensure that
-              understanding survives technological and organizational change:
-            </p>
-          </div>
-
-          <div className={styles.capabilitiesGrid} aria-label="ShiftBy Three Capabilities">
-            <article className={styles.capabilityCard}>
-              <span className={styles.kicker}>Capability 01</span>
-              <h3>Organizational Memory</h3>
-              <p>
-                Preserves context, rationale, and provenance beyond individual tenure.
-                Ensures that institutional learning remains accessible, queryable, and
-                verifiable over time.
-              </p>
-              <Link className={styles.cardLink} href="/capabilities/organizational-memory">
-                Explore Organizational Memory &rarr;
-              </Link>
-            </article>
-
-            <article className={styles.capabilityCard}>
-              <span className={styles.kicker}>Capability 02</span>
-              <h3>Bounded AI</h3>
-              <p>
-                Constrains reasoning and execution drift across tasks, agents, and pipelines
-                by enforcing explicit operational boundaries, verified retrieval, and resource caps.
-              </p>
-              <Link className={styles.cardLink} href="/capabilities/bounded-ai">
-                Explore Bounded AI &rarr;
-              </Link>
-            </article>
-
-            <article className={styles.capabilityCard}>
-              <span className={styles.kicker}>Capability 03</span>
-              <h3>Human–AI Accountability</h3>
-              <p>
-                Ensures legitimate authority and non-transferable answerability across
-                autonomous systems. Defines explicit human ownership boundaries that cannot
-                be delegated.
-              </p>
-              <Link className={styles.cardLink} href="/capabilities/human-ai-accountability">
-                Explore Human–AI Accountability &rarr;
-              </Link>
-            </article>
-          </div>
-
-          <div className={styles.investigationsNote}>
-            <span className={styles.kicker}>Research Investigations</span>
-            <h3>From Explorations to Codified Methodology</h3>
-            <p>
-              Our internal investigative prototypes—formerly known as <em>UnifyPlane</em> (execution traceability),
-              <em>CanonLens</em> (semantic boundary enforcement), and <em>Inspiral</em> (observation-to-knowledge synthesis)—have
-              been reframed as ongoing research investigations into context drift and boundary architecture.
-            </p>
-            <Link className={styles.cardLink} href="/resources/investigations-in-context-drift">
-              Read the Research Brief on Context Drift Investigations &rarr;
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Conversion CTA */}
-      <section className={styles.ctaBand} aria-labelledby="about-cta-title">
-        <div className={styles.ctaInner}>
-          <span className={styles.kicker}>Next Step</span>
-          <h2 id="about-cta-title">Start with the question that matters most.</h2>
-          <p style={{ maxWidth: "700px" }}>
-            If your organization is navigating AI adoption, agentic workflow scaling,
-            or enterprise knowledge decay, the most effective next step is a direct conversation
-            with our advisory team.
-          </p>
-          <div className={styles.ctaActions}>
-            <Link className={styles.primaryButton} href="/contact">
-              Start a Conversation &rarr;
-            </Link>
-            <Link className={styles.secondaryButton} href="/services">
-              Explore Our Service Catalog
-            </Link>
-          </div>
-        </div>
-      </section>
-    </div>
+    <svg className={styles.capabilityIcon} viewBox="0 0 48 48" aria-hidden="true">
+      {type === "memory" && <path d="M4 14 24 4l20 10-20 10Zm0 10 20 10 20-10M4 34l20 10 20-10" />}
+      {type === "bounded" && <><rect x="11" y="11" width="26" height="26" rx="4" /><path d="M17 4v7m7-7v7m7-7v7M17 37v7m7-7v7m7-7v7M4 17h7m-7 7h7m-7 7h7M37 17h7m-7 7h7m-7 7h7" /></>}
+      {type === "accountability" && <><circle cx="17" cy="16" r="7" /><circle cx="33" cy="16" r="7" /><path d="M4 42a13 13 0 0 1 26 0m-4-11a12 12 0 0 1 18 11" /></>}
+    </svg>
   );
+}
+function CapabilityRow({ type, children }: { type: "memory" | "bounded" | "accountability"; children: React.ReactNode }) {
+  return <div className={styles.capabilityRow}><CapabilityIcon type={type} /><strong>{children}</strong></div>;
+}
+function Evidence({ src, alt, label, children }: { src: string | StaticImageData; alt: string; label: string; children: React.ReactNode }) {
+  return <figure className={styles.evidence}><div className={styles.evidenceLabel}><strong>{label}</strong><Enlarge title={label} src={typeof src === "string" ? src : src.src} alt={alt} /></div><div className={styles.evidenceFrame}><Image src={src} alt={alt} width={880} height={600} unoptimized /></div><figcaption>{children}</figcaption></figure>;
+}
+export default function AboutPage() {
+  return <div className={styles.page}><div id="about-content">
+    <section className={`${styles.panel} ${styles.hero}`} aria-labelledby="about-title"><div className={styles.heroCopy}><p className={styles.kicker}>About ShiftBy</p><h1 id="about-title">One founder. A practice focused on <em>enterprise knowledge and AI.</em></h1><p>At ShiftBy, I advise organizations on AI architecture, what work to delegate and who remains accountable.</p></div><div className={styles.profile}><h2>Ananda Krishna <em>Marri</em></h2><p className={styles.role}>Founder &amp; Principal Advisor, ShiftBy</p><a href="https://www.linkedin.com/in/anandakrishnam/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div></section>
+    <section className={styles.panel} aria-labelledby="experience-title"><div className={styles.copyBlock}><p className={styles.kicker}>Enterprise experience</p><h2 id="experience-title">The experience behind <em>ShiftBy</em></h2><p>I led technology initiatives across Asia Pacific in supply chain and R&amp;D.</p></div><div className={styles.experiencePanel}><div><strong>Enterprise data</strong><span>Modernizing data and analytics platforms</span></div><div><strong>Research and development</strong><span>Using semantic search and graph databases</span></div><div><strong>Cybersecurity</strong><span>Managing risks across IT and operational technology</span></div></div></section>
+    <section className={styles.panel} aria-labelledby="starting-title"><div className={styles.copyBlock}><p className={styles.kicker}>Starting ShiftBy</p><h2 id="starting-title">Building a business with <em>limited resources</em></h2><p>I started ShiftBy on a limited budget. I wanted to build on earlier research. AI helped me develop ideas and build software.</p></div><div className={styles.roles}><h3>Roles I took on</h3><div className={styles.roleGrid}><div><strong>Owner</strong><span>Run ShiftBy</span></div><div><strong>Architect</strong><span>Design AI and data systems</span></div><div><strong>Developer</strong><span>Build the software</span></div><div><strong>Reviewer</strong><span>Decide what to publish</span></div></div></div></section>
+    <section className={styles.panel} aria-labelledby="capabilities-title"><div className={styles.copyBlock}><p className={styles.kicker}>Developing the capabilities</p><h2 id="capabilities-title">The three capabilities I developed at <em>ShiftBy.</em></h2><p>I designed them to help teams preserve knowledge, set limits on AI and keep responsibility clear.</p><Link href="/capabilities">Explore our capabilities →</Link><Link href="/doctrine">Explore the Governing Doctrine →</Link></div><div className={styles.capabilityList}><CapabilityRow type="memory">Organizational Memory</CapabilityRow><CapabilityRow type="bounded">Bounded AI</CapabilityRow><CapabilityRow type="accountability">Human–AI Accountability</CapabilityRow></div></section>
+    <section className={`${styles.panel} ${styles.governance}`} aria-labelledby="governance-title"><div className={styles.copyBlock}><p className={styles.kicker}>Developing Governance by Design</p><h2 id="governance-title">Building governance into <em>everyday work</em></h2><p>I developed Governance by Design so people could set limits and review decisions as they work. ShiftBy used NIST-informed guidance for an initial assessment of its own AI risks and controls.</p><Link href="/governance">Explore Governance by Design →</Link></div><div className={styles.wheel}><Image src="/governance/people-wheel.svg" alt={governanceWheelAlt} width={520} height={520} unoptimized /><Enlarge title="Governance by Design" src="/governance/people-wheel.svg" alt={governanceWheelAlt} /></div></section>
+    <section className={`${styles.panel} ${styles.software}`} aria-labelledby="software-title"><div className={styles.copyBlock}><p className={styles.kicker}>Building the software</p><h2 id="software-title">From ideas to <em>working software</em></h2><p>With AI assistance, I built Inspiral and ContentStudio to put these ideas into practice. Inspiral also serves as ShiftBy’s non-commercial reference architecture.</p></div><div className={styles.evidencePair}><Evidence src={meaningImage} alt="Inspiral links a source to passages" label="Inspiral links sources to passages">I can trace a passage back to the Bounded AI source.</Evidence><Evidence src={contextImage} alt="ContentStudio evidence panel showing the source for a draft" label="ContentStudio shows the source">The evidence panel identifies ShiftBy.sg as the source for this draft.</Evidence></div></section>
+    <section className={`${styles.panel} ${styles.research}`} aria-labelledby="research-title"><div className={styles.copyBlock}><p className={styles.kicker}>Research and publishing at ShiftBy</p><h2 id="research-title">How I use <em>what I built</em></h2><p>I use ChatGPT to explore my research and inspect sources. ContentStudio prepares drafts for ShiftBy.sg. I review the article and decide whether to publish.</p></div><div className={styles.evidencePair}><Evidence src="/organizational-memory/qualified-path.png" alt="A qualified path answer with a View passages control" label="Explore my research">I can select “View passages” to check the sources behind the answer.</Evidence><Evidence src="/governance/publish-approval.png" alt="Article ready for human approval before publishing" label="Review before publishing">The article is awaiting human approval. I decide whether to publish.</Evidence></div><div className={styles.inlineLinks}><Link href="/ai-in-practice">AI in Practice →</Link><a href="/business-value#publishing-evidence">Publishing evidence →</a></div></section>
+    <section className={`${styles.panel} ${styles.closing}`} aria-labelledby="closing-title"><div><p className={styles.kicker}>Work with ShiftBy</p><h2 id="closing-title">Work directly with <em>the founder</em></h2><p>Bring one decision about AI. I’ll draw on my enterprise experience and hands-on engineering work to help you assess it.</p></div><div className={styles.actions}><Link className={styles.primary} href="/contact">Talk with Ananda →</Link><Link href="/services">Explore our services →</Link></div></section>
+</div></div>;
 }

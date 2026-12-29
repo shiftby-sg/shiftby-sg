@@ -1,0 +1,222 @@
+.page {
+  background: var(--color-surface-strong, white);
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+.page section {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+  padding: clamp(2rem, 7vw, 7rem) max(5.5vw, (100% - 76rem) / 2);
+}
+.page section + section { border-top: 1px solid var(--color-line); }
+.page section > *, .path li > * { min-width: 0; }
+.page h1, .page h2, .page h3, .page p, .example { margin: 0; }
+.page h1, .page h2 {
+  line-height: 1.08;
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  hyphens: auto;
+}
+.page h1 { font-size: clamp(2rem, 1.75rem + 3vw * var(--text-scale), 4.25rem); max-width: 23ch; }
+.page h2 { font-size: clamp(2rem, 1.45rem + 2.6vw * var(--text-scale), 3.8rem); }
+.page h3 { font-size: 1.1rem; line-height: 1.25; }
+.page p { line-height: 1.48; color: var(--color-ink-muted); }
+.page .eyebrow, .example figcaption {
+  color: var(--color-accent);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.page .eyebrow { margin-bottom: .8rem; }
+.page h1 + p, .page h2 + p {
+  margin-top: 1rem;
+  max-width: 58ch;
+  font-size: clamp(1rem, 1.4vw * var(--text-scale), 1.22rem);
+}
+.page h1 + p { font-size: clamp(1.1rem, 1.6vw * var(--text-scale), 1.4rem); }
+.path { list-style: none; margin: 0; padding: 0; }
+.uses .path li > div { align-self: center; }
+.path li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 14px;
+}
+.path li + li { margin-top: 1.25rem; }
+.path li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 42px;
+  bottom: -1.25rem;
+  border-left: 2px solid #c7c8ec;
+}
+.path svg {
+  width: 42px;
+  height: 42px;
+  padding: 9px;
+  border-radius: 50%;
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+.path li:last-child svg { background: #e3f4ef; color: #186953; }
+.path p { margin-top: .3rem; }
+.example { background: #f6f7fc; padding: clamp(12px, 2vw, 28px); border-radius: var(--radius-md); }
+.example figcaption { margin-bottom: 1.25rem; }
+.example svg { background: white; }
+.links { display: grid; }
+.links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding-block: .9rem;
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+.links a::after { content: "→"; }
+.links a:hover { text-decoration: underline; }
+.links a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+@container (min-width: 48rem) {
+  .page section { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6vw; }
+}
+@container (max-width: 19rem) {
+  .page section { gap: .8rem; padding-block: 1.1rem; }
+  .path li + li { margin-top: .8rem; }
+  .path li:not(:last-child)::before { bottom: -.8rem; }
+  .path li { gap: 8px; }
+  .path p { line-height: 1.35; }
+}
+@container (max-width: 17rem) {
+  .path li { display: block; }
+  .path li::before { display: none; }
+}
+@media (max-width: 308px) {
+  .page h1, .page h2 { font-size: 1.4rem; }
+}
+.page section:last-child { padding-block: clamp(2rem, 4vw, 4rem); }
+.page em { color: var(--color-accent); font-style: normal; }
+.page .eyebrow::after {
+  content: "";
+  display: inline-block;
+  margin-left: .75rem;
+  width: 2rem;
+  vertical-align: middle;
+  border-top: 2px solid currentColor;
+}
+.action, .contact {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: .5rem 0;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-align: left;
+  cursor: pointer;
+  text-decoration: none;
+}
+.contact { padding: .9rem 1.25rem; background: var(--color-accent); color: white; border-radius: .75rem; }
+.action:hover, .contact:hover { text-decoration: underline; }
+.hold, .ready { border-radius: .75rem; padding: .8rem 1rem; line-height: 1.4; }
+.hold h3, .ready h3 { margin-bottom: .25rem; }
+.hold { background: #fff4e8; border-left: 4px solid #ba6208; }
+.ready { background: #e7f7f1; border-left: 4px solid #19735b; margin-top: .9rem; }
+.page .boundary { border-top: 1px solid var(--color-line); padding-top: .8rem; margin-top: .8rem; }
+.boundary strong, .dialog strong { display: block; color: #121720; }
+.boundary a { display: block; width: fit-content; margin-top: .5rem; }
+.boundary a, .dialog a { font-weight: 700; color: var(--color-accent); }
+@container (max-width: 30rem) {
+  .page .inspiral { padding-block: 1.25rem; gap: .9rem; }
+  .inspiral h2 + p { margin-top: .65rem; }
+}
+@media (max-width: 516px) {
+  .inspiral h2 { font-size: 1.9rem; }
+}
+@container (min-width: 60rem) {
+  .hold, .ready { padding: 1.2rem; }
+}
+@media (min-width: 1000px) {
+  .page h3 { font-size: 1.25rem; }
+  .path, .hold, .ready, .action { font-size: 1.125rem; }
+}
+.dialog {
+  margin: auto;
+  width: min(96vw, 65rem);
+  max-width: 96vw;
+  max-height: 90dvh;
+  padding: 0;
+  border: none;
+  border-radius: 1rem;
+  overscroll-behavior: contain;
+  scroll-padding-top: 6rem;
+  overflow-wrap: anywhere;
+}
+.dialog::backdrop { background: rgb(12 17 23 / 65%); }
+@container (max-width: 22rem) {
+  .page .dialog form { position: static; }
+}
+.dialog form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+  border-bottom: 1px solid var(--color-line);
+  padding: .75rem 4%;
+}
+.dialog button { padding: .7rem; border-radius: .5rem; color: white; background: var(--color-accent); border: 0; font: inherit; cursor: pointer; }
+.dialog figure { margin: 1rem 4% 2rem; }
+.runs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+  gap: 2rem;
+  margin: 1rem 4% 2rem;
+}
+.runs figure {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  margin: 0;
+}
+.dialog img { display: block; width: 100%; height: auto; margin: .75rem 0; }
+/* Show stage seven from the original run screenshots. The link retains the full run. */
+.grounding {
+  display: block;
+  width: min(100%, 360px);
+  aspect-ratio: 470 / 370;
+  margin-block: .75rem;
+  overflow: hidden;
+}
+.grounding img {
+  width: calc(100% * 3440 / 470);
+  max-width: none;
+  margin: 0;
+  transform: translate(calc(-100% * 2970 / 3440), calc(-100% * 170 / 1180));
+}
+.dialog ul { padding-left: 1.4rem; margin-block: .75rem; }
+.dialog li + li { margin-top: .75rem; }
+.dialog li::marker { color: #176859; }
+@media (max-height: 28rem), (max-width: 22rem) {
+  .dialog form { position: static; }
+}
+
+/* Keep enlarged headings readable without arbitrary letter breaks. */
+.page.page :is(h1, h2, h3),
+.page.page :is(h1, h2, h3) :is(a, span, em, strong) {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: auto;
+}
+
+.page a { overflow-wrap: normal; hyphens: auto; }

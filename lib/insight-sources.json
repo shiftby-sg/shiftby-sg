@@ -1,0 +1,20 @@
+{
+  "why-a-plausible-ai-result-can-be-wrong-for-the-job": "Bounded AI",
+  "why-bounded-ai-treats-resource-allowance-as-part-of-the-assignment": "Bounded AI",
+  "how-a-context-mistake-in-one-ai-task-can-change-what-the-next-task-treats-as-fact": "Bounded AI",
+  "decision-review-what-organizational-memory-preserves-and-what-governance-must-establish": "Organizational Memory",
+  "when-an-ai-outcome-is-disputed-could-the-reviewer-challenge-reliance-on-ai-or-intervene": "Human AI Accountability",
+  "after-an-ai-related-failure-what-was-corrected-and-who-can-authorize-future-work": "Human AI Accountability",
+  "who-can-stop-ai-enabled-work-and-who-can-authorize-it-to-resume": "Human AI Accountability",
+  "when-an-ai-enabled-outcome-is-disputed-who-can-escalate-correct-or-decide-on-a-remedy": "Human AI Accountability",
+  "specialized-ai-who-decides-what-happens-next": "Bounded AI",
+  "bounded-ai-what-it-keeps-in-bounds-and-where-it-fits": "Bounded AI",
+  "how-much-context-is-worth-preserving-with-a-record": "Organizational Memory",
+  "finding-a-record-is-not-knowing-its-status": "Organizational Memory",
+  "what-can-reviewers-recover-about-a-past-decision-after-change": "Organizational Memory",
+  "when-ai-enabled-work-goes-wrong-who-can-act-and-on-what-evidence": "Human AI Accountability",
+  "what-bounded-ai-governs-about-enterprise-context-and-where-it-stops": "Bounded AI",
+  "after-an-ai-enabled-incident-what-can-the-records-establish": "Human AI Accountability",
+  "what-needs-to-travel-with-an-ai-result-before-the-next-step-can-rely-on-it": "Bounded AI",
+  "why-a-convincing-ai-answer-can-still-miss-the-enterprise-assignment": "Bounded AI"
+}
