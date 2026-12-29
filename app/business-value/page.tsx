@@ -1,3 +1,4 @@
+import { governanceWheelAlt } from "@/content/governance-wheel";
 import Image from "next/image";
 import Link from "next/link";
 import { pageMetadataEntries } from "@/content/discoverability";
@@ -62,7 +63,7 @@ const illustrations = [
   {
     title: "Governance wheel",
     src: "/governance/people-wheel.svg",
-    alt: "Governance by Design with people at the centre.",
+    alt: governanceWheelAlt,
     caption:
       "People shape governance across business processes, data and knowledge, technology and operations.",
   },

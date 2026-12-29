@@ -1,13 +1,14 @@
 "use client";
 import Link from "next/link";
 import { articleChecks } from "@/content/article-checks";
+import { governanceWheelAlt } from "@/content/governance-wheel";
 import Image from "next/image";
 import { useLayoutEffect, useRef, useState } from "react";
 import styles from "./governance.module.css";
 
 const base = "/governance/";
 const media: Record<string, [string,string,string]> = {
- wheel: ["people-wheel.svg","Governance by Design","People remain accountable across business processes, data and knowledge, technology and operations."],
+ wheel: ["people-wheel.svg","Governance by Design",governanceWheelAlt],
  memory: ["organizational-memory.svg","Organizational Memory","Follow the highlighted path to see how people, apps and AI agents can trace knowledge back to its source."],
  cluster: ["cluster-lineage.png","How knowledge connects to its sources","Passage 8 supports this question. Other passages relate to the broader topic."],
  lineage: ["article-lineage.png","From source to article","Recorded links connect a source passage to a claim, knowledge cluster and article."],
@@ -108,7 +109,7 @@ export default function GovernanceContent() {
   <a className={styles.link} href="#outcomes">See governance in practice ↓</a>
  </div>
  <button type="button" className={styles.wheel} aria-haspopup="dialog" onClick={() => setOpen("wheel")}
-  aria-label="Enlarge governance wheel showing people at the centre of business processes, data and knowledge, technology and operations">
+  aria-label={`Enlarge governance wheel. ${governanceWheelAlt}`}>
   <Image src={base + "people-wheel.svg"} width={520} height={520} alt="" priority />
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
    <circle cx="10" cy="10" r="7" /><path d="M15 15l6 6M7 10h6M10 7v6" />
