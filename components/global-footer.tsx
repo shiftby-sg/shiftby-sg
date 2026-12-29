@@ -43,11 +43,6 @@ export function GlobalFooter() {
                   Human–AI Accountability
                 </Link>
               </li>
-              <li>
-                <Link className={styles.link} href="/doctrine">
-                  Governing Doctrine
-                </Link>
-              </li>
             </ul>
           </div>
 
@@ -70,10 +65,16 @@ export function GlobalFooter() {
                 </Link>
               </li>
               <li>
-                <Link className={styles.link} href="/contact">
-                  Contact
+                <Link className={styles.link} href="/doctrine">
+                  Governing Doctrine
                 </Link>
               </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className={styles.groupTitle}>In practice</h2>
+            <ul className={styles.linkList}>
               <li>
                 <Link className={styles.link} href="/ai-in-practice">
                   AI in Practice
@@ -84,21 +85,20 @@ export function GlobalFooter() {
                   How ShiftBy uses OpenAI
                 </Link>
               </li>
+              <li>
+                <a className={styles.link} href="https://inspiral.dev" rel="noopener noreferrer" target="_blank">
+                  Inspiral reference architecture ↗
+                </a>
+              </li>
             </ul>
           </div>
 
           <div>
-            <h2 className={styles.groupTitle}>Explore</h2>
+            <h2 className={styles.groupTitle}>Company</h2>
             <ul className={styles.linkList}>
-              <li><Link className={styles.link} href="/insights">Insights</Link></li>
               <li><Link className={styles.link} href="/about">About</Link></li>
-              <li><a className={styles.link} href="https://inspiral.dev" rel="noopener noreferrer" target="_blank">Inspiral.dev</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h2 className={styles.groupTitle}>Policies</h2>
-            <ul className={styles.linkList}>
+              <li><Link className={styles.link} href="/insights">Insights</Link></li>
+              <li><Link className={styles.link} href="/contact">Contact</Link></li>
               <li><Link className={styles.link} href="/ai-policy">AI Policy</Link></li>
             </ul>
           </div>
