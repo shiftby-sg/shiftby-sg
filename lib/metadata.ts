@@ -15,6 +15,11 @@ function getMetadataBase() {
   return new URL(getSiteUrl());
 }
 
+export function isProductionIndexable() {
+  return process.env.VERCEL_ENV === "production" ||
+    (!process.env.VERCEL_ENV && process.env.NODE_ENV === "production");
+}
+
 export function getPageMetadata(
   entry: (typeof pageMetadataEntries)[keyof typeof pageMetadataEntries]
 ): Metadata {
@@ -35,15 +40,17 @@ export function getPageMetadata(
       url: entry.path,
       title: pageTitle,
       description: entry.description,
-      siteName: siteTitle
+      siteName: siteTitle,
+      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ShiftBy — Enterprise Knowledge & AI Architecture Advisory" }]
     },
     twitter: {
       card: "summary",
       title: pageTitle,
-      description: entry.description
+      description: entry.description,
+      images: ["/opengraph-image"]
     },
     robots: {
-      index: true,
+      index: isProductionIndexable(),
       follow: true
     }
   };
@@ -79,15 +86,17 @@ export const rootMetadata: Metadata = {
     url: "/",
     title: siteTitle,
     description: siteDescription,
-    siteName: siteTitle
+    siteName: siteTitle,
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "ShiftBy — Enterprise Knowledge & AI Architecture Advisory" }]
   },
   twitter: {
     card: "summary",
     title: siteTitle,
-    description: siteDescription
+    description: siteDescription,
+    images: ["/opengraph-image"]
   },
   robots: {
-    index: true,
+    index: isProductionIndexable(),
     follow: true
   }
 };

@@ -1,20 +1,8 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  reactStrictMode: true,
-  async redirects() {
-    return [
-      {
-        source: "/where-shiftby-helps",
-        destination: "/capabilities",
-        permanent: true
-      },
-      {
-        source: "/explorations",
-        destination: "/resources",
-        permanent: true
-      }
-    ];
-  }
-};
+import { PHASE_DEVELOPMENT_SERVER } from "next/constants.js";
 
-export default nextConfig;
+export default function nextConfig(phase) {
+  return {
+    distDir: phase === PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next",
+    reactStrictMode: true
+  };
+}

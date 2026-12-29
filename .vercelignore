@@ -1,0 +1,6 @@
+zarchive/
+test-results/
+tests/validation/runs/
+tests/validation/reports/
+.next-dev/
+.generated/

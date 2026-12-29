@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { insightHref } from "@/lib/insight-slugs";
 
 import {
   getAbsoluteUrl,
@@ -14,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const resourceRoutes: MetadataRoute.Sitemap = getResourceSummaries().map((resource) => ({
-    url: getAbsoluteUrl(`/resources/${resource.slug}`),
+    url: getAbsoluteUrl(insightHref(resource.slug)),
     changeFrequency: "monthly",
     priority: 0.7
   }));

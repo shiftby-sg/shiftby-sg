@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 import { BrandLogo } from "@/components/BrandLogo";
-import { siteDescription, siteTagline, siteTitle } from "@/lib/site-data";
+import { siteDescription, siteTitle } from "@/lib/site-data";
 
 import styles from "./global-footer.module.css";
 
@@ -21,42 +21,26 @@ export function GlobalFooter() {
 
         <nav aria-label="Footer Navigation" className={styles.navGroups}>
           <div>
-            <h2 className={styles.groupTitle}>Explore</h2>
+            <h2 className={styles.groupTitle}>Capabilities</h2>
             <ul className={styles.linkList}>
-              <li>
-                <Link className={styles.link} href="/">
-                  Home
-                </Link>
-              </li>
               <li>
                 <Link className={styles.link} href="/capabilities">
-                  Capabilities
+                  All capabilities
                 </Link>
               </li>
               <li>
-                <Link className={styles.link} href="/services">
-                  Services
+                <Link className={styles.link} href="/capabilities/organizational-memory">
+                  Organizational Memory
                 </Link>
               </li>
               <li>
-                <Link className={styles.link} href="/resources">
-                  Resources
+                <Link className={styles.link} href="/capabilities/bounded-ai">
+                  Bounded AI
                 </Link>
               </li>
               <li>
-                <Link className={styles.link} href="/perspective">
-                  Perspective
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h2 className={styles.groupTitle}>ShiftBy</h2>
-            <ul className={styles.linkList}>
-              <li>
-                <Link className={styles.link} href="/about">
-                  About
+                <Link className={styles.link} href="/capabilities/human-ai-accountability">
+                  Human–AI Accountability
                 </Link>
               </li>
               <li>
@@ -64,9 +48,25 @@ export function GlobalFooter() {
                   Governing Doctrine
                 </Link>
               </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className={styles.groupTitle}>Advisory</h2>
+            <ul className={styles.linkList}>
               <li>
-                <Link className={styles.link} href="/ai-policy">
-                  AI Policy
+                <Link className={styles.link} href="/services">
+                  Services
+                </Link>
+              </li>
+              <li>
+                <Link className={styles.link} href="/governance">
+                  Governance
+                </Link>
+              </li>
+              <li>
+                <Link className={styles.link} href="/business-value">
+                  Business Value
                 </Link>
               </li>
               <li>
@@ -74,62 +74,41 @@ export function GlobalFooter() {
                   Contact
                 </Link>
               </li>
+              <li>
+                <Link className={styles.link} href="/ai-in-practice">
+                  AI in Practice
+                </Link>
+              </li>
+              <li>
+                <Link className={styles.link} href="/how-shiftby-uses-openai">
+                  How ShiftBy uses OpenAI
+                </Link>
+              </li>
             </ul>
           </div>
 
           <div>
-            <h2 className={styles.groupTitle}>Connect</h2>
+            <h2 className={styles.groupTitle}>Explore</h2>
             <ul className={styles.linkList}>
-              <li>
-                <a
-                  className={styles.link}
-                  href="mailto:anandakrishnam@shiftby.sg"
-                >
-                  Email
-                </a>
-              </li>
-              <li>
-                <a
-                  className={styles.link}
-                  href="https://www.linkedin.com/in/anandakrishnam"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a
-                  className={styles.link}
-                  href="https://wa.me/6597517794"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  WhatsApp
-                </a>
-              </li>
-              <li>
-                <a
-                  className={styles.link}
-                  href="https://t.me/anandakrishnam"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  Telegram
-                </a>
-              </li>
+              <li><Link className={styles.link} href="/insights">Insights</Link></li>
+              <li><Link className={styles.link} href="/about">About</Link></li>
+              <li><a className={styles.link} href="https://inspiral.dev" rel="noopener noreferrer" target="_blank">Inspiral.dev</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className={styles.groupTitle}>Policies</h2>
+            <ul className={styles.linkList}>
+              <li><Link className={styles.link} href="/ai-policy">AI Policy</Link></li>
             </ul>
           </div>
         </nav>
       </div>
 
       <div className={styles.legal}>
-        <div className={styles.doctrineStatement}>
-          &ldquo;{siteTagline}&rdquo;
-        </div>
         <div className={styles.legalDetails}>
           <p>© 2026 ShiftBy Pte. Ltd., Singapore. All rights reserved. UEN: 202426424E</p>
-          <p>Enterprise Advisory for Distributed Execution &amp; AI</p>
+          <p>Enterprise Knowledge &amp; AI Architecture Advisory</p>
         </div>
       </div>
     </footer>
