@@ -154,7 +154,7 @@ export default function AIInPracticeContent() {
           <p className={styles.smallCopy}>The record shows which passage informed this version. You can judge how far the author&apos;s interpretation follows from it.</p>
           <div className={styles.actions}>
             <button ref={sourceTrigger} className={styles.textLinkButton} onClick={openSources} type="button">View source references →</button>
-            <Link className={styles.textLink} href="/resources">Open Resources library →</Link>
+            <Link className={styles.textLink} href="/insights">Open Insights library →</Link>
             <a className={styles.textLink} href="#knowledge">How we develop articles ↑</a>
           </div>
         </div>
@@ -193,7 +193,7 @@ export default function AIInPracticeContent() {
           <h3>Recorded relationship</h3>
           <p>Enterprise Capability → addresses → Problem</p>
           <p className={styles.smallCopy}>These references show what informed this article version. They do not independently verify each claim.</p>
-          <div className={styles.dialogActions}><button className={styles.textLinkButton} onClick={() => navigator.clipboard?.writeText(`${window.location.origin}/ai-in-practice#sources`)} type="button">Copy source link</button><Link className={styles.textLink} href="/resources" onClick={() => setSourceOpen(false)}>Open Resources library →</Link></div>
+          <div className={styles.dialogActions}><button className={styles.textLinkButton} onClick={() => navigator.clipboard?.writeText(`${window.location.origin}/ai-in-practice#sources`)} type="button">Copy source link</button><Link className={styles.textLink} href="/insights" onClick={() => setSourceOpen(false)}>Open Insights library →</Link></div>
           {directEntry ? <p className={styles.directNotice}>You opened this source reference directly. Close returns to this page title.</p> : null}
         </div>
       </dialog>

@@ -9,198 +9,172 @@ import { contactCta, primaryNavLinks, siteTitle } from "@/lib/site-data";
 
 import styles from "./global-header.module.css";
 
+const capabilityLinks = [
+  { href: "/capabilities/organizational-memory", label: "Organizational Memory" },
+  { href: "/capabilities/bounded-ai", label: "Bounded AI" },
+  { href: "/capabilities/human-ai-accountability", label: "Human–AI Accountability" },
+  { href: "/doctrine", label: "Governing Doctrine" }
+];
+
 export function GlobalHeader() {
   const pathname = usePathname();
+  const contactHref = pathname === "/contact" ? "#contact-options" : contactCta.href;
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [needsCompactNav, setNeedsCompactNav] = useState(false);
-  const innerRef = useRef<HTMLDivElement>(null);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const drawerRef = useRef<HTMLElement>(null);
+  const [compact, setCompact] = useState(true);
+  const row = useRef<HTMLDivElement>(null);
+  const menuToggle = useRef<HTMLButtonElement>(null);
+  const capabilityMenu = useRef<HTMLDetailsElement>(null);
+  const mobileNav = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    if (pathname !== "/capabilities/bounded-ai") return;
+    const inner = row.current;
+    if (!inner) return;
+    const brand = inner.querySelector<HTMLElement>(`.${styles.brand}`);
+    const nav = inner.querySelector<HTMLElement>(`.${styles.nav}`);
+    const actions = inner.querySelector<HTMLElement>(`.${styles.actions}`);
+    if (!brand || !nav || !actions) return;
 
-    const updateNavigationFit = () => {
-      const inner = innerRef.current;
-      if (!inner) return;
+    // Keep the full row measurable as fonts load or the user changes text size.
+    const observer = new ResizeObserver(() => {
+      const style = getComputedStyle(inner);
+      const available = inner.getBoundingClientRect().width
+        - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+      const required = brand.getBoundingClientRect().width + nav.getBoundingClientRect().width
+        + actions.getBoundingClientRect().width + 2 * parseFloat(style.columnGap);
+      setCompact(required > available);
+    });
+    for (const element of [inner, brand, nav, actions]) observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
 
-      // Measure the complete navigation even when the compact version is visible.
-      const fullNavigation = inner.cloneNode(true) as HTMLElement;
-      Object.assign(fullNavigation.style, {
-        position: "fixed",
-        left: "-10000px",
-        visibility: "hidden",
-        pointerEvents: "none",
-        width: "max-content",
-        minWidth: "max-content",
-        maxWidth: "none",
-      });
-      const nav = fullNavigation.querySelector<HTMLElement>(`[class~="${styles.nav}"]`);
-      const actions = fullNavigation.querySelector<HTMLElement>(`[class~="${styles.actions}"]`);
-      const toggle = fullNavigation.querySelector<HTMLElement>(`[class~="${styles.menuToggle}"]`);
-      if (nav) nav.style.display = "flex";
-      if (actions) actions.style.display = "flex";
-      if (toggle) toggle.style.display = "none";
-      inner.parentElement?.appendChild(fullNavigation);
-      const requiredWidth = fullNavigation.getBoundingClientRect().width;
-      fullNavigation.remove();
-      setNeedsCompactNav(requiredWidth > inner.getBoundingClientRect().width + 1);
+  useEffect(() => {
+    const closeOutside = (event: Event) => {
+      const menu = capabilityMenu.current;
+      if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) {
+        menu.open = false;
+      }
     };
-
-    updateNavigationFit();
-    const observer = new MutationObserver(updateNavigationFit);
-    observer.observe(document.documentElement, { attributes: true, attributeFilter: ["style", "class"] });
-    window.addEventListener("resize", updateNavigationFit);
-    document.fonts.ready.then(updateNavigationFit);
+    const onEscape = (event: KeyboardEvent) => {
+      const menu = capabilityMenu.current;
+      if (event.key === "Escape" && menu?.open) {
+        menu.open = false;
+        menu.querySelector("summary")?.focus();
+      }
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("focusin", closeOutside);
+    document.addEventListener("keydown", onEscape);
     return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", updateNavigationFit);
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("focusin", closeOutside);
+      document.removeEventListener("keydown", onEscape);
     };
-  }, [pathname]);
+  }, []);
 
-  // Close mobile drawer on route navigation
   useEffect(() => {
     setIsMenuOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    const desktopQuery = window.matchMedia("(min-width: 861px)");
-    const closeOnDesktop = () => {
-      if (desktopQuery.matches && (pathname !== "/capabilities/bounded-ai" || !needsCompactNav)) setIsMenuOpen(false);
-    };
-    closeOnDesktop();
-    desktopQuery.addEventListener("change", closeOnDesktop);
-    return () => desktopQuery.removeEventListener("change", closeOnDesktop);
-  }, [pathname, needsCompactNav]);
-
-  useEffect(() => {
     if (!isMenuOpen) return;
-    drawerRef.current?.querySelector<HTMLElement>("a")?.focus();
-    const handleKeyDown = (event: KeyboardEvent) => {
+    const drawer = mobileNav.current;
+    const toggle = menuToggle.current;
+    const observer = new ResizeObserver(() => {
+      if (!toggle?.offsetWidth) setIsMenuOpen(false);
+    });
+    if (toggle) observer.observe(toggle);
+    const getFocusable = () => [toggle, ...Array.from(drawer?.querySelectorAll<HTMLElement>('a, button, [tabindex]:not([tabindex="-1"])') ?? [])].filter((item): item is HTMLElement => !!item);
+    getFocusable()[1]?.focus();
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        event.preventDefault();
         setIsMenuOpen(false);
-        menuButtonRef.current?.focus();
+        menuToggle.current?.focus();
+        return;
       }
       if (event.key === "Tab") {
-        const links = Array.from(drawerRef.current?.querySelectorAll<HTMLElement>("a") ?? []);
-        const first = links[0];
-        const last = links.at(-1);
-        if (!first || !last) return;
+        const focusable = getFocusable();
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
         if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          menuButtonRef.current?.focus();
-        } else if (event.shiftKey && document.activeElement === menuButtonRef.current) {
           event.preventDefault();
           last.focus();
         } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          menuButtonRef.current?.focus();
-        } else if (!event.shiftKey && document.activeElement === menuButtonRef.current) {
           event.preventDefault();
           first.focus();
         }
       }
     };
-    document.addEventListener("keydown", handleKeyDown);
-    return () => document.removeEventListener("keydown", handleKeyDown);
-  }, [isMenuOpen]);
-
-  // Prevent background scrolling when mobile menu is open
-  useEffect(() => {
-    if (isMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = "";
+      observer.disconnect();
+      document.removeEventListener("keydown", onKeyDown);
     };
   }, [isMenuOpen]);
 
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? "hidden" : "";
+    return () => { document.body.style.overflow = ""; };
+  }, [isMenuOpen]);
+
   return (
-    <header className={`${styles.header} ${pathname === "/capabilities/bounded-ai" ? styles.boundedHeader : ""} ${needsCompactNav ? styles.boundedCompact : ""}`}>
-      <div className={styles.inner} ref={innerRef}>
+    <header className={styles.header} data-compact={compact}>
+      <div className={styles.inner} ref={row}>
         <Link className={styles.brand} href="/" aria-label={`${siteTitle} Home`}>
-          <span className={styles.logoIcon}>
-            <BrandLogo size={26} />
-          </span>
+          <span className={styles.logoIcon}><BrandLogo size={26} /></span>
           <span>{siteTitle}</span>
         </Link>
 
         <nav aria-label="Primary" className={styles.nav}>
-          {primaryNavLinks.map((route) => {
-            const isActive =
-              pathname === route.href ||
-              (route.href !== "/" && pathname.startsWith(route.href));
-            return (
-              <Link
-                aria-current={isActive ? "page" : undefined}
-                className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`}
-                href={route.href}
-                key={route.href}
-              >
-                {route.label}
-              </Link>
-            );
+          <details ref={capabilityMenu} className={styles.capabilityMenu} key={pathname}>
+            <summary className={`${styles.navLink} ${pathname.startsWith("/capabilities") || pathname === "/doctrine" ? styles.navLinkActive : ""}`}>Capabilities</summary>
+            <div className={styles.capabilityDropdown} onClick={(event) => {
+              if (event.target instanceof Element && event.target.closest("a") && capabilityMenu.current) {
+                capabilityMenu.current.open = false;
+              }
+            }}>
+              <Link href="/capabilities">All capabilities</Link>
+              {capabilityLinks.map((route) => <Link href={route.href} key={route.href}>{route.label}</Link>)}
+            </div>
+          </details>
+          {primaryNavLinks.slice(1).map((route) => {
+            const isActive = pathname === route.href || (route.href.startsWith("/") && !route.href.includes("#") && pathname.startsWith(route.href));
+            return <Link aria-current={isActive ? "page" : undefined} className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`} href={route.href} key={route.href}>{route.label}</Link>;
           })}
         </nav>
 
         <div className={styles.actions}>
-          <Link className={styles.ctaButton} href={contactCta.href}>
-            {contactCta.label}
-          </Link>
+          <Link className={styles.ctaButton} href={contactHref}>{contactCta.label}</Link>
         </div>
 
         <button
-          ref={menuButtonRef}
+          ref={menuToggle}
           aria-controls="mobile-navigation"
           aria-expanded={isMenuOpen}
           aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
           className={`${styles.menuToggle} ${isMenuOpen ? styles.menuOpen : ""}`}
-          onClick={() => setIsMenuOpen((prev) => !prev)}
+          onClick={() => setIsMenuOpen((open) => !open)}
           type="button"
         >
-          <span className={styles.menuIcon}>
-            <span className={styles.menuBar} />
-            <span className={styles.menuBar} />
-            <span className={styles.menuBar} />
+          <span className={styles.menuIcon} aria-hidden="true">
+            <span className={styles.menuBar} /><span className={styles.menuBar} /><span className={styles.menuBar} />
           </span>
         </button>
       </div>
 
       {isMenuOpen ? (
-        <nav
-          ref={drawerRef}
-          aria-label="Mobile Navigation"
-          className={styles.mobileDrawer}
-          id="mobile-navigation"
-        >
-          {primaryNavLinks.map((route) => {
-            const isActive =
-              pathname === route.href ||
-              (route.href !== "/" && pathname.startsWith(route.href));
-            return (
-              <Link
-                aria-current={isActive ? "page" : undefined}
-                className={`${styles.mobileNavLink} ${
-                  isActive ? styles.mobileNavLinkActive : ""
-                }`}
-                href={route.href}
-                key={route.href}
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {route.label}
-              </Link>
-            );
+        <nav ref={mobileNav} aria-label="Mobile Navigation" className={styles.mobileDrawer} id="mobile-navigation">
+          <div className={styles.mobileCapabilityGroup}>
+            <Link aria-current={pathname.startsWith("/capabilities") ? "page" : undefined} className={styles.mobileNavLink} href="/capabilities" onClick={() => setIsMenuOpen(false)}>Capabilities</Link>
+            <div className={styles.mobileCapabilityLinks}>
+              {capabilityLinks.map((route) => <Link className={styles.mobileSubLink} href={route.href} key={route.href} onClick={() => setIsMenuOpen(false)}>{route.label}</Link>)}
+            </div>
+          </div>
+          {primaryNavLinks.slice(1).map((route) => {
+            const isActive = pathname === route.href || (route.href.startsWith("/") && !route.href.includes("#") && pathname.startsWith(route.href));
+            return <Link aria-current={isActive ? "page" : undefined} className={`${styles.mobileNavLink} ${isActive ? styles.mobileNavLinkActive : ""}`} href={route.href} key={route.href} onClick={() => setIsMenuOpen(false)}>{route.label}</Link>;
           })}
-          <Link
-            className={styles.mobileCta}
-            href={contactCta.href}
-            onClick={() => setIsMenuOpen(false)}
-          >
-            {contactCta.label}
-          </Link>
+          <Link className={styles.mobileCta} href={contactHref} onClick={() => setIsMenuOpen(false)}>{contactCta.label}</Link>
         </nav>
       ) : null}
     </header>

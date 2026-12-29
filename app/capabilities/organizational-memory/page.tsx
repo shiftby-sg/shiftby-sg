@@ -1,188 +1,48 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 
-import { CapabilityDetailLayout } from "@/components/capabilities/CapabilityDetailLayout";
-import styles from "@/components/capabilities/capability.module.css";
 import { pageMetadataEntries } from "@/content/discoverability";
 import { getPageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = getPageMetadata(
-  pageMetadataEntries.organizationalMemory
-);
+import styles from "./organizational-memory.module.css";
 
-const relatedServices = [
-  {
-    title: "AI Knowledge & Context Architecture",
-    description:
-      "Assess or design how defined knowledge domains preserve meaning, relationships, provenance, and historical state across transitions.",
-    href: "/services#ai-knowledge-context-architecture"
-  },
-  {
-    title: "RAG & Enterprise Retrieval Assessment",
-    description:
-      "Evaluate source suitability, data freshness, permissions, and answer grounding to prevent corrupted or stale AI responses.",
-    href: "/services#rag-retrieval-assessment"
-  }
-];
+export const metadata: Metadata = getPageMetadata(pageMetadataEntries.organizationalMemory);
 
+function Eyebrow({ children }: { children: string }) {
+  return <p className={styles.eyebrow}>{children}<span aria-hidden="true" /></p>;
+}
+function ContinuityIllustration() {
+  return (
+    <figure className={styles.illustrationFigure}>
+      <svg className={styles.illustration} viewBox="0 0 360 125" aria-hidden="true">
+        <defs>
+          <linearGradient id="memoryPaper" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#dcf7f4" /></linearGradient>
+          <linearGradient id="memoryLavender" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" /><stop offset="1" stopColor="#ebe8ff" /></linearGradient>
+        </defs>
+        <g fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M86 70h48m-4 0 8-5m-8 5 8 5M212 70h48m-4 0 8-5m-8 5 8 5" stroke="#514bbb" strokeWidth="2" />
+          <circle cx="92" cy="70" r="4" fill="#087874" stroke="none" /><circle cx="218" cy="70" r="4" fill="#514bbb" stroke="none" />
+          <g transform="translate(12 15) skewX(-7)"><rect width="78" height="106" rx="6" fill="url(#memoryPaper)" stroke="#52b5af" strokeWidth="1.5" /><path d="M12 17h34M12 30h54M12 43h54M12 56h54M12 69h54M12 82h35" stroke="#81c9c6" strokeWidth="2" /><path d="M11 43h61v10H11z" fill="#83ded3" stroke="none" /></g>
+          <g transform="translate(138 15) skewX(-7)"><rect width="78" height="106" rx="6" fill="url(#memoryLavender)" stroke="#988aff" strokeWidth="1.5" /><path d="M12 17h34M12 30h54M12 43h54M12 56h54M12 69h54M12 82h35" stroke="#bcb3f6" strokeWidth="2" /><path d="M11 43h61v10H11zM11 43h61M11 56h34" fill="#c4b3ff" stroke="#514bbb" strokeWidth="2" /></g>
+          <g transform="translate(264 15) skewX(-7)"><rect width="78" height="106" rx="6" fill="url(#memoryLavender)" stroke="#988aff" strokeWidth="1.5" /><path d="M12 17h34M12 30h54M12 43h54" stroke="#bcb3f6" strokeWidth="2" /><circle cx="38" cy="72" r="21" fill="#f9f8ff" stroke="#514bbb" strokeWidth="2" /><path d="M53 87l17 17" stroke="#514bbb" strokeWidth="5" /><text x="38" y="80" fill="#514bbb" stroke="none" textAnchor="middle" fontSize="24" fontWeight="700">?</text></g>
+        </g>
+      </svg>
+      <figcaption className={styles.illustrationCaption}><span>Original context</span><span><b aria-hidden="true">→</b> What changed</span><span><b aria-hidden="true">→</b> Still applicable?</span></figcaption>
+    </figure>
+  );
+}
 export default function OrganizationalMemoryPage() {
   return (
-    <CapabilityDetailLayout
-      ctaSubtitle="If critical context is at risk during team changes or AI adoption, begin with a focused discovery call."
-      ctaTitle="Preserve the context that makes your enterprise knowledge usable"
-      currentSlug="organizational-memory"
-      formalQuote="Organizational Memory is the organizational capability to preserve, connect, recover, distinguish, and responsibly reuse significant knowledge, context, relationships, provenance, prior state, uncertainty, and learning so continuity of organizational understanding can be maintained across time and change."
-      formalQuoteTag={
-        <>
-          From the{" "}
-          <Link href="/doctrine#the-three-capabilities">
-            ShiftBy Governing Doctrine &rarr;
-          </Link>
-        </>
-      }
-      kicker="Capability / Knowledge Continuity"
-      relatedServices={relatedServices}
-      subtitle="Organizations preserve documents and repositories, yet the rationale that makes those records usable is often distributed across people, informal conversations, prior states, and unrecorded exceptions. ShiftBy helps organizations sustain continuity of understanding beyond individual memory."
-      title="Organizational Memory"
-    >
-      {/* 1. The Organizational Problem */}
-      <section aria-labelledby="problem-heading" className={styles.quietBand}>
-        <div className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.kicker}>The Organizational Problem</span>
-            <h2 className={styles.sectionTitle} id="problem-heading">
-              Records remain while meaning fades.
-            </h2>
-            <p className={styles.sectionLead}>
-              Organizations preserve tickets, policies, dashboards, and codebases.
-              Yet future teams cannot recover why a decision was made, what trade-offs
-              were accepted, or what dependencies remain hidden:
-            </p>
-          </div>
-
-          <div className={styles.cardsGrid}>
-            <article className={styles.card}>
-              <h3 className={styles.cardTitle}>Repeated Rediscovery</h3>
-              <p className={styles.cardBody}>
-                Valuable experience and past lessons are lost when individuals leave,
-                forcing successor teams to repeatedly reconstruct identical solutions from scratch.
-              </p>
-            </article>
-
-            <article className={styles.card}>
-              <h3 className={styles.cardTitle}>Separation of Artifacts from Context</h3>
-              <p className={styles.cardBody}>
-                Formal specifications capture what exists, but omit the operational
-                exceptions, edge-case workarounds, and rejected alternatives that give systems meaning.
-              </p>
-            </article>
-
-            <article className={styles.card}>
-              <h3 className={styles.cardTitle}>Stale Context in AI Systems</h3>
-              <p className={styles.cardBody}>
-                When AI models and RAG pipelines ingest uncurated or superseded context,
-                they generate plausible answers with outdated or invalid premises.
-              </p>
-            </article>
-
-            <article className={styles.card}>
-              <h3 className={styles.cardTitle}>Vulnerability During Transitions</h3>
-              <p className={styles.cardBody}>
-                During supplier handovers, re-organizations, or system migrations,
-                continuity breaks at the seam where personal memory ends.
-              </p>
-            </article>
-          </div>
-        </div>
+    <div className={styles.page}>
+      <section className={`${styles.section} ${styles.hero}`} aria-labelledby="memory-title">
+        <div className={styles.heroCopy}><Eyebrow>Organizational Memory</Eyebrow><h1 id="memory-title">Which knowledge <span>can you still rely on?</span></h1><p>Organizational Memory helps people and AI recover earlier knowledge, the evidence behind it and the conditions that determine whether it still applies.</p></div>
+        <ContinuityIllustration />
       </section>
-
-      {/* 2. The Meaningful State Model */}
-      <section aria-labelledby="state-model-heading" className={styles.section}>
-        <div className={styles.sectionHeader}>
-          <span className={styles.kicker}>State Integrity</span>
-          <h2 className={styles.sectionTitle} id="state-model-heading">
-            Preserving distinct knowledge states.
-          </h2>
-          <p className={styles.sectionLead}>
-            A mature Organizational Memory does not treat all text equally. It
-            strictly maintains the boundaries between different operational states:
-          </p>
-        </div>
-
-        <div className={styles.cardsGrid}>
-          <article className={styles.mechanismCard}>
-            <span className={styles.scenarioTag}>Contemporaneous vs. Reconstructed</span>
-            <h3 className={styles.mechanismTitle}>Preserving State Lineage</h3>
-            <p className={styles.cardBody}>
-              Later interpretation may update current understanding, but must
-              not silently rewrite what was previously recorded. A retrospective
-              reconstruction must remain explicitly identified as a reconstruction.
-            </p>
-          </article>
-
-          <article className={styles.mechanismCard}>
-            <span className={styles.scenarioTag}>Uncertainty Visibility</span>
-            <h3 className={styles.mechanismTitle}>Making Unknowns Explicit</h3>
-            <p className={styles.cardBody}>
-              Superseded, provisional, disputed, and unresolved findings must remain
-              visible rather than being silently converted into verified facts or approved rationale.
-            </p>
-          </article>
-
-          <article className={styles.mechanismCard}>
-            <span className={styles.scenarioTag}>Semantic Relationships</span>
-            <h3 className={styles.mechanismTitle}>Connected Context</h3>
-            <p className={styles.cardBody}>
-              Information is connected through explicit relationships (decisions,
-              evidence, owners, and dependencies) rather than superficial keyword proximity.
-            </p>
-          </article>
-        </div>
-      </section>
-
-      {/* 3. When the Capability Matters */}
-      <section aria-labelledby="triggers-heading" className={styles.quietBand}>
-        <div className={styles.section}>
-          <div className={styles.sectionHeader}>
-            <span className={styles.kicker}>Applicability</span>
-            <h2 className={styles.sectionTitle} id="triggers-heading">
-              Situations where this capability matters most.
-            </h2>
-            <p className={styles.sectionLead}>
-              Organizational Memory becomes critical during specific inflection points:
-            </p>
-          </div>
-
-          <div className={styles.cardsGrid}>
-            <article className={styles.card}>
-              <span className={styles.scenarioTag}>Inflection Point 1</span>
-              <h3 className={styles.cardTitle}>Key Personnel & Supplier Transitions</h3>
-              <p className={styles.cardBody}>
-                When architects or vendors transfer responsibilities, preserving
-                the &ldquo;why&rdquo; prevents operational disruptions and costly rework.
-              </p>
-            </article>
-
-            <article className={styles.card}>
-              <span className={styles.scenarioTag}>Inflection Point 2</span>
-              <h3 className={styles.cardTitle}>Autonomous Agent Handoffs</h3>
-              <p className={styles.cardBody}>
-                Long-running agents and multi-agent workflows require reliable,
-                uncompromised historical context to ensure subsequent actions remain grounded.
-              </p>
-            </article>
-
-            <article className={styles.card}>
-              <span className={styles.scenarioTag}>Inflection Point 3</span>
-              <h3 className={styles.cardTitle}>Regulatory & Post-Incident Audit</h3>
-              <p className={styles.cardBody}>
-                Recovering contemporaneous evidence and decision paths during
-                compliance examinations or cybersecurity breach reviews.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-    </CapabilityDetailLayout>
+      <section className={styles.section} aria-labelledby="problem-title"><div className={styles.split}><div><Eyebrow>The business problem</Eyebrow><h2 id="problem-title">The procedure survived. Its purpose got lost.</h2></div><div className={styles.copy}><p>A new supplier takes over. The team inherits a manual check that adds a day to each order. Nobody knows whether it covered a temporary fault or a risk that still exists.</p><p>An AI assistant can find the instructions. The team still needs the reason before it can safely remove the check.</p></div></div></section>
+      <section className={styles.section} aria-labelledby="works-title"><div className={styles.split}><div><Eyebrow>How it works</Eyebrow><h2 id="works-title">Keep the history. Recheck before reuse.</h2></div><div><ol className={styles.steps}><li><strong>Preserve context</strong><span>Connect knowledge to its sources, assumptions, evidence and exceptions.</span></li><li><strong>Track change</strong><span>Distinguish original records from later interpretations, revisions and reconstructions. Keep disputes and evidence gaps visible.</span></li><li><strong>Revalidate before reuse</strong><span>Check whether changes in evidence, assumptions, authority, dependencies or operating conditions affect reuse.</span></li></ol><p className={styles.boundary}>Organizational Memory preserves context. Authorized people decide whether to confirm, restrict or reconsider its use.</p></div></div></section>
+      <section className={styles.section} aria-labelledby="practice-title"><div className={styles.split}><div><Eyebrow>In practice</Eyebrow><h2 id="practice-title">Which policy covered the request?</h2><p className={styles.lead}>This organization uses the date a request arrives to determine which policy applies.</p></div><div className={styles.example}><p className={styles.exampleTitle}>Illustrative example · A policy exception</p><dl><div className={styles.decidingDate}><dt>28 June</dt><dd>Request received</dd></div><div><dt>1 July</dt><dd>Revised policy takes effect</dd></div><div><dt>3 July</dt><dd>Request reviewed</dd></div></dl><p className={styles.answer}>The earlier policy applies, subject to review.</p><p>The request arrived before the revision took effect. The reviewer checks for applicable exceptions.</p></div></div></section>
+      <section className={styles.section} aria-labelledby="evidence-title"><div className={styles.split}><div><Eyebrow>Evidence to ask for</Eyebrow><h2 id="evidence-title">Can a new team verify the history?</h2><p className={styles.lead}>Give a past case to someone unfamiliar with it. Ask them four questions.</p></div><ul className={styles.questions}><li>Which source and version applied?</li><li>What was known at the time?</li><li>What changed or remains uncertain?</li><li>Can the knowledge still be reused?</li></ul></div></section>
+      <section className={styles.cta} aria-labelledby="cta-title"><div><h2 id="cta-title">Review a knowledge handover.</h2><p>Our Enterprise Knowledge &amp; Context Architecture service helps you design how knowledge is connected, kept current and reused across people and AI systems.</p></div><Link href="/services#enterprise-knowledge-context-architecture">Explore the service <span aria-hidden="true">→</span></Link></section>
+    </div>
   );
 }

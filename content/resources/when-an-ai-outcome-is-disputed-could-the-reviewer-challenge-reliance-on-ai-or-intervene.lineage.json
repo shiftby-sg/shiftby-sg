@@ -1,0 +1,44 @@
+{
+  "article": {
+    "contentDigest": "b85da6c3a4017e056ab63282f5e58a43b55f809f0ada26ba0218668243b46c61",
+    "id": "article-run-cd2f721537cf467d807770dd288cd3cd",
+    "slug": "when-an-ai-outcome-is-disputed-could-the-reviewer-challenge-reliance-on-ai-or-intervene",
+    "title": "When an AI Outcome Is Disputed, Could the Reviewer Challenge Reliance on AI or Intervene?",
+    "version": "v2"
+  },
+  "capabilityIDs": [
+    "227EF766-E67D-4318-9BF6-04777A991059"
+  ],
+  "cluster": {
+    "id": "F26746AA-A10F-412A-B9C1-E026BEA38756"
+  },
+  "passages": [
+    {
+      "id": "0e3a1ce3b56ee71e32b59a1ac413e7b28d29820c6c528059a78a78599f05669b",
+      "sourceID": "0DA89A90-E2A7-487A-BEE4-EE55563B109A"
+    },
+    {
+      "id": "6bf2e1ff45f9cbd74efddb1993a0d08207196d30cf1afe831306c6bd5a307f48",
+      "sourceID": "0DA89A90-E2A7-487A-BEE4-EE55563B109A"
+    }
+  ],
+  "relationships": [
+    {
+      "fromObjectID": "227EF766-E67D-4318-9BF6-04777A991059",
+      "id": "02029429-E062-47E6-A107-DF051FE8A2B0",
+      "predicate": "ADDRESSES",
+      "toObjectID": "A23BBF33-FAE7-4014-891E-0B698A2F6157"
+    }
+  ],
+  "schemaVersion": "shiftby-public-article-lineage-v1",
+  "source": {
+    "id": "0DA89A90-E2A7-487A-BEE4-EE55563B109A",
+    "name": "Human AI Accountability",
+    "systemID": "37941BBE-5B2A-4399-B2E1-4E9520D42473",
+    "webURL": "https://www.shiftby.sg/capabilities/human-ai-accountability"
+  },
+  "system": {
+    "id": "37941BBE-5B2A-4399-B2E1-4E9520D42473",
+    "name": "Shiftby.sg"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "version": "shiftby-resource-taxonomy-v1",
+  "labelTaxonomyVersion": "article-label-taxonomy-v1",
+  "semanticTypeCatalogueVersion": "semantic-type-catalogue-v1",
+  "editorialCategoryVersion": "article-editorial-categories-v1",
+  "editorialCategories": [
+    { "ref": "article", "label": "Article" },
+    { "ref": "explainer", "label": "Explainer" }
+  ],
+  "semanticLabels": [
+    { "ref": "TYPE-014:organizational-memory", "typeRef": "TYPE-014", "type": "Enterprise Capability", "label": "Organizational Memory" },
+    { "ref": "TYPE-003:decision-context-loss", "typeRef": "TYPE-003", "type": "Problem", "label": "Decision Context Loss" }
+  ],
+  "aiTopicLabels": [
+    { "ref": "TYPE-017:human-ai-accountability", "label": "Human–AI Accountability" },
+    { "ref": "TYPE-017:ai-output-authority", "label": "AI Output Authority" }
+  ]
+}

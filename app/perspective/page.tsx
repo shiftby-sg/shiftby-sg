@@ -173,7 +173,7 @@ export default function PerspectivePage() {
               Read our doctrine essays, executive briefs, and technical investigations into
               semantic drift and boundary architecture.
             </p>
-            <Link className={styles.cardLink} href="/resources">
+            <Link className={styles.cardLink} href="/insights">
               Read Publications &rarr;
             </Link>
           </article>

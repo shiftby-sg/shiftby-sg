@@ -57,10 +57,10 @@ export const getAbsoluteUrl = (path: string): string => {
 export const pageMetadataEntries = {
   home: {
     title: "Home",
-    seoTitle: "ShiftBy | Executive Advisory for Distributed Execution & AI",
+    seoTitle: "Enterprise Knowledge & AI Architecture Advisory | ShiftBy",
     path: "/",
     description:
-      "Execution changes. Understanding preserves confidence as organizations work across people, systems, suppliers, automation, and AI.",
+      "ShiftBy helps enterprises reuse knowledge, design bounded AI workflows and clarify human accountability through founder-led architecture advisory.",
     corporateEntity
   },
   capabilities: {
@@ -93,15 +93,21 @@ export const pageMetadataEntries = {
   },
   services: {
     title: "Services",
-    seoTitle: "ShiftBy Service Catalog | Enterprise Advisory & AI Assurance",
+    seoTitle: "Enterprise Knowledge & AI Architecture Advisory | ShiftBy",
     path: "/services",
     description:
-      "Defined advisory, assessment, control design, red teaming, and evaluation services across Organizational Memory, Bounded AI, and Human–AI Accountability."
+      "Founder-led advisory for enterprise knowledge, AI and agentic solution architecture, and governance and quality architecture."
+  },
+  businessValue: {
+    title: "Business Value",
+    seoTitle: "Business Value | Evidence Reuse | ShiftBy",
+    path: "/business-value",
+    description: "Explore how reusing evidence from earlier decisions could reduce repeated work and how to assess its value."
   },
   resources: {
-    title: "Resources & Insights",
-    seoTitle: "ShiftBy Resources | Doctrine Essays, Briefs & Research",
-    path: "/resources",
+    title: "Insights",
+    seoTitle: "ShiftBy Insights | Enterprise Knowledge, AI and Accountability",
+    path: "/insights",
     description:
       "Essays, executive briefs, and technical guidance on preserving understanding, reducing AI drift, and sustaining human accountability across distributed execution."
   },
@@ -128,10 +134,10 @@ export const pageMetadataEntries = {
   },
   contact: {
     title: "Contact",
-    seoTitle: "Contact ShiftBy | Start a Conversation",
+    seoTitle: "Contact ShiftBy | Talk with Ananda",
     path: "/contact",
     description:
-      "Start a conversation when preserving understanding, accountability, and confidence has become harder inside your organization."
+      "Bring one decision about an existing design or new requirement to a conversation with Ananda Krishna Marri, ShiftBy's Founder and Principal Advisor."
   },
   aiPolicy: {
     title: "AI Policy",
@@ -181,8 +187,11 @@ export const llmsTextLines = [
   "- /capabilities/organizational-memory: Continuity beyond individual memory.",
   "- /capabilities/bounded-ai: Drift reduction in AI reasoning and workflows.",
   "- /capabilities/human-ai-accountability: Sustained answerability and legitimate authority.",
-  "- /services: Structured service catalog of 7 advisory, assessment, and assurance engagements.",
-  "- /resources: Doctrine essays, executive briefs, and technical research investigations.",
+  "- /services: Founder-led architecture advisory services.",
+  "- /business-value: An evidence reuse example and its limits.",
+  "- /insights: Published articles and their source context.",
+  "- /governance: Governance embedded in ShiftBy's work.",
+  "- /ai-in-practice: How ShiftBy uses OpenAI.",
   "- /about: Origin of the advisory practice and founder credentials (Ananda Krishna Marri, AIGP).",
   "- /perspective: Strategic doctrine on why understanding preserves confidence.",
   "- /doctrine: The foundational 11-clause governing doctrine of ShiftBy: execution changes, understanding preserves confidence.",
@@ -190,7 +199,7 @@ export const llmsTextLines = [
   "- /ai-policy: Governance doctrine, bounded discretion, and non-delegable human responsibility.",
   "",
   "Research Investigations:",
-  "- UnifyPlane, CanonLens, and Inspiral are internal research investigations into context drift, semantic boundaries, and execution visibility, published under /resources.",
+  "- Inspiral is ShiftBy's working solution architecture reference, not a generally available software product.",
   "- These are investigative methodologies, not SaaS platforms or commercial software products.",
   "",
   "Citation notes:",
