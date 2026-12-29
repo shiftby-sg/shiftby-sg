@@ -2,7 +2,7 @@
 .section { width: min(100%, 82rem); margin: 0 auto; padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1rem, 3.5vw, 2rem); }
 .quietBand { background: color-mix(in oklch, var(--color-surface-strong, #fff) 65%, var(--color-bg)); }
 .kicker { display: inline-block; font-family: var(--font-display); font-size: .8125rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--color-accent); margin-bottom: .875rem; }
-.hero { padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.hero { padding-top: clamp(2rem, 3vw, 3rem); padding-bottom: .75rem; }
 .heroTitle { font-family: var(--font-display); font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 700; line-height: 1.1; letter-spacing: -.025em; color: var(--color-ink); margin: 0 0 1.25rem; }
 .heroSubtitle { font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.6; color: var(--color-ink-muted); margin: 0; max-width: 58rem; }
 .featuredCard { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(1rem, 2vw, 2rem); padding: clamp(1.25rem, 2vw, 1.75rem); border-radius: var(--radius-xl, 1.25rem); background: var(--color-accent-soft); margin-bottom: clamp(2rem, 4vw, 3rem); }
@@ -48,7 +48,7 @@ a.categoryBadge:hover { background: color-mix(in oklch, var(--color-accent) 16%,
 .buttonPrimary:hover { background: color-mix(in oklch, var(--color-accent) 88%, black); color: #fff; transform: translateY(-1px); }
 @media (max-width: 48rem) {
   .section { padding-inline: 1.25rem; }
-  .hero { padding-top: 2.75rem; }
+  .hero { padding-top: 2rem; padding-bottom: .5rem; }
   .heroTitle { font-size: clamp(2.15rem, 8vw, 3rem); }
   .featuredCard { grid-template-columns: minmax(0, 1fr); gap: .875rem; }
   .featuredMeta { padding-right: 0; border-right: 0; }
@@ -67,8 +67,8 @@ a.categoryBadge:hover { background: color-mix(in oklch, var(--color-accent) 16%,
   .pageStatus { display: inline; }
 }
 .signal { color: var(--color-accent); font-weight: 700; margin: 1rem 0 0; font-size: clamp(1rem,1.5vw,1.2rem); max-width: 45rem; }
-.hero { padding-bottom: 1.5rem; }
 .quietBand { background: transparent; }
+.quietBand > .section { padding-top: 1.25rem; }
 .resourceRow { grid-template-columns: minmax(0,1fr) auto; gap: .75rem 2rem; padding: 1.5rem 0; }
 .rowCategory { display: none; }
 .cardTitle { margin-bottom: .35rem; }
