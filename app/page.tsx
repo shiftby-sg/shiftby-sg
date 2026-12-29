@@ -339,6 +339,9 @@ export default function HomePage() {
                 </Link>
               </li>
               <li>
+                <Link href="/governance">See Governance by Design</Link>
+              </li>
+              <li>
                 <Link href="/services#ai-assurance-evidence-review">
                   AI Assurance &amp; Evidence Review
                 </Link>

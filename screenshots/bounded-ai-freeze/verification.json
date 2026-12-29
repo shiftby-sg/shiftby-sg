@@ -1,0 +1,438 @@
+{
+  "deployment": "4ebacc7a6e19d7604d168526a81d7962456f4aad",
+  "method": "Vercel Preview at CSS viewport widths. At 200% text, doubled computed font size and line height for text-bearing elements while holding viewport width fixed. Inspected full-page screenshots and checked content, CTA containment, diagram labels, and document, main, and page widths.",
+  "results": [
+    {
+      "width": 320,
+      "scale": 100,
+      "status": 200,
+      "file": "320-100text.png",
+      "documentWidth": 320,
+      "mainWidth": 284,
+      "pageWidth": 284,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 320,
+      "scale": 200,
+      "status": 200,
+      "file": "320-200text.png",
+      "documentWidth": 320,
+      "mainWidth": 284,
+      "pageWidth": 284,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "scale": 100,
+      "status": 200,
+      "file": "360-100text.png",
+      "documentWidth": 360,
+      "mainWidth": 324,
+      "pageWidth": 324,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 360,
+      "scale": 200,
+      "status": 200,
+      "file": "360-200text.png",
+      "documentWidth": 360,
+      "mainWidth": 324,
+      "pageWidth": 324,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "scale": 100,
+      "status": 200,
+      "file": "390-100text.png",
+      "documentWidth": 390,
+      "mainWidth": 354,
+      "pageWidth": 354,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 390,
+      "scale": 200,
+      "status": 200,
+      "file": "390-200text.png",
+      "documentWidth": 390,
+      "mainWidth": 354,
+      "pageWidth": 354,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 430,
+      "scale": 100,
+      "status": 200,
+      "file": "430-100text.png",
+      "documentWidth": 430,
+      "mainWidth": 394,
+      "pageWidth": 394,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 430,
+      "scale": 200,
+      "status": 200,
+      "file": "430-200text.png",
+      "documentWidth": 430,
+      "mainWidth": 394,
+      "pageWidth": 394,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 600,
+      "scale": 100,
+      "status": 200,
+      "file": "600-100text.png",
+      "documentWidth": 600,
+      "mainWidth": 552,
+      "pageWidth": 552,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 600,
+      "scale": 200,
+      "status": 200,
+      "file": "600-200text.png",
+      "documentWidth": 600,
+      "mainWidth": 552,
+      "pageWidth": 552,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 768,
+      "scale": 100,
+      "status": 200,
+      "file": "768-100text.png",
+      "documentWidth": 768,
+      "mainWidth": 707,
+      "pageWidth": 707,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 768,
+      "scale": 200,
+      "status": 200,
+      "file": "768-200text.png",
+      "documentWidth": 768,
+      "mainWidth": 707,
+      "pageWidth": 707,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 900,
+      "scale": 100,
+      "status": 200,
+      "file": "900-100text.png",
+      "documentWidth": 900,
+      "mainWidth": 836,
+      "pageWidth": 836,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 900,
+      "scale": 200,
+      "status": 200,
+      "file": "900-200text.png",
+      "documentWidth": 900,
+      "mainWidth": 836,
+      "pageWidth": 836,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "scale": 100,
+      "status": 200,
+      "file": "1024-100text.png",
+      "documentWidth": 1024,
+      "mainWidth": 960,
+      "pageWidth": 960,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 1024,
+      "scale": 200,
+      "status": 200,
+      "file": "1024-200text.png",
+      "documentWidth": 1024,
+      "mainWidth": 960,
+      "pageWidth": 960,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "scale": 100,
+      "status": 200,
+      "file": "1280-100text.png",
+      "documentWidth": 1280,
+      "mainWidth": 1200,
+      "pageWidth": 1200,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 1280,
+      "scale": 200,
+      "status": 200,
+      "file": "1280-200text.png",
+      "documentWidth": 1280,
+      "mainWidth": 1200,
+      "pageWidth": 1200,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "scale": 100,
+      "status": 200,
+      "file": "1440-100text.png",
+      "documentWidth": 1440,
+      "mainWidth": 1200,
+      "pageWidth": 1200,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 1440,
+      "scale": 200,
+      "status": 200,
+      "file": "1440-200text.png",
+      "documentWidth": 1440,
+      "mainWidth": 1200,
+      "pageWidth": 1200,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 1600,
+      "scale": 100,
+      "status": 200,
+      "file": "1600-100text.png",
+      "documentWidth": 1600,
+      "mainWidth": 1200,
+      "pageWidth": 1200,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 1600,
+      "scale": 200,
+      "status": 200,
+      "file": "1600-200text.png",
+      "documentWidth": 1600,
+      "mainWidth": 1200,
+      "pageWidth": 1200,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 1920,
+      "scale": 100,
+      "status": 200,
+      "file": "1920-100text.png",
+      "documentWidth": 1920,
+      "mainWidth": 1200,
+      "pageWidth": 1200,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    },
+    {
+      "width": 1920,
+      "scale": 200,
+      "status": 200,
+      "file": "1920-200text.png",
+      "documentWidth": 1920,
+      "mainWidth": 1200,
+      "pageWidth": 1200,
+      "ctaClipped": false,
+      "diagramLines": [
+        1,
+        1,
+        1
+      ],
+      "copyPresent": true,
+      "ctaHref": "/services#bounded-ai",
+      "pass": true
+    }
+  ]
+}

@@ -70,6 +70,11 @@ export function GlobalFooter() {
                 </Link>
               </li>
               <li>
+                <Link className={styles.link} href="/ai-in-practice">
+                  AI in Practice
+                </Link>
+              </li>
+              <li>
                 <Link className={styles.link} href="/contact">
                   Contact
                 </Link>

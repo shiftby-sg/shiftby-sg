@@ -139,6 +139,20 @@ export const pageMetadataEntries = {
     path: "/ai-policy",
     description:
       "How ShiftBy uses AI to support research, analysis, drafting, exploration, and understanding while preserving human responsibility and review."
+  },
+  aiInPractice: {
+    title: "AI in Practice",
+    seoTitle: "AI in Practice | How ShiftBy Uses OpenAI | ShiftBy",
+    path: "/ai-in-practice",
+    description:
+      "How ShiftBy uses OpenAI to develop source-grounded knowledge, build software, run bounded AI workflows, and preserve human release responsibility."
+  },
+  governance: {
+    title: "Governance by Design",
+    seoTitle: "Governance by Design | ShiftBy",
+    path: "/governance",
+    description:
+      "How ShiftBy builds governance into knowledge, bounded AI work, human decisions, engineering and operations."
   }
 } satisfies Record<string, PageMetadataEntry>;
 
