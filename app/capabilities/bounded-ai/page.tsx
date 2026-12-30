@@ -92,7 +92,7 @@ export default function BoundedAiPage() {
           <div><h3>Human approval</h3><EvidenceFigure src="/governance/article-quality-and-approval.webp" alt="Article quality checks and Ready for your approval panel" title="Human approval" className={styles.approvalFigure} /><p className={styles.caption}>Six checks passed. Approval pending.</p></div>
         </div>
         <strong className={styles.decision}>People decide whether to publish.</strong>
-        <div className={styles.practiceFooter}><p>ContentStudio is a separately governed extension outside Inspiral’s core.</p><Link href="https://inspiral.dev/">Explore Inspiral ↗</Link></div>
+        <div className={styles.practiceFooter}><p>ContentStudio is a separately governed extension outside Inspiral’s core.</p><Link href="https://www.inspiral.dev/governance#bounded-ai">See Bounded AI in Inspiral ↗</Link></div>
       </section>
 
       <CapabilityClosing current="bounded-ai" />

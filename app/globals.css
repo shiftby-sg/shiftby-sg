@@ -1,8 +1,11 @@
 @layer app-globals {
+/* Scale fluid type with the root font. Keep the legacy calculation only
+   for engines without length division. */
+:root { --text-scale: tan(atan2(1rem, 16px)); }
+@supports (width: calc(1px * (1rem / 16px))) {
+  :root { --text-scale: calc(1rem / 16px); }
+}
 :root {
-  /* Scale the viewport portion of fluid type with the reader's font setting.
-     tan(atan2(a,b)) gives a/b in browsers without CSS length division. */
-  --text-scale: tan(atan2(1rem, 16px));
   color-scheme: light;
   --color-bg: oklch(98% 0.004 250);
   --color-surface: oklch(100% 0 0 / 0.86);
@@ -35,6 +38,12 @@
   --gutter: clamp(1.125rem, 4vw, 2rem);
   --container: min(100% - (var(--gutter) * 2), 75rem);
   --container-wide: min(100% - (var(--gutter) * 2), 84rem);
+  /* Capability pages share a text grid independent of illustration width. */
+  --cap-inset: max(4%, (100% - 1160px) / 2);
+  --cap-space: clamp(40px, 6vw, 84px);
+  --cap-title: clamp(1.75rem, 5.25vw * var(--text-scale), 3.75rem);
+  --cap-heading: clamp(1.5rem, 3.75vw * var(--text-scale), 2.75rem);
+  --cap-lead: clamp(1rem, 1.5vw * var(--text-scale), 1.3rem);
   --measure: 47.5rem;
   --measure-wide: 61.25rem;
   --display: clamp(2.875rem, 6vw * var(--text-scale), 4.75rem);
@@ -60,6 +69,10 @@ html {
   font-size: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+}
+
+html:has(details.mobile-contents#contents:target) {
+  scroll-padding-top: calc(var(--site-header-height, 160px) + 8px);
 }
 
 body {

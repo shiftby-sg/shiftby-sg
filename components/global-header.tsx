@@ -55,6 +55,44 @@ export function GlobalHeader() {
   }, []);
 
   useEffect(() => {
+    // A direct fragment visit can scroll before fonts and the sticky row settle.
+    const target = document.querySelector<HTMLElement>(
+      "main section:target:is(#enterprise-challenge, #outcomes, #standards)"
+    );
+    const header = row.current?.parentElement;
+    if (!target || !header) return;
+
+    const controller = new AbortController();
+    const { signal } = controller;
+    const cancel = () => controller.abort();
+    for (const event of ["wheel", "touchstart", "pointerdown", "keydown", "hashchange"]) {
+      window.addEventListener(event, cancel, { passive: true, signal });
+    }
+    // Finish the native fragment jump after layout settles. An early scrollend
+    // can fire while WebKit is still sizing content above the destination.
+    const align = () => {
+      const bottom = header.getBoundingClientRect().bottom;
+      const top = target.getBoundingClientRect().top;
+      window.scrollBy({ top: top - bottom - 8, behavior: "instant" });
+    };
+    const start = async () => {
+      await document.fonts.ready;
+      await new Promise(requestAnimationFrame);
+      if (signal.aborted) return;
+      const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+      if (navigation?.type !== "navigate" && Math.abs(target.getBoundingClientRect().top) > header.offsetHeight) return;
+      // The compact and full rows can swap after the first font measurement.
+      const observer = new ResizeObserver(align);
+      observer.observe(header);
+      signal.addEventListener("abort", () => observer.disconnect(), { once: true });
+      align();
+    };
+    if (document.readyState === "complete") void start();
+    else window.addEventListener("load", start, { once: true, signal });
+    return cancel;
+  }, [pathname]);
+
+  useEffect(() => {
     const closeOutside = (event: Event) => {
       const menu = capabilityMenu.current;
       if (menu?.open && event.target instanceof Node && !menu.contains(event.target)) {

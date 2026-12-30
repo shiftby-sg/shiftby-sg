@@ -45,7 +45,7 @@
 }
 @media (min-width: 800px) {
   .hero { grid-template-columns: 1.1fr 1fr; column-gap: 5vw; }
-  .hero h1 { font-size: min(4vw * var(--text-scale), 3.0625rem); }
+  .hero h1 { font-size: clamp(2.75rem, 4vw * var(--text-scale), 3.5rem); }
   .heroIntro { font-size: clamp(1rem, 1.5vw * var(--text-scale), 1.25rem); margin-top: 1.375rem; }
   .capabilities { font-size: clamp(.8125rem, 1.3vw * var(--text-scale), 1.0625rem); margin-top: 1.5rem; }
   .capabilities div { padding-block: .875rem; }
@@ -284,9 +284,9 @@
 
 .page .plugin {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.23fr);
-  align-items: center;
+  align-items: start;
   gap: 4vw;
-  padding-block: clamp(1rem, 4svh, 4rem);
+  padding-block: clamp(2rem, 5vw, 5rem);
   scroll-margin-top: 5rem;
 }
 .plugin h2 { font-size: clamp(2rem, 3.6vw * var(--text-scale), 3rem); text-wrap: balance; }
@@ -341,7 +341,7 @@
 }
 @media (min-width: 800px) {
   .page .value { grid-template-columns: 1.1fr 1fr; }
-  .value h2 { font-size: clamp(1.85rem, 3.45vw * var(--text-scale), 3.15rem); }
+  .value h2 { font-size: clamp(1.85rem, 3.45vw * var(--text-scale), 3rem); }
   .valueFigure { width: min(100%, 32rem); }
   .value .disclosure, .valueLinks { grid-column: 1 / -1; }
 }
@@ -366,3 +366,10 @@
 }
 
 .page strong { overflow-wrap: normal; hyphens: auto; }
+
+.page .closing h2 { font-size: clamp(1.45rem, 3.5vw * var(--text-scale), 3rem); }
+.page { container-type: inline-size; }
+@container (max-width: 50rem) {
+  .page .hero { grid-template-columns: minmax(0, 1fr); }
+  .outcomes { grid-area: auto; }
+}

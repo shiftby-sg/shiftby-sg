@@ -49,7 +49,7 @@ export default function CapabilitiesHubPage() {
       <section className={styles.hero} aria-labelledby="capabilities-title">
         <div className={styles.heroCopy}>
           <p className={styles.eyebrow}>Our capabilities</p>
-          <h1 id="capabilities-title" aria-label="Three capabilities for Enterprise Understanding.">Three capabilities for Enterprise Understanding.</h1>
+          <h1 id="capabilities-title" aria-label="Three capabilities for Enterprise Understanding.">Three capabilities for Enterprise Under&shy;standing.</h1>
           <p>Our <Link href="/doctrine">Governing Doctrine</Link> guides how we preserve knowledge, set limits on AI work and keep people accountable for decisions.</p>
         </div>
         <nav className={styles.capabilityNav} aria-label="Choose a capability">

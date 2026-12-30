@@ -1,26 +1,5 @@
 export const fallbackSiteUrl = "https://www.shiftby.sg";
 
-export const discoverabilityTopics = [
-  "Enterprise Understanding",
-  "Organizational Memory",
-  "Bounded AI",
-  "Human–AI Accountability",
-  "AI Governance",
-  "AI Assurance & Red Teaming",
-  "RAG Retrieval Verification",
-  "Multi-Agent Workflow Design",
-  "Context Drift Diagnostics",
-  "Responsible AI",
-  "AI Risk Management",
-  "Audit Readiness",
-  "Assurance Evidence Mapping",
-  "Knowledge & Context Architecture",
-  "Decision Traceability",
-  "Operational Resilience",
-  "Enterprise Architecture",
-  "AI Safety & Security"
-] as const;
-
 export type PageMetadataEntry = {
   description: string;
   corporateEntity?: typeof corporateEntity;

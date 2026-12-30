@@ -1,3 +1,7 @@
+:global(html):has(.home) {
+  scroll-padding-top: calc(var(--site-header-height, 160px) + 8px);
+}
+
 :global(#main-content):has(.home) {
   width: 100%;
 }
@@ -37,7 +41,7 @@
 }
 
 .home h1 {
-  font-size: 2.25rem;
+  font-size: clamp(1.875rem, 9vw * var(--text-scale), 2.25rem);
   line-height: 1.1;
   letter-spacing: -.045em;
 }
@@ -137,7 +141,7 @@
 }
 
 .home > .hero {
-  padding-block: clamp(2.5rem, 6vw, 6rem);
+  padding-block: clamp(40px, 6vw, 96px);
 }
 
 .home .hero .eyebrow {
@@ -305,6 +309,7 @@
 
 @container homepage (width < 18rem) {
   .home :is(h1,h2) { hyphens: manual; text-wrap: wrap; }
+  .home .hero .eyebrow { line-height: 1.25; letter-spacing: .055em; }
 }
 
 /* Give long words room before falling back to a mid-word break. */
@@ -334,8 +339,8 @@
 
 @media (min-width: 40rem) {
   .home { --edge: max(2rem, (100% - 75rem) / 2); }
-  .home h1 { font-size: 4.5rem; }
-  .home h2 { font-size: 3rem; }
+  .home h1 { font-size: clamp(2.5rem, 5.5vw * var(--text-scale), 4.5rem); }
+  .home h2 { font-size: clamp(2.125rem, 4.75vw * var(--text-scale), 3rem); }
   .home h3 { font-size: 1.6rem; }
   .home p.eyebrow { font-size: .875rem; }
   .home .hero .eyebrow { font-size: .875rem; }

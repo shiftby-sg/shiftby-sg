@@ -40,7 +40,7 @@ function Evidence({ name, label }: {name: string; label?: string}) {
 export default function GovernanceContent() {
  return <div className={styles.page}>
  <section className={styles.section} id="governance-start"><div className={styles.copy}>
-  <p className={styles.kicker}>Governance by Design</p><h1>Help people achieve more.<br /><em>Retain human accountability.</em></h1>
+  <p className={styles.kicker}>Governance by Design</p><h1>Help people achieve more.<br /><em>Retain human account&shy;ability.</em></h1>
   <p>At ShiftBy, governance is part of how we work. It shapes how we use information, delegate tasks to AI and make decisions.</p>
   <a className={styles.link} href="#outcomes">See governance in practice ↓</a>
  </div>
@@ -96,7 +96,7 @@ export default function GovernanceContent() {
  <section className={styles.section}>
   <div className={styles.copy}>
    <p className={styles.kicker}>Human–AI accountability</p>
-   <h2>Delegate the work. Retain accountability.</h2>
+   <h2>Delegate the work. Retain account&shy;ability.</h2>
    <p>People can delegate tasks and checks to AI. They remain responsible for decisions and actions.</p>
    <Link className={styles.link} href="/capabilities/human-ai-accountability">Explore Human–AI Accountability →</Link>
   </div>
