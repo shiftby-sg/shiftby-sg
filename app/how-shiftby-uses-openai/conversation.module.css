@@ -27,28 +27,6 @@
 .summary { display: block; font-size: .9375rem; line-height: 1.35; margin-top: .25rem; }
 .enlarge { display: flex; min-height: 44px; justify-content: center; align-items: center; font-weight: 700; color: var(--color-accent); }
 .preview:hover .enlarge { text-decoration: underline; }
-.dialog {
-  width: min(96vw, 56rem);
-  max-width: none;
-  max-height: 94dvh;
-  border: none;
-  border-radius: .875rem;
-  padding: .75rem;
-  margin: auto;
-  color: var(--color-ink);
-  background: white;
-  overscroll-behavior: contain;
-}
-.dialog[open] { display: flex; flex-direction: column; gap: .5rem; }
-.dialog::backdrop { background: rgb(15 18 36 / 65%); }
-.controls, .zoom { display: flex; flex-wrap: wrap; gap: .25rem; }
-.zoom { justify-content: center; }
-.dialog button { min-height: 44px; min-width: 44px; padding: .4rem; border: 1px solid var(--color-line); border-radius: .5rem; background: white; color: var(--color-accent); font: inherit; cursor: pointer; }
-.dialog button:disabled { opacity: .45; cursor: default; }
-.controls button:last-child { margin-left: auto; }
-.controls button[aria-pressed="true"] { background: var(--color-accent); color: white; }
-.scroll { width: 100%; container-type: size; max-height: 66dvh; min-height: 6rem; overflow: auto; overscroll-behavior: contain; }
-.scroll img { margin-inline: auto; }
 @media (max-width: 799px) {
   .figure { max-width: min(27rem, 45svh); }
 }

@@ -1,21 +1,17 @@
 "use client";
 
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
 
-// Mount enlarged screenshots and controls only while their viewer is in use.
-export function useEvidenceDialog() {
+// Open only once the on-demand viewer and its controls have mounted.
+export function useEvidenceDialog(onClose: () => void) {
   const ref = useRef<HTMLDialogElement>(null);
-  const [open, setOpen] = useState(false);
-
   useLayoutEffect(() => {
     const dialog = ref.current;
-    if (open && dialog && !dialog.open) dialog.showModal();
-  }, [open]);
+    if (dialog && !dialog.open) dialog.showModal();
+  }, []);
 
   return {
-    open,
-    show: () => setOpen(true),
     close: () => ref.current?.close(),
-    dialogProps: { ref, onClose: () => setOpen(false) },
+    dialogProps: { ref, onClose },
   };
 }
