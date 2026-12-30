@@ -1,13 +1,10 @@
-"use client";
 import Link from "next/link";
-import dynamic from "next/dynamic";
+import { EvidenceButton } from "./evidence-button";
 import { base, media } from "./governance-media";
 import { governanceWheelAlt } from "@/content/governance-wheel";
 import Image from "next/image";
-import { useState } from "react";
 import styles from "./governance.module.css";
 
-const GovernanceDialog = dynamic(() => import("./governance-dialog"));
 const groups = [
  { title: "Knowledge and quality", standards: [
   { name: "Organizational Memory & Reuse", action: "Preserve context", description: "Keep the source, context and limits on reuse together." },
@@ -32,27 +29,26 @@ const perspectives = [
  ["Technology", "How do systems enforce the rules?"],
  ["Risk and assurance", "How do we know the controls work?"]
 ];
-function Evidence({ name, show, label }: {name: string; show: (name: string) => void; label?: string}) {
+function Evidence({ name, label }: {name: string; label?: string}) {
  const item = media[name];
- return <button className={styles.evidence} type="button" onClick={() => show(name)}>
+ return <EvidenceButton name={name} className={styles.evidence}>
    <Image src={base + item[0]} width={600} height={300} alt="" /><span>{label ?? item[1]}</span>
- </button>;
+ </EvidenceButton>;
 }
-export default function GovernanceContent({ wheelSrc }: { wheelSrc: string }) {
- const [open, setOpen] = useState<string | null>(null);
+export default function GovernanceContent() {
  return <div className={styles.page}>
  <section className={styles.section} id="governance-start"><div className={styles.copy}>
   <p className={styles.kicker}>Governance by Design</p><h1>Help people achieve more.<br /><em>Retain human accountability.</em></h1>
   <p>At ShiftBy, governance is part of how we work. It shapes how we use information, delegate tasks to AI and make decisions.</p>
   <a className={styles.link} href="#outcomes">See governance in practice ↓</a>
  </div>
- <button type="button" className={styles.wheel} aria-haspopup="dialog" onClick={() => setOpen("wheel")}
-  aria-label={`Enlarge governance wheel. ${governanceWheelAlt}`}>
-  <Image src={wheelSrc} width={520} height={520} alt="" loading="eager" unoptimized decoding="sync" />
+ <EvidenceButton name="wheel" className={styles.wheel}
+  label={`Enlarge governance wheel. ${governanceWheelAlt}`}>
+  <Image src={base + "people-wheel.svg"} width={520} height={520} alt="" priority fetchPriority="high" decoding="sync" />
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
    <circle cx="10" cy="10" r="7" /><path d="M15 15l6 6M7 10h6M10 7v6" />
   </svg>
- </button>
+ </EvidenceButton>
  </section>
  <section className={styles.section} id="outcomes"><div className={styles.copy}><p className={styles.kicker}>Governance in practice</p><h2>Can we trace an article back to its sources?</h2><p>In Inspiral’s ContentStudio, AI helps draft and check articles. People decide what to publish.</p></div>
  <figure className={styles.source}><Image src={base+"source-article.webp"} width={1440} height={696} alt="Sources connect through knowledge to an article" /><figcaption><span>Sources</span><span>Knowledge</span><span>Draft</span></figcaption></figure>
@@ -64,16 +60,16 @@ export default function GovernanceContent({ wheelSrc }: { wheelSrc: string }) {
    <h2>What knowledge can we rely on?</h2>
    <p>In Inspiral, we link knowledge to its sources and context so people can judge when it applies.</p>
   </div>
-  <button type="button" className={styles.memoryZoom} aria-label="Enlarge Organizational Memory diagram" aria-haspopup="dialog" onClick={() => setOpen("memory")}>
+  <EvidenceButton name="memory" className={styles.memoryZoom} label="Enlarge Organizational Memory diagram">
    <Image className={styles.memoryImage} src={base + "organizational-memory.svg"} width={726} height={614}
    alt="The highlighted path links people, apps and AI agents to related ideas and their original source." />
    <span aria-hidden="true">⤢</span>
-  </button>
+  </EvidenceButton>
   <div className={styles.memoryLinks}>
    <Link className={styles.link} href="/capabilities/organizational-memory">Explore Organizational Memory →</Link>
    <div role="group" aria-label="Source examples">
-    <button type="button" aria-haspopup="dialog" onClick={() => setOpen("cluster")}>Trace a question</button>
-    <button type="button" aria-haspopup="dialog" onClick={() => setOpen("lineage")}>Trace an article</button>
+    <EvidenceButton name="cluster">Trace a question</EvidenceButton>
+    <EvidenceButton name="lineage">Trace an article</EvidenceButton>
    </div>
   </div>
  </section>
@@ -90,8 +86,8 @@ export default function GovernanceContent({ wheelSrc }: { wheelSrc: string }) {
     <Image src={base + media.ready[0]} width={3440} height={1180} alt="Seven stages from source selection to the final source check" />
    </figure>
    <div className={styles.outcomes}>
-    <button onClick={() => setOpen("ready")} type="button"><strong>Ready for approval</strong><span>All seven stages completed</span></button>
-    <button onClick={() => setOpen("held")} type="button"><strong>Review required</strong><span>A source check put the article on hold</span></button>
+    <EvidenceButton name="ready"><strong>Ready for approval</strong><span>All seven stages completed</span></EvidenceButton>
+    <EvidenceButton name="held"><strong>Review required</strong><span>A source check put the article on hold</span></EvidenceButton>
    </div>
   </div>
  </section>
@@ -103,8 +99,8 @@ export default function GovernanceContent({ wheelSrc }: { wheelSrc: string }) {
    <Link className={styles.link} href="/capabilities/human-ai-accountability">Explore Human–AI Accountability →</Link>
   </div>
   <div className={styles.visuals}>
-   <Evidence name="review" label="AI questioned a label. A reviewer decides whether it fits." show={setOpen}/>
-   <Evidence name="publish" label="Six checks passed. An editor still decides whether to publish." show={setOpen}/>
+   <Evidence name="review" label="AI questioned a label. A reviewer decides whether it fits."/>
+   <Evidence name="publish" label="Six checks passed. An editor still decides whether to publish."/>
   </div>
  </section>
  <section className={styles.section}>
@@ -153,7 +149,7 @@ export default function GovernanceContent({ wheelSrc }: { wheelSrc: string }) {
       <div><strong>25</strong><span>Runs completed</span></div>
       <div><strong>4</strong><span>Took unusually long</span></div>
      </div>
-     <Evidence name="performance" label="View performance details" show={setOpen}/>
+     <Evidence name="performance" label="View performance details"/>
      <p className={styles.chartNote}>The chart excludes four slow runs flagged for review.</p>
     </div>
     <div>
@@ -174,6 +170,5 @@ export default function GovernanceContent({ wheelSrc }: { wheelSrc: string }) {
  <section className={styles.section+" "+styles.closing}><div className={styles.copy}><p className={styles.kicker}>Your business opportunity</p><h2>What could your people achieve with AI?</h2><p>Let’s identify where AI could help, which risks to manage and where human judgment matters.</p><Link className={styles.cta} href="/contact">Discuss your business needs →</Link>
  <div><Link className={styles.link} href="/business-value">Explore Business Value<span aria-hidden="true">&nbsp;→</span></Link></div>
  </div><ul><li>Research you rarely have time for</li><li>Knowledge that’s hard to find</li><li>Routine tasks that leave little time for review</li></ul></section>
- {open && <GovernanceDialog open={open} onClose={() => setOpen(null)} />}
  </div>;
 }
