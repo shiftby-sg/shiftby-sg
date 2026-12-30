@@ -2,8 +2,8 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import path from "./screens/qualified-path.png";
-import answer from "./screens/chatgpt-answer.png";
+import path from "./screens/qualified-path.webp";
+import answer from "./screens/chatgpt-answer.webp";
 import s from "./conversation.module.css";
 
 const views = [

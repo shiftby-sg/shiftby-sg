@@ -46,16 +46,16 @@ const illustrations = [
   },
   {
     title: "Task boundary",
-    src: "/business-value/ai1440.png",
-    small: "/business-value/ai390.png",
+    src: "/business-value/ai1440.webp",
+    small: "/business-value/ai390.webp",
     alt: "Assigned work, permitted work and result requirements. Governing Doctrine guides who can authorize AI work and who remains responsible.",
     caption:
       "Define the purpose and context, the reasoning and actions AI may perform, and what makes the result acceptable. People set those limits and remain responsible.",
   },
   {
     title: "Accountability",
-    src: "/business-value/people1440.png",
-    small: "/business-value/people390.png",
+    src: "/business-value/people1440.webp",
+    small: "/business-value/people390.webp",
     alt: "AI participation, human oversight and decision authority.",
     caption:
       "AI can participate in the work. People oversee it and retain authority to decide.",
@@ -105,13 +105,13 @@ function Discovery() {
   return (
     <Enlarge
       title="Knowledge Discovery"
-      src="/business-value/discovery.png"
+      src="/business-value/discovery.webp"
       alt="ShiftBy’s three capability sources and their Explain clusters"
       preview={
         <span className={s.network}>
           <Image
             unoptimized
-            src="/business-value/discovery.png"
+            src="/business-value/discovery.webp"
             alt="Knowledge Discovery"
             width={2674}
             height={1876}
@@ -132,12 +132,12 @@ function Approval() {
   return (
     <Enlarge
       title="Human approval"
-      src="/governance/publish-approval.png"
+      src="/governance/publish-approval.webp"
       alt="Ready for your approval. Confirm source disclosure before approving publication."
       preview={
         <Image
           unoptimized
-          src="/governance/publish-approval.png"
+            src="/governance/publish-approval.webp"
           width={1000}
           height={200}
           alt="Ready for your approval"
@@ -234,7 +234,7 @@ function Publishing() {
           checks but is excluded from verified publications.
         </p>
         <a
-          href="/business-value/contentstudio.png"
+          href="/business-value/contentstudio.webp"
           target="_blank"
           rel="noreferrer"
         >

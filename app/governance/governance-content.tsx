@@ -10,13 +10,13 @@ const base = "/governance/";
 const media: Record<string, [string,string,string]> = {
  wheel: ["people-wheel.svg","Governance by Design",governanceWheelAlt],
  memory: ["organizational-memory.svg","Organizational Memory","Follow the highlighted path to see how people, apps and AI agents can trace knowledge back to its source."],
- cluster: ["cluster-lineage.png","How knowledge connects to its sources","Passage 8 supports this question. Other passages relate to the broader topic."],
- lineage: ["article-lineage.png","From source to article","Recorded links connect a source passage to a claim, knowledge cluster and article."],
- ready: ["eec1f.png","Ready for approval","All seven workflow stages completed. Publication still requires a human decision."],
- held: ["b3acd.png","Held for review","Six of seven stages completed. The source check put the article on hold for review."],
- review: ["human-review.png","A person reviews the AI assessment","AI found the statement faithful to its source. A reviewer must decide whether it describes a misconception or corrects one."],
- publish: ["publish-approval.png","Article publication — Human approval required","A person must confirm source disclosure and decide whether to publish."],
- performance: ["performance.png","Workflow performance","All 25 runs in this sample completed. Four took unusually long. The chart excludes those four runs. They appear under Needs attention. Elapsed time includes waits."]
+ cluster: ["cluster-lineage.webp","How knowledge connects to its sources","Passage 8 supports this question. Other passages relate to the broader topic."],
+ lineage: ["article-lineage.webp","From source to article","Recorded links connect a source passage to a claim, knowledge cluster and article."],
+ ready: ["eec1f.webp","Ready for approval","All seven workflow stages completed. Publication still requires a human decision."],
+ held: ["b3acd.webp","Held for review","Six of seven stages completed. The source check put the article on hold for review."],
+ review: ["human-review.webp","A person reviews the AI assessment","AI found the statement faithful to its source. A reviewer must decide whether it describes a misconception or corrects one."],
+ publish: ["publish-approval.webp","Article publication — Human approval required","A person must confirm source disclosure and decide whether to publish."],
+ performance: ["performance.webp","Workflow performance","All 25 runs in this sample completed. Four took unusually long. The chart excludes those four runs. They appear under Needs attention. Elapsed time includes waits."]
 };
 const mediaSize: Record<string, [number, number]> = {
  wheel: [520, 520], memory: [726, 614], cluster: [1474, 930], lineage: [3158, 1646], ready: [3440, 1180],
@@ -64,7 +64,7 @@ function PublicationEvidence() {
   <p>{media.publish[2]}</p>
   <Image unoptimized loading="eager" src={base + media.publish[0]} width={mediaSize.publish[0]} height={mediaSize.publish[1]}
    alt="Ready for your approval. Source disclosure is unchecked and Approve & publish is disabled." />
-  <a href={base + "article-quality-and-approval.png"} target="_blank" rel="noopener noreferrer">
+  <a href={base + "article-quality-and-approval.webp"} target="_blank" rel="noopener noreferrer">
    View full article screenshot <span aria-hidden="true">↗</span>
   </a>
  </div>;
@@ -117,7 +117,7 @@ export default function GovernanceContent() {
  </button>
  </section>
  <section className={styles.section} id="outcomes"><div className={styles.copy}><p className={styles.kicker}>Governance in practice</p><h2>Can we trace an article back to its sources?</h2><p>In Inspiral’s ContentStudio, AI helps draft and check articles. People decide what to publish.</p></div>
- <figure className={styles.source}><Image src={base+"source-article.png"} width={1440} height={696} alt="Sources connect through knowledge to an article" /><figcaption><span>Sources</span><span>Knowledge</span><span>Draft</span></figcaption></figure>
+ <figure className={styles.source}><Image src={base+"source-article.webp"} width={1440} height={696} alt="Sources connect through knowledge to an article" /><figcaption><span>Sources</span><span>Knowledge</span><span>Draft</span></figcaption></figure>
  <div className={styles.valuePath}>Editors can verify a claim against its source before publishing.</div>
  <a className={styles.link} href="https://inspiral.dev/use-cases/shiftby">See ContentStudio in practice ↗</a></section>
  <section id="organizational-memory" className={`${styles.section} ${styles.memory}`}>

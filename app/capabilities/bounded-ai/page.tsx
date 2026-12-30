@@ -80,7 +80,7 @@ export default function BoundedAiPage() {
       <section className={styles.section} aria-labelledby="evidence-title">
         <div className={styles.traceability}>
           <div className={styles.sectionIntro}><p className={styles.kicker}>Execution visibility</p><h2 id="evidence-title">Make actions and decisions <em>traceable.</em></h2><p>Identify where work went off course and where to intervene.</p><ol className={styles.evidenceList}>{evidenceQuestions.map((question, index) => <li key={question}><span>{String(index + 1).padStart(2, "0")}</span><p>{question}</p></li>)}</ol></div>
-          <div><EvidenceFigure src="/governance/b3acd.png" alt="Workflow run with source grounding marked Review Required" title="Source grounding review" className={styles.groundingFigure} /><p className={styles.caption}>The article was generated. Source grounding required further review.</p><details className={styles.driftDetails}><summary>How can we tell if drift has decreased?</summary><p>Assess comparable, representative runs against clear expectations and a stated baseline or justified comparison. Checks alone do not prove that drift has decreased.</p></details></div>
+          <div><EvidenceFigure src="/governance/b3acd.webp" alt="Workflow run with source grounding marked Review Required" title="Source grounding review" className={styles.groundingFigure} /><p className={styles.caption}>The article was generated. Source grounding required further review.</p><details className={styles.driftDetails}><summary>How can we tell if drift has decreased?</summary><p>Assess comparable, representative runs against clear expectations and a stated baseline or justified comparison. Checks alone do not prove that drift has decreased.</p></details></div>
         </div>
       </section>
 
@@ -88,8 +88,8 @@ export default function BoundedAiPage() {
         <p className={styles.kicker}>ShiftBy in practice</p><h2 id="practice-title">We apply these boundaries <em>in our own work.</em></h2>
         <p className={styles.lead}>In Inspiral, we set limits on the inputs, actions and outputs of registered AI tasks.</p><p className={styles.lead}>ContentStudio uses Inspiral’s knowledge clusters to draft ShiftBy articles for review.</p>
         <div className={styles.practiceGrid}>
-          <div><h3>Workflow checks</h3><EvidenceFigure src="/governance/eec1f.png" alt="Recorded ContentStudio workflow with article quality checks" title="Article quality review" className={styles.workflowFigure} /><p className={styles.caption}>A separate run completed two review rounds.</p></div>
-          <div><h3>Human approval</h3><EvidenceFigure src="/governance/article-quality-and-approval.png" alt="Article quality checks and Ready for your approval panel" title="Human approval" className={styles.approvalFigure} /><p className={styles.caption}>Six checks passed. Approval pending.</p></div>
+          <div><h3>Workflow checks</h3><EvidenceFigure src="/governance/eec1f.webp" alt="Recorded ContentStudio workflow with article quality checks" title="Article quality review" className={styles.workflowFigure} /><p className={styles.caption}>A separate run completed two review rounds.</p></div>
+          <div><h3>Human approval</h3><EvidenceFigure src="/governance/article-quality-and-approval.webp" alt="Article quality checks and Ready for your approval panel" title="Human approval" className={styles.approvalFigure} /><p className={styles.caption}>Six checks passed. Approval pending.</p></div>
         </div>
         <strong className={styles.decision}>People decide whether to publish.</strong>
         <div className={styles.practiceFooter}><p>ContentStudio is a separately governed extension outside Inspiral’s core.</p><Link href="https://inspiral.dev/">Explore Inspiral ↗</Link></div>

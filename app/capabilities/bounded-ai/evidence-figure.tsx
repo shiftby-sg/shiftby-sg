@@ -9,7 +9,7 @@ type EvidenceProps = { src: string; alt: string; title: string; className?: stri
 
 export function EvidenceFigure({ src, alt, title, className }: EvidenceProps) {
   const [open, setOpen] = useState(false);
-  const approval = src === "/governance/article-quality-and-approval.png";
+  const approval = src === "/governance/article-quality-and-approval.webp";
   const image = <Image unoptimized src={src} alt={alt} width={approval ? 3102 : 3440} height={approval ? 1544 : 1180} />;
 
   return (
