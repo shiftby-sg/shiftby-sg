@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import { DeferredImage } from "./deferred-image";
-import { useRef, useState } from "react";
+import { useState } from "react";
+import { useEvidenceDialog } from "./use-evidence-dialog";
 import path from "./screens/qualified-path.webp";
 import answer from "./screens/chatgpt-answer.webp";
 import s from "./conversation.module.css";
@@ -23,7 +24,7 @@ const views = [
 ];
 
 export default function KnowledgeConversation() {
-  const dialog = useRef<HTMLDialogElement>(null);
+  const dialog = useEvidenceDialog();
   const [selected, select] = useState(0);
   const [zoom, setZoom] = useState(1);
   const view = views[selected];
@@ -40,8 +41,7 @@ export default function KnowledgeConversation() {
         aria-describedby="bounded-ai-summary"
         onClick={() => {
           showView(0);
-          dialog.current?.showModal();
-          dialog.current?.scrollTo(0, 0);
+          dialog.show();
         }}>
         <span className={s.question}>
           <strong>Ask in ChatGPT</strong>
@@ -68,12 +68,12 @@ export default function KnowledgeConversation() {
         </span>
         <span className={s.enlarge}>Enlarge conversation <span aria-hidden="true">⤢</span></span>
       </button>
-      <dialog ref={dialog} className={s.dialog} aria-label="Bounded AI conversation">
+      {dialog.open && <dialog {...dialog.dialogProps} className={s.dialog} aria-label="Bounded AI conversation">
         <div className={s.controls}>
           {views.map(({ label }, i) => (
             <button key={label} type="button" aria-pressed={selected === i} onClick={() => showView(i)}>{label}</button>
           ))}
-          <button type="button" onClick={() => dialog.current?.close()}>Close</button>
+          <button type="button" onClick={dialog.close}>Close</button>
         </div>
         <div key={view.label} className={s.scroll} tabIndex={0} role="region"
           style={{ aspectRatio: ratio / zoom }} aria-label={view.label + " at " + zoom * 100 + "%"}
@@ -87,7 +87,7 @@ export default function KnowledgeConversation() {
           <button type="button" aria-label="Zoom in" disabled={zoom === 4} onClick={() => setZoom(zoom + .5)}>+</button>
         </div>
         <div id="conversation-description" aria-live="polite">{view.caption}</div>
-      </dialog>
+      </dialog>}
     </figure>
   );
 }

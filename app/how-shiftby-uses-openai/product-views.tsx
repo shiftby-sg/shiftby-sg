@@ -1,7 +1,8 @@
 "use client";
 
 import { DeferredImage } from "./deferred-image";
-import { useRef, useState } from "react";
+import { useState } from "react";
+import { useEvidenceDialog } from "./use-evidence-dialog";
 import meaning from "./screens/meaning.webp";
 import discovery from "./screens/discovery.webp";
 import article from "./screens/article.webp";
@@ -20,7 +21,7 @@ function Capture({ view }: { view: typeof views[number] }) {
 }
 
 export default function ProductViews() {
-  const dialog = useRef<HTMLDialogElement>(null);
+  const dialog = useEvidenceDialog();
   const [index, setIndex] = useState(0);
   const [zoom, setZoom] = useState(1);
   const current = views[index];
@@ -32,8 +33,7 @@ export default function ProductViews() {
         onClick={() => {
           setIndex(0);
           setZoom(1);
-          dialog.current?.showModal();
-          dialog.current?.scrollTo(0, 0);
+          dialog.show();
         }}>
         <span className={styles.canvas} aria-hidden="true">
           <span className={styles.brand}>Inspiral · Bounded AI</span>
@@ -57,10 +57,10 @@ export default function ProductViews() {
         <span>ContentStudio links the draft to its source. </span>
         After six checks pass, <strong>an editor decides whether to publish.</strong>
       </figcaption>
-      <dialog ref={dialog} className={styles.viewer} aria-labelledby="views-title">
+      {dialog.open && <dialog {...dialog.dialogProps} className={styles.viewer} aria-labelledby="views-title">
         <div className={styles.bar}>
           <strong id="views-title">Product views</strong>
-          <button type="button" onClick={() => dialog.current?.close()}>Close</button>
+          <button type="button" onClick={dialog.close}>Close</button>
         </div>
         <div className={styles.tools}>
           <select aria-label="Product view" value={index} onChange={event => {
@@ -83,7 +83,7 @@ export default function ProductViews() {
           {current === draft && <strong className={styles.articleTitle}>Why a Plausible AI Result Can Be Wrong for the Job</strong>}
           {current.description}
         </div>
-      </dialog>
+      </dialog>}
     </figure>
   );
 }
