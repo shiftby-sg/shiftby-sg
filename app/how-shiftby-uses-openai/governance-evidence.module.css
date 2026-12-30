@@ -26,24 +26,3 @@
   .workbench strong { font-size: .6875rem; }
   .enlarge { font-size: .875rem; }
 }
-.viewer {
-  width: min(94vw, 64rem); max-width: none; max-height: 94dvh; color: var(--color-ink);
-  border: 0; border-radius: var(--radius-md); padding: 0 min(1rem, 4vw) .75rem; overscroll-behavior: contain;
-}
-.viewer[open] { display: flex; flex-direction: column; gap: .5rem; }
-.viewer::backdrop { background: #11152899; }
-.bar, .tools, .zoom { display: flex; gap: .35rem; align-items: center; justify-content: space-between; }
-.bar { flex-wrap: wrap; padding-block: .4rem; border-bottom: 1px solid var(--color-line); }
-.bar strong { flex: 1 1 min-content; }
-.bar button { flex: none; margin-left: auto; }
-.tools { flex-wrap: wrap; container-type: inline-size; }
-.viewer button, .viewer select { font: inherit; color: var(--color-accent); border: 1px solid var(--color-line); background: white; border-radius: .4rem; min-height: 44px; min-width: 44px; padding: 0 .4rem; cursor: pointer; }
-.viewer select { flex: 1 1 11rem; max-width: 100%; }
-@container (max-width: 176px) {
-  .viewer select { font-size: .8125rem; }
-}
-.zoom { margin-inline: auto; }
-.viewer button:disabled { opacity: .45; cursor: default; }
-.scroll { overflow: auto; container-type: size; width: 100%; max-height: 65dvh; min-height: 4rem; overscroll-behavior: contain; }
-.scroll img { display: block; height: auto; margin-inline: auto; }
-.viewer :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }

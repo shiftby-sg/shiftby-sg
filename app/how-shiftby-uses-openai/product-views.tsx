@@ -1,40 +1,19 @@
 "use client";
 
-import { DeferredImage } from "./deferred-image";
-import { useState } from "react";
-import { useEvidenceDialog } from "./use-evidence-dialog";
-import meaning from "./screens/meaning.webp";
-import discovery from "./screens/discovery.webp";
-import article from "./screens/article.webp";
-import evidence from "./screens/context.webp";
+import { lazy, Suspense, useState } from "react";
 import styles from "./product-views.module.css";
+import { views, Capture } from "./product-captures";
 
-const views = [
-  { image: meaning, ratio: 880/600, label: "Meaning", crop: styles.meaning, description: "Inspiral links a Bounded AI passage to claims, propositions and conditions." },
-  { image: discovery, ratio: 1, label: "Clusters", crop: styles.discovery, description: "Inspiral groups 25 Bounded AI clusters under Explain." },
-  { image: article, ratio: 1370/900, label: "Article", crop: styles.article, description: "“An AI result can sound right to someone who knows the field and still be unsuitable for the enterprise process it is meant to support.”" },
-  { image: evidence, ratio: 1190/930, label: "Evidence", crop: styles.evidence, description: "ContentStudio links the draft to ShiftBy’s Bounded AI source." },
-];
-
-function Capture({ view }: { view: typeof views[number] }) {
-  return <span className={view.crop}><DeferredImage src={view.image} alt="" sizes="(max-width: 720px) 92vw, 42vw" /></span>;
-}
+const ProductDialog = lazy(() => import("./product-views-dialog"));
 
 export default function ProductViews() {
-  const dialog = useEvidenceDialog();
-  const [index, setIndex] = useState(0);
-  const [zoom, setZoom] = useState(1);
-  const current = views[index];
   const [passage, clusters, draft, source] = views;
+  const [open, setOpen] = useState(false);
 
   return (
     <figure className={styles.figure} id="contentstudio-title">
       <button type="button" className={styles.preview} aria-haspopup="dialog"
-        onClick={() => {
-          setIndex(0);
-          setZoom(1);
-          dialog.show();
-        }}>
+        onClick={() => setOpen(true)}>
         <span className={styles.canvas} aria-hidden="true">
           <span className={styles.brand}>Inspiral · Bounded AI</span>
           <span>Meaning</span>
@@ -57,33 +36,11 @@ export default function ProductViews() {
         <span>ContentStudio links the draft to its source. </span>
         After six checks pass, <strong>an editor decides whether to publish.</strong>
       </figcaption>
-      {dialog.open && <dialog {...dialog.dialogProps} className={styles.viewer} aria-labelledby="views-title">
-        <div className={styles.bar}>
-          <strong id="views-title">Product views</strong>
-          <button type="button" onClick={dialog.close}>Close</button>
-        </div>
-        <div className={styles.tools}>
-          <select aria-label="Product view" value={index} onChange={event => {
-            setIndex(Number(event.target.value));
-            setZoom(1);
-          }}>
-            {views.map(({label}, i) => <option value={i} key={label}>{label}</option>)}
-          </select>
-          <div className={styles.zoom}>
-            <button type="button" aria-label="Zoom out" disabled={zoom === 1} onClick={() => setZoom(zoom - 1)}>−</button>
-            <button type="button" aria-label="Fit image" onClick={() => setZoom(1)}>Fit</button>
-            <button type="button" aria-label="Zoom in" disabled={zoom === 4} onClick={() => setZoom(zoom + 1)}>+</button>
-          </div>
-        </div>
-        <div key={index} className={styles.scroll} role="region" tabIndex={0}
-          aria-label={current.label + " at " + zoom * 100 + "%"} aria-describedby="view-description">
-          <div style={{ width: zoom * 100 + "%", maxWidth: zoom * 56 * current.ratio + "dvh" }}><Capture view={current} /></div>
-        </div>
-        <div id="view-description" aria-live="polite">
-          {current === draft && <strong className={styles.articleTitle}>Why a Plausible AI Result Can Be Wrong for the Job</strong>}
-          {current.description}
-        </div>
-      </dialog>}
+      {open && (
+        <Suspense fallback={<span role="status" style={{ position: "absolute" }}>Loading…</span>}>
+          <ProductDialog onClose={() => setOpen(false)} />
+        </Suspense>
+      )}
     </figure>
   );
 }
