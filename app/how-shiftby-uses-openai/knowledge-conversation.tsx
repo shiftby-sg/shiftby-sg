@@ -1,6 +1,6 @@
 "use client";
 
-import { DeferredImage } from "./deferred-image";
+import { DeferredImage } from "@/components/deferred-image";
 import { lazy, Suspense, useState } from "react";
 import s from "./conversation.module.css";
 import { views } from "./conversation-views";
