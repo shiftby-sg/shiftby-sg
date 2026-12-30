@@ -38,7 +38,7 @@ function Evidence({ name, show, label }: {name: string; show: (name: string) => 
    <Image src={base + item[0]} width={600} height={300} alt="" /><span>{label ?? item[1]}</span>
  </button>;
 }
-export default function GovernanceContent() {
+export default function GovernanceContent({ wheelSrc }: { wheelSrc: string }) {
  const [open, setOpen] = useState<string | null>(null);
  return <div className={styles.page}>
  <section className={styles.section} id="governance-start"><div className={styles.copy}>
@@ -48,7 +48,7 @@ export default function GovernanceContent() {
  </div>
  <button type="button" className={styles.wheel} aria-haspopup="dialog" onClick={() => setOpen("wheel")}
   aria-label={`Enlarge governance wheel. ${governanceWheelAlt}`}>
-  <Image src={base + "people-wheel.svg"} width={520} height={520} alt="" priority fetchPriority="high" decoding="sync" />
+  <Image src={wheelSrc} width={520} height={520} alt="" loading="eager" unoptimized decoding="sync" />
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
    <circle cx="10" cy="10" r="7" /><path d="M15 15l6 6M7 10h6M10 7v6" />
   </svg>
