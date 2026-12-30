@@ -31,11 +31,11 @@ const evidence = {
 export function Evidence({ kind }: { kind: keyof typeof evidence }) {
   const [open, setOpen] = useState(false);
   const { title, src, alt, width, height, caption, summary, finding, detail } = evidence[kind];
-  const screenshot = <Image unoptimized {...{ src, alt, width, height }} />;
+  const screenshot = <Image {...{ src, alt, width, height }} sizes="(max-width: 720px) 92vw, 42vw" />;
   return (
     <div>
       <h3>{title}</h3>
-      <button className={styles.preview} aria-haspopup="dialog" aria-label={`Enlarge ${title}`}
+      <button className={styles.preview} aria-haspopup="dialog"
         aria-describedby={`${kind}-status`} onClick={() => setOpen(true)}>
         <span className={styles[kind]}>{screenshot}</span>
         <span className={styles.meta}><span id={`${kind}-status`}>{caption}</span><b>Enlarge <span aria-hidden="true">⤢</span></b></span>

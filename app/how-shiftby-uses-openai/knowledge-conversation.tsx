@@ -36,7 +36,7 @@ export default function KnowledgeConversation() {
   return (
     <figure className={s.figure}>
       <button className={s.preview} type="button" aria-haspopup="dialog"
-        aria-label="Enlarge conversation about Bounded AI in ChatGPT" aria-describedby="bounded-ai-summary"
+        aria-describedby="bounded-ai-summary"
         onClick={() => {
           showView(0);
           dialog.current?.showModal();
@@ -45,13 +45,13 @@ export default function KnowledgeConversation() {
         <span className={s.question}>
           <strong>Ask in ChatGPT</strong>
           <span className={s.prompt}>
-            <Image src={path} alt="Inspiral Knowledge — what is bounded AI?" unoptimized />
+            <Image src={path} alt="Inspiral Knowledge — what is bounded AI?" sizes="(max-width: 720px) 92vw, 42vw" />
           </span>
         </span>
         <span className={s.card}>
           <strong>Find relevant knowledge</strong>
           <span className={s.path}>
-            <Image src={path} alt={views[0].alt} unoptimized />
+            <Image src={path} alt={views[0].alt} sizes="(max-width: 720px) 92vw, 42vw" />
           </span>
           <span className={s.evidence}>
             <strong>Check the sources</strong>
@@ -61,7 +61,7 @@ export default function KnowledgeConversation() {
         <span className={s.response}>
           <strong>ChatGPT explains the limits on AI</strong>
           <span className={s.table}>
-            <Image src={answer} alt={views[1].alt} unoptimized />
+            <Image src={answer} alt={views[1].alt} sizes="(max-width: 720px) 92vw, 42vw" />
           </span>
           <span id="bounded-ai-summary" className={s.summary}>Agents can choose actions within limits.</span>
         </span>

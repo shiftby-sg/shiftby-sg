@@ -32,13 +32,13 @@ function ArticleContextRail({ article, lineage }: { article: ResourceArticle; li
       <ContextDetails>
       {article.hasEditorialCategory ? (
         <section className={styles.contextGroup}>
-          <h3 className={styles.contextLabel}>Article type</h3>
+          <p className={styles.contextLabel}>Article type</p>
           <p className={styles.contextValue}>{article.category}</p>
         </section>
       ) : null}
       {article.semanticPath.some((node) => node.label.trim().toLowerCase() !== "other") ? (
         <section className={styles.contextGroup}>
-          <h3 className={styles.contextLabel}>Enterprise context</h3>
+          <p className={styles.contextLabel}>Enterprise context</p>
           <ol className={styles.semanticPath}>
             {article.semanticPath.filter((node) => node.label.trim().toLowerCase() !== "other").map((node, index) => (
               <li className={styles.pathStep} key={`${node.label}-${index}`}>
@@ -59,7 +59,7 @@ function ArticleContextRail({ article, lineage }: { article: ResourceArticle; li
       ) : null}
       {article.aiTopics.length > 0 ? (
         <section className={styles.contextGroup}>
-          <h3 className={styles.contextLabel}>AI topics</h3>
+          <p className={styles.contextLabel}>AI topics</p>
           <ul className={styles.contextList}>
             {article.aiTopics.map((topic, index) => (
               <li key={`${topic.label}-${index}`}>
@@ -72,13 +72,13 @@ function ArticleContextRail({ article, lineage }: { article: ResourceArticle; li
       ) : null}
       {article.purpose ? (
         <section className={styles.contextGroup}>
-          <h3 className={styles.contextLabel}>Purpose</h3>
+          <p className={styles.contextLabel}>Purpose</p>
           <p className={styles.contextValue}>{article.purpose}</p>
         </section>
       ) : null}
       {article.audiences ? (
         <section className={styles.contextGroup}>
-          <h3 className={styles.contextLabel}>For readers</h3>
+          <p className={styles.contextLabel}>For readers</p>
           <ul className={styles.contextList}>
             <li>
               <span className={styles.contextValue}>{article.audiences.primary}</span>
@@ -95,7 +95,7 @@ function ArticleContextRail({ article, lineage }: { article: ResourceArticle; li
       ) : null}
       {article.systemName && article.webURL ? (
         <section className={styles.contextGroup}>
-          <h3 className={styles.contextLabel}>Original source</h3>
+          <p className={styles.contextLabel}>Original source</p>
           <a className={styles.sourceLink} href={article.webURL} target="_blank" rel="noopener noreferrer">{article.systemName} ↗</a>
         </section>
       ) : null}

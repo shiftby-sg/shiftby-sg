@@ -64,7 +64,7 @@ export default function ArticleLineageView({ lineage, semanticPath }: {
 
   return (
     <section className={styles.contextGroup}>
-      <h3 className={styles.contextLabel}>Article sources</h3>
+      <p className={styles.contextLabel}>Article sources</p>
       <p className={styles.lineageIntro}>ShiftBy · {lineage.source.name}</p>
       <button className={styles.lineageTrigger} onClick={() => { opener.current = trigger.current; inlineOpen.current = true; history.pushState({ ...history.state, insightSourceInline: true }, "", "#sources"); dialog.current?.showModal(); }} ref={trigger} type="button">
         View source references →
