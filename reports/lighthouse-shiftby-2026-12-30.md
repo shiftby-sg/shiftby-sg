@@ -137,7 +137,7 @@ Review whether ShiftBy wants to support the convention. If yes, add a clear H1 a
 - The Organizational Memory LCP illustration is prioritized, and key evidence previews use responsive image sizing.
 - `llms.txt` remains intentionally deferred.
 
-The full live-site rerun should be repeated after the preview is reviewed. The preview is protected by Vercel authentication, so unauthenticated Lighthouse cannot crawl it directly.
+Post-fix verification on `https://www.shiftby.sg` completed 40/40 routes: Performance average 100% (minimum 97%), Accessibility 100% (minimum 100%), SEO average 100% (minimum 92%), and Best Practices 100% (minimum 100%). No remaining `label-content-name-mismatch`, `heading-order`, or `meta-description` findings were reported. The protected preview was not used as the Lighthouse target.
 
 ## What is already working well
 
