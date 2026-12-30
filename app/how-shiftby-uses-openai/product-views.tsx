@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { DeferredImage } from "./deferred-image";
 import { useRef, useState } from "react";
 import meaning from "./screens/meaning.webp";
 import discovery from "./screens/discovery.webp";
@@ -16,7 +16,7 @@ const views = [
 ];
 
 function Capture({ view }: { view: typeof views[number] }) {
-  return <span className={view.crop}><Image src={view.image} alt="" sizes="(max-width: 720px) 92vw, 42vw" /></span>;
+  return <span className={view.crop}><DeferredImage src={view.image} alt="" sizes="(max-width: 720px) 92vw, 42vw" /></span>;
 }
 
 export default function ProductViews() {

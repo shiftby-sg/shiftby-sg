@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { DeferredImage } from "./deferred-image";
 import { useRef, useState } from "react";
 import path from "./screens/qualified-path.webp";
 import answer from "./screens/chatgpt-answer.webp";
@@ -45,13 +46,13 @@ export default function KnowledgeConversation() {
         <span className={s.question}>
           <strong>Ask in ChatGPT</strong>
           <span className={s.prompt}>
-            <Image src={path} alt="Inspiral Knowledge — what is bounded AI?" sizes="(max-width: 720px) 92vw, 42vw" />
+            <DeferredImage src={path} alt="Inspiral Knowledge — what is bounded AI?" sizes="(max-width: 720px) 92vw, 42vw" />
           </span>
         </span>
         <span className={s.card}>
           <strong>Find relevant knowledge</strong>
           <span className={s.path}>
-            <Image src={path} alt={views[0].alt} sizes="(max-width: 720px) 92vw, 42vw" />
+            <DeferredImage src={path} alt={views[0].alt} sizes="(max-width: 720px) 92vw, 42vw" />
           </span>
           <span className={s.evidence}>
             <strong>Check the sources</strong>
@@ -61,7 +62,7 @@ export default function KnowledgeConversation() {
         <span className={s.response}>
           <strong>ChatGPT explains the limits on AI</strong>
           <span className={s.table}>
-            <Image src={answer} alt={views[1].alt} sizes="(max-width: 720px) 92vw, 42vw" />
+            <DeferredImage src={answer} alt={views[1].alt} sizes="(max-width: 720px) 92vw, 42vw" />
           </span>
           <span id="bounded-ai-summary" className={s.summary}>Agents can choose actions within limits.</span>
         </span>

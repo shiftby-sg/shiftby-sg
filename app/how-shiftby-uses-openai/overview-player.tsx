@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { DeferredImage } from "./deferred-image";
 import { useRef, useState } from "react";
 import overviewPoster from "./screens/inspiral-overview.webp";
 import styles from "./ai-in-practice.module.css";
@@ -37,7 +37,7 @@ export default function OverviewPlayer() {
         />
         {!started && (
           <button type="button" aria-label="Play Inspiral product overview" onClick={playOverview}>
-            <Image src={overviewPoster} alt="" sizes="(max-width: 799px) 92vw, 540px" />
+            <DeferredImage src={overviewPoster} alt="" sizes="(max-width: 799px) 92vw, 540px" />
             <svg aria-hidden="true" viewBox="0 0 48 48"><path fill="white" d="M18 13 35 24 18 35Z" /></svg>
           </button>
         )}
