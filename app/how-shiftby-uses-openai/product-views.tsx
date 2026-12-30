@@ -16,7 +16,7 @@ const views = [
 ];
 
 function Capture({ view }: { view: typeof views[number] }) {
-  return <span className={view.crop}><Image src={view.image} alt="" unoptimized /></span>;
+  return <span className={view.crop}><Image src={view.image} alt="" sizes="(max-width: 720px) 92vw, 42vw" /></span>;
 }
 
 export default function ProductViews() {
@@ -29,7 +29,6 @@ export default function ProductViews() {
   return (
     <figure className={styles.figure} id="contentstudio-title">
       <button type="button" className={styles.preview} aria-haspopup="dialog"
-        aria-label="Enlarge product views for Bounded AI in Inspiral and ContentStudio"
         onClick={() => {
           setIndex(0);
           setZoom(1);

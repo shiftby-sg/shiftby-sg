@@ -27,7 +27,6 @@ export default function GovernanceEvidence() {
 
   return <figure className={styles.figure}>
     <button className={styles.preview} type="button" aria-haspopup="dialog"
-      aria-label="Enlarge views of ChatGPT Spaces and ShiftBy governance"
       onClick={() => {
         selectView(0);
         dialog.current?.showModal();

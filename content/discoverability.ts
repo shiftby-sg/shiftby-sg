@@ -1,4 +1,4 @@
-export const fallbackSiteUrl = "https://shiftby.sg";
+export const fallbackSiteUrl = "https://www.shiftby.sg";
 
 export const discoverabilityTopics = [
   "Enterprise Understanding",

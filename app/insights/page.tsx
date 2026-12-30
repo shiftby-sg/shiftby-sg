@@ -1,11 +1,8 @@
 import Link from "next/link";
 import { wrapHeading } from "@/lib/heading-wrap";
 import { insightHref } from "@/lib/insight-slugs";
-import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 
-import { pageMetadataEntries } from "@/content/discoverability";
-import { getPageMetadata } from "@/lib/metadata";
 import { getResourceSummaries } from "@/lib/resource-index";
 import { newestFirst, paginateResources, parseResourcePage, RESOURCE_PAGE_SIZE } from "@/lib/resource-pagination";
 import { availableFilters, filterResources, getResourceTaxonomy } from "@/lib/resource-taxonomy";
@@ -17,7 +14,7 @@ import ResourcePagination from "./resource-pagination";
 import sourceNames from "@/lib/insight-sources.json";
 import { InsightsArticleLink, RestoreSourceFocus, SourceEntryLink } from "./source-entry-link";
 
-export const metadata: Metadata = getPageMetadata(pageMetadataEntries.resources);
+const insightsDescription = "Essays, executive briefs, and technical guidance on preserving understanding, reducing AI drift, and sustaining human accountability across distributed execution.";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -48,6 +45,8 @@ export default async function ResourcesHubPage({ searchParams }: { searchParams:
   const hasFilterChoices = options.categories.length + options.enterprise.length + options.topics.length > 0;
 
   return (
+    <>
+    <meta name="description" content={insightsDescription} />
     <div className={styles.page}>
       <RestoreSourceFocus />
       <section aria-labelledby="resources-title" className={`${styles.section} ${styles.hero}`}>
@@ -82,7 +81,7 @@ export default async function ResourcesHubPage({ searchParams }: { searchParams:
                   ) : <span className={styles.categoryBadge}>{article.category}</span>}
                 </div>
                 <div className={styles.rowContent}>
-                  <h3 className={styles.cardTitle}><InsightsArticleLink href={`${insightHref(article.slug)}`}>{wrapHeading(article.title)}</InsightsArticleLink></h3>
+                  <h2 className={styles.cardTitle}><InsightsArticleLink href={`${insightHref(article.slug)}`}>{wrapHeading(article.title)}</InsightsArticleLink></h2>
                   {article.slug === featured?.slug && !isFiltered ? null : <p className={styles.cardExcerpt}>{article.excerpt}</p>}
                   <span className={styles.metaItem}>{article.readingTime}</span>
                 </div>
@@ -108,5 +107,6 @@ export default async function ResourcesHubPage({ searchParams }: { searchParams:
         </Link>
       </section>
     </div>
+    </>
   );
 }
