@@ -261,8 +261,8 @@
   color: #514bb4;
   cursor: zoom-in;
 }
-.wheel img { display: block; width: 100%; height: auto; }
-.wheel svg { position: absolute; right: 0; bottom: 0; width: 24px; height: 24px; }
+.wheel > span, .wheel > span > svg { display: block; width: 100%; height: auto; }
+.wheel > svg { position: absolute; right: 0; bottom: 0; width: 24px; height: 24px; }
 .wheel:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 @media (max-width: 800px) {
   .wheel { width: min(100%, 44svh, 26rem); }

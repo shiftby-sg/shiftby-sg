@@ -1,3 +1,5 @@
+import { DeferredImage } from "@/components/deferred-image";
+import { HeroIllustration } from "@/components/hero-illustration";
 import Link from "next/link";
 import { EvidenceButton } from "./evidence-button";
 import { base, media } from "./governance-media";
@@ -32,7 +34,7 @@ const perspectives = [
 function Evidence({ name, label }: {name: string; label?: string}) {
  const item = media[name];
  return <EvidenceButton name={name} className={styles.evidence}>
-   <Image src={base + item[0]} width={600} height={300} alt="" /><span>{label ?? item[1]}</span>
+   <DeferredImage src={base + item[0]} width={600} height={300} alt="" /><span>{label ?? item[1]}</span>
  </EvidenceButton>;
 }
 export default function GovernanceContent() {
@@ -44,7 +46,7 @@ export default function GovernanceContent() {
  </div>
  <EvidenceButton name="wheel" className={styles.wheel}
   label={`Enlarge governance wheel. ${governanceWheelAlt}`}>
-  <Image src={base + "people-wheel.svg"} width={520} height={520} alt="" priority fetchPriority="high" decoding="sync" />
+  <HeroIllustration name="governance" />
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
    <circle cx="10" cy="10" r="7" /><path d="M15 15l6 6M7 10h6M10 7v6" />
   </svg>
@@ -83,7 +85,7 @@ export default function GovernanceContent() {
   <div className={styles.visuals}>
    <figure className={styles.workflowPreview}>
     <figcaption>ContentStudio workflow</figcaption>
-    <Image src={base + media.ready[0]} width={3440} height={1180} alt="Seven stages from source selection to the final source check" />
+    <DeferredImage src={base + media.ready[0]} width={3440} height={1180} alt="Seven stages from source selection to the final source check" />
    </figure>
    <div className={styles.outcomes}>
     <EvidenceButton name="ready"><strong>Ready for approval</strong><span>All seven stages completed</span></EvidenceButton>

@@ -1,6 +1,6 @@
 "use client";
 
-import { DeferredImage } from "./deferred-image";
+import { DeferredImage } from "@/components/deferred-image";
 import { useRef, useState } from "react";
 import overviewPoster from "./screens/inspiral-overview.webp";
 import styles from "./ai-in-practice.module.css";

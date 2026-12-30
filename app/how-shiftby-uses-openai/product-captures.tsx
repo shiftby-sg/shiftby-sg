@@ -1,4 +1,4 @@
-import { DeferredImage } from "./deferred-image";
+import { DeferredImage } from "@/components/deferred-image";
 import meaning from "./screens/meaning.webp";
 import discovery from "./screens/discovery.webp";
 import article from "./screens/article.webp";
