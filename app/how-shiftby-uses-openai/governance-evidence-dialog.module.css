@@ -5,8 +5,17 @@
 .viewer[open] { display: flex; flex-direction: column; gap: .5rem; }
 .viewer::backdrop { background: #11152899; }
 .bar, .tools, .zoom { display: flex; gap: .35rem; align-items: center; justify-content: space-between; }
-.bar { flex-wrap: wrap; padding-block: .4rem; border-bottom: 1px solid var(--color-line); }
-.bar strong { flex: 1 1 min-content; }
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+  flex: none;
+  flex-wrap: wrap;
+  padding-block: .4rem;
+  border-bottom: 1px solid var(--color-line);
+}
+.bar strong { flex: 1 1 10rem; line-height: 1.2; }
 .bar button { flex: none; margin-left: auto; }
 .tools { flex-wrap: wrap; container-type: inline-size; }
 .viewer button, .viewer select { font: inherit; color: var(--color-accent); border: 1px solid var(--color-line); background: white; border-radius: .4rem; min-height: 44px; min-width: 44px; padding: 0 .4rem; cursor: pointer; }

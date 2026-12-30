@@ -10,15 +10,14 @@
 .page > section {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-  min-height: min(900px, calc(100svh - 74px));
-  padding: 32px max(5%, (100% - 1160px) / 2);
+  align-content: start;
+  padding: var(--cap-space) var(--cap-inset);
   border-bottom: 1px solid var(--color-line);
 }
 .page > section:nth-child(even) { background: #f3f6fd; }
 .page > section:first-child { background: linear-gradient(135deg,#eef0ff,white 55%); }
 .page :is(h1,h2) {
-  font-size: 1.94rem;
+  font-size: var(--cap-heading);
   line-height: 1.08;
   letter-spacing: -.037em;
   text-wrap: balance;
@@ -49,7 +48,8 @@
   margin-top: 20px;
   font-weight: 700;
 }
-.page .split { gap: 28px; align-items: center; }
+.page .split { gap: 28px; align-items: start; }
+.page h1 { font-size: var(--cap-title); line-height: 1.06; }
 .roles,.compare,.actions,.cards,.evidence { display: grid; gap: 12px; }
 .roles {
   grid-template-columns: repeat(3,minmax(0,1fr));
@@ -74,7 +74,7 @@
 .page .questions { padding-left: 2em; list-style: decimal-leading-zero; font-weight: 500; }
 .questions li::marker { color: var(--color-accent); font-weight: 700; }
 .page summary { padding: 12px 0; cursor: pointer; }
-.page .practice { padding: 16px max(5%, (100% - 1280px) / 2); }
+.page .practice { padding: var(--cap-space) var(--cap-inset); }
 .page .practice > .note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; max-width: none; font-size: .9em; }
 .evidence h3 { font-size: 1.1em; }
 .evidence button { cursor: pointer; border: none; background: none; padding: 0; color: var(--color-accent); }
@@ -114,11 +114,10 @@
   .publication img { top: -224%; }
 }
 @container (min-width: 960px) {
-  .page > section { font-size: 1.25rem; padding-block: 48px; }
+  .page > section { font-size: 1.25rem; }
   .page .split,.page .compare { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 48px; }
-  .page :is(h1,h2) { font-size: 3.35rem; }
-  .page .eyebrow { font-size: .9rem; }
-  .page .lead { font-size: 1.38rem; }
+  .page .eyebrow { font-size: .8rem; }
+  .page .lead { font-size: var(--cap-lead); }
   .roles { font-size: 1.15rem; gap: 16px; }
   .compare > div,.actions > div,.cards > * { padding: 24px; }
   .page .compare dd { font-size: 1.45rem; }
@@ -128,7 +127,7 @@
   .evidence { gap: 44px; }
   .page .compare,.cards,.evidence { margin-top: 32px; }
 }
-@container (min-width: 960px) and (max-width: 59.99rem) {
+@container (min-width: 960px) and (max-width: 62rem) {
   .page .split, .page .compare, .cards { grid-template-columns: 1fr; gap: 24px; }
   .roles svg { max-height: 240px; }
   .cards > * { grid-template-columns: 38% 1fr; grid-template-rows: auto auto; }

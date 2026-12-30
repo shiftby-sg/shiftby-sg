@@ -15,7 +15,7 @@
 }
 .closing {
   container-type: inline-size;
-  padding: clamp(40px, 6vw, 84px) max(4%, (100% - 1160px) / 2);
+  padding: var(--cap-space) var(--cap-inset);
   color: var(--color-ink);
   background: white;
   overflow-wrap: anywhere;
@@ -24,7 +24,7 @@
 .closing p { color: var(--color-ink-muted); }
 .closing .kicker { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; }
 .closing :is(.kicker,em,span), .closing > a { color: var(--color-accent); font-weight: 700; font-style: normal; }
-.closing h2 { margin: 14px 0 16px; font-size: 1.94rem; line-height: 1.08; letter-spacing: -.04em; text-wrap: balance; }
+.closing h2 { margin: 14px 0 16px; font-size: var(--cap-heading); line-height: 1.08; letter-spacing: -.04em; text-wrap: balance; }
 .closing nav { display: grid; gap: 14px; margin: 20px 0 16px; }
 .closing nav > * { display: grid; gap: 5px; border: 1px solid var(--color-line); border-radius: 14px; padding: 14px; font-size: .94rem; }
 .closing [aria-current] { border-color: #756dcf; background: #f8f7ff; }
@@ -32,7 +32,6 @@
 .closing span { align-self: end; }
 .closing a:hover { text-decoration: underline; }
 @media (min-width: 960px) {
-  .closing h2 { font-size: 3.35rem; }
   .closing > p:not(.kicker) { font-size: 1.38rem; max-width: 65ch; }
   .closing > a { font-size: 1.2rem; }
 }

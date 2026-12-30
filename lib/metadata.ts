@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
 import {
-  discoverabilityTopics,
   fallbackSiteUrl,
   pageMetadataEntries
 } from "@/content/discoverability";
@@ -31,7 +30,6 @@ export function getPageMetadata(
       absolute: pageTitle
     },
     description: entry.description,
-    keywords: [...discoverabilityTopics],
     alternates: {
       canonical: entry.path
     },
@@ -76,7 +74,6 @@ export const rootMetadata: Metadata = {
     template: `%s | ${siteTitle}`
   },
   description: siteDescription,
-  keywords: [...discoverabilityTopics],
   applicationName: siteTitle,
   alternates: {
     canonical: "/"

@@ -52,3 +52,8 @@
 .company a{margin-top:.35rem}
 @media(max-width:56rem){.hero,.section,.company{grid-template-columns:1fr;gap:1.5rem}.hero,.section,.bottom{padding-block:3.5rem}.hero{padding-top:3rem}.actions{margin-top:0}.bottom{gap:2.5rem}}
 @media(max-width:28rem){.hero,.section,.bottom{padding-inline:0}.hero h1{font-size:clamp(1.8rem,(9vw - 3.24px) * var(--text-scale),2.7rem)}}
+
+@container (max-width: 48rem) {
+  .hero { grid-template-columns: minmax(0,1fr); padding-top: 40px; }
+  .heroCopy { gap: 16px; }
+}
