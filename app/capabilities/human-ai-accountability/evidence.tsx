@@ -8,7 +8,7 @@ import styles from "./accountability.module.css";
 const evidence = {
   knowledge: {
     title: "Knowledge review",
-    src: "/governance/human-review.png",
+    src: "/governance/human-review.webp",
     width: 1390, height: 1495,
     alt: "Model assessment with an empty human decision form.",
     caption: "Model assessment complete. Human decision pending.",
@@ -18,7 +18,7 @@ const evidence = {
   },
   publication: {
     title: "Publication approval",
-    src: "/governance/article-quality-and-approval.png",
+    src: "/governance/article-quality-and-approval.webp",
     width: 3102, height: 1544,
     alt: "Six passed quality checks and a publication panel awaiting source disclosure and approval.",
     caption: "Six checks passed. Human approval pending.",

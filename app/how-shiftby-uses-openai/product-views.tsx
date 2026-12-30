@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import meaning from "./screens/meaning.png";
-import discovery from "./screens/discovery.png";
-import article from "./screens/article.jpg";
-import evidence from "./screens/context.jpg";
+import meaning from "./screens/meaning.webp";
+import discovery from "./screens/discovery.webp";
+import article from "./screens/article.webp";
+import evidence from "./screens/context.webp";
 import styles from "./product-views.module.css";
 
 const views = [

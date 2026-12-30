@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import overviewPoster from "./screens/inspiral-overview.jpg";
+import overviewPoster from "./screens/inspiral-overview.webp";
 import styles from "./ai-in-practice.module.css";
 
 export default function OverviewPlayer() {

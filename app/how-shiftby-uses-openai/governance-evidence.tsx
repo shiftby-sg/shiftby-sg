@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
-import space from "./screens/inspiral-space.png";
-import dashboard from "./screens/rmf-dashboard.png";
-import graph from "./screens/rmf-graph.png";
+import space from "./screens/inspiral-space.webp";
+import dashboard from "./screens/rmf-dashboard.webp";
+import graph from "./screens/rmf-graph.webp";
 import styles from "./governance-evidence.module.css";
 
 const views = [

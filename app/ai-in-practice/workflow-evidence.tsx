@@ -6,8 +6,8 @@ import styles from "./ai-in-practice.module.css";
 import { articleChecks as checks } from "@/content/article-checks";
 
 const runs = [
-  ["b3acd.png", "Publication on hold", "Six of seven stages completed. A source check flagged the draft for review."],
-  ["eec1f.png", "Awaiting human approval", "All seven stages completed. A person still decides whether to publish."]
+  ["b3acd.webp", "Publication on hold", "Six of seven stages completed. A source check flagged the draft for review."],
+  ["eec1f.webp", "Awaiting human approval", "All seven stages completed. A person still decides whether to publish."]
 ];
 
 export default function WorkflowEvidence() {
@@ -44,8 +44,8 @@ export default function WorkflowEvidence() {
             ))}
           </ul>
           <p>Human approval is pending. The editor has yet to confirm source disclosure.</p>
-          <a href="/governance/article-quality-and-approval.png" target="_blank" rel="noopener noreferrer">
-            <Image unoptimized src="/governance/publish-approval.png" width={1070} height={220} alt="Source disclosure is unchecked and Approve and publish is disabled." />
+          <a href="/governance/article-quality-and-approval.webp" target="_blank" rel="noopener noreferrer">
+            <Image unoptimized src="/governance/publish-approval.webp" width={1070} height={220} alt="Source disclosure is unchecked and Approve and publish is disabled." />
             Open full article and approval screenshot ↗
           </a>
         </figure>
