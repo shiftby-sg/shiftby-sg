@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useState } from "react";
+import { useEvidenceDialog } from "./use-evidence-dialog";
 import space from "./screens/inspiral-space.webp";
 import dashboard from "./screens/rmf-dashboard.webp";
 import graph from "./screens/rmf-graph.webp";
@@ -14,7 +15,7 @@ const views = [
 ];
 
 export default function GovernanceEvidence() {
-  const dialog = useRef<HTMLDialogElement>(null);
+  const dialog = useEvidenceDialog();
   const [index, setIndex] = useState(0);
   const [zoom, setZoom] = useState(1);
   const current = views[index];
@@ -29,8 +30,7 @@ export default function GovernanceEvidence() {
     <button className={styles.preview} type="button" aria-haspopup="dialog"
       onClick={() => {
         selectView(0);
-        dialog.current?.showModal();
-        dialog.current?.scrollTo(0, 0);
+        dialog.show();
       }}>
       <span className={styles.blend} aria-hidden="true">
         <span className={styles.space}>
@@ -47,10 +47,10 @@ export default function GovernanceEvidence() {
       </span>
       <span className={styles.enlarge}>Enlarge views <span aria-hidden="true">⤢</span></span>
     </button>
-    <dialog ref={dialog} className={styles.viewer} aria-labelledby="governance-view-title">
+    {dialog.open && <dialog {...dialog.dialogProps} className={styles.viewer} aria-labelledby="governance-view-title">
       <div className={styles.bar}>
         <strong id="governance-view-title">Research and governance</strong>
-        <button type="button" onClick={() => dialog.current?.close()}>Close</button>
+        <button type="button" onClick={dialog.close}>Close</button>
       </div>
       <div className={styles.tools}>
         <select aria-label="Governance view" value={index} onChange={event => selectView(Number(event.target.value))}>
@@ -68,6 +68,6 @@ export default function GovernanceEvidence() {
           style={{ width: zoom * 100 + "%", maxWidth: zoom * ratio * 100 + "cqh" }} />
       </div>
       <div id="governance-description" aria-live="polite">{current.description}</div>
-    </dialog>
+    </dialog>}
   </figure>;
 }
