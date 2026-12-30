@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Ubuntu } from "next/font/google";
 import type { ReactNode } from "react";
 
+import { WebAnalytics } from "@/components/web-analytics";
 import { GlobalFooter } from "@/components/global-footer";
 import { GlobalHeader } from "@/components/global-header";
 import { rootMetadata } from "@/lib/metadata";
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: RootLayoutProps) {
           </main>
           <GlobalFooter />
         </div>
+        <WebAnalytics />
       </body>
     </html>
   );

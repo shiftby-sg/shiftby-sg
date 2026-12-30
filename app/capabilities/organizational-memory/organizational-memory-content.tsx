@@ -4,8 +4,10 @@ import Image from "next/image";
 import { CapabilityClosing } from "../capability-closing";
 import Link from "next/link";
 import { useState } from "react";
-import { EvidenceViewer } from "../evidence-viewer";
+import dynamic from "next/dynamic";
 import styles from "./organizational-memory.module.css";
+
+const EvidenceViewer = dynamic(() => import("../evidence-viewer").then(m => m.EvidenceViewer));
 
 type Evidence = { src: string; alt: string; title: string; description: string };
 const evidence: Evidence[] = [
@@ -20,7 +22,7 @@ const evidence: Evidence[] = [
 
 function Eyebrow({ children }: { children: string }) { return <p className={styles.eyebrow}>{children}<span aria-hidden="true" /></p>; }
 function EvidenceButton({ item, onOpen }: { item: Evidence; onOpen: () => void }) {
-  return <figure className={styles.mediaFigure}><button type="button" className={styles.mediaButton} aria-haspopup="dialog" onClick={onOpen} aria-label={`Enlarge ${item.title}`}><Image src={item.src} alt={item.alt} width={900} height={620} sizes="(max-width: 720px) 92vw, 45vw" priority={item === evidence[0]} fetchPriority={item === evidence[0] ? "high" : "auto"} unoptimized /></button><figcaption>{item.title}</figcaption></figure>;
+  return <figure className={styles.mediaFigure}><button type="button" className={styles.mediaButton} aria-haspopup="dialog" onClick={onOpen} aria-label={`Enlarge ${item.title}`}><Image src={item.src} alt={item.alt} width={900} height={620} sizes="(max-width: 720px) 92vw, 45vw" decoding={item === evidence[0] ? "sync" : "async"} priority={item === evidence[0]} fetchPriority={item === evidence[0] ? "high" : "auto"} unoptimized /></button><figcaption>{item.title}</figcaption></figure>;
 }
 
 export default function OrganizationalMemoryContent() {

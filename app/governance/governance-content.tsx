@@ -1,28 +1,13 @@
 "use client";
 import Link from "next/link";
-import { articleChecks } from "@/content/article-checks";
+import dynamic from "next/dynamic";
+import { base, media } from "./governance-media";
 import { governanceWheelAlt } from "@/content/governance-wheel";
 import Image from "next/image";
-import { useLayoutEffect, useRef, useState } from "react";
+import { useState } from "react";
 import styles from "./governance.module.css";
 
-const base = "/governance/";
-const media: Record<string, [string,string,string]> = {
- wheel: ["people-wheel.svg","Governance by Design",governanceWheelAlt],
- memory: ["organizational-memory.svg","Organizational Memory","Follow the highlighted path to see how people, apps and AI agents can trace knowledge back to its source."],
- cluster: ["cluster-lineage.webp","How knowledge connects to its sources","Passage 8 supports this question. Other passages relate to the broader topic."],
- lineage: ["article-lineage.webp","From source to article","Recorded links connect a source passage to a claim, knowledge cluster and article."],
- ready: ["eec1f.webp","Ready for approval","All seven workflow stages completed. Publication still requires a human decision."],
- held: ["b3acd.webp","Held for review","Six of seven stages completed. The source check put the article on hold for review."],
- review: ["human-review.webp","A person reviews the AI assessment","AI found the statement faithful to its source. A reviewer must decide whether it describes a misconception or corrects one."],
- publish: ["publish-approval.webp","Article publication — Human approval required","A person must confirm source disclosure and decide whether to publish."],
- performance: ["performance.webp","Workflow performance","All 25 runs in this sample completed. Four took unusually long. The chart excludes those four runs. They appear under Needs attention. Elapsed time includes waits."]
-};
-const mediaSize: Record<string, [number, number]> = {
- wheel: [520, 520], memory: [726, 614], cluster: [1474, 930], lineage: [3158, 1646], ready: [3440, 1180],
- held: [3440, 1180], review: [1390, 1495], publish: [1070, 220],
- performance: [2845, 1625]
-};
+const GovernanceDialog = dynamic(() => import("./governance-dialog"));
 const groups = [
  { title: "Knowledge and quality", standards: [
   { name: "Organizational Memory & Reuse", action: "Preserve context", description: "Keep the source, context and limits on reuse together." },
@@ -53,55 +38,8 @@ function Evidence({ name, show, label }: {name: string; show: (name: string) => 
    <Image src={base + item[0]} width={600} height={300} alt="" /><span>{label ?? item[1]}</span>
  </button>;
 }
-function PublicationEvidence() {
- return <div className={styles.publication}>
-  <h3>6 quality checks passed</h3>
-  <ul>
-   {articleChecks.map(([name, question]) => (
-    <li key={name}><span aria-hidden="true">✓</span><div><strong>{name}</strong>{question}</div></li>
-   ))}
-  </ul>
-  <p>{media.publish[2]}</p>
-  <Image unoptimized loading="eager" src={base + media.publish[0]} width={mediaSize.publish[0]} height={mediaSize.publish[1]}
-   alt="Ready for your approval. Source disclosure is unchecked and Approve & publish is disabled." />
-  <a href={base + "article-quality-and-approval.webp"} target="_blank" rel="noopener noreferrer">
-   View full article screenshot <span aria-hidden="true">↗</span>
-  </a>
- </div>;
-}
-
 export default function GovernanceContent() {
  const [open, setOpen] = useState<string | null>(null);
- const dialog = useRef<HTMLDialogElement>(null);
- const viewer = useRef<HTMLDivElement>(null);
- const [zoomed, setZoomed] = useState(false);
- const canZoom = open === "review" || open === "wheel" || open === "lineage" || open === "performance" || open === "cluster" || open === "memory";
- const workflow = open === "held" || open === "ready";
-
- useLayoutEffect(() => {
-  const el = dialog.current;
-  if (!el) return;
-  if (!open) {
-   if (el.open) el.close();
-   setZoomed(false);
-   return;
-  }
-  if (!el.open) {
-   el.showModal();
-   el.scrollTop = 0;
-  }
-  // The workflow outcomes sit at the right edge.
-  const image = viewer.current;
-  if (image) {
-   if (open === "wheel" && zoomed) {
-    image.scrollTop = (image.scrollHeight - image.clientHeight) / 2;
-    image.scrollLeft = (image.scrollWidth - image.clientWidth) / 2;
-    return;
-   }
-   image.scrollTop = 0;
-   image.scrollLeft = workflow ? image.scrollWidth : 0;
-  }
- }, [open, workflow, zoomed]);
  return <div className={styles.page}>
  <section className={styles.section} id="governance-start"><div className={styles.copy}>
   <p className={styles.kicker}>Governance by Design</p><h1>Help people achieve more.<br /><em>Retain human accountability.</em></h1>
@@ -110,7 +48,7 @@ export default function GovernanceContent() {
  </div>
  <button type="button" className={styles.wheel} aria-haspopup="dialog" onClick={() => setOpen("wheel")}
   aria-label={`Enlarge governance wheel. ${governanceWheelAlt}`}>
-  <Image src={base + "people-wheel.svg"} width={520} height={520} alt="" priority />
+  <Image src={base + "people-wheel.svg"} width={520} height={520} alt="" priority fetchPriority="high" decoding="sync" />
   <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
    <circle cx="10" cy="10" r="7" /><path d="M15 15l6 6M7 10h6M10 7v6" />
   </svg>
@@ -236,32 +174,6 @@ export default function GovernanceContent() {
  <section className={styles.section+" "+styles.closing}><div className={styles.copy}><p className={styles.kicker}>Your business opportunity</p><h2>What could your people achieve with AI?</h2><p>Let’s identify where AI could help, which risks to manage and where human judgment matters.</p><Link className={styles.cta} href="/contact">Discuss your business needs →</Link>
  <div><Link className={styles.link} href="/business-value">Explore Business Value<span aria-hidden="true">&nbsp;→</span></Link></div>
  </div><ul><li>Research you rarely have time for</li><li>Knowledge that’s hard to find</li><li>Routine tasks that leave little time for review</li></ul></section>
- <dialog ref={dialog} className={styles.dialog} data-wheel={open === "wheel"} data-publication={open === "publish"} onCancel={event => {
-   event.preventDefault();
-   setOpen(null);
-  }} aria-label={open ? media[open]?.[1] : "Evidence view"}>
-  {open && media[open] && <>
-   <div className={styles.dialogHeader}>
-    <h2>{media[open][1]}</h2>
-    <button type="button" className={styles.close} onClick={() => setOpen(null)} aria-label="Close enlarged view">×</button>
-   </div>
-   {open === "publish" ? <PublicationEvidence /> : <>
-   {open !== "wheel" && <p>{media[open][2]}</p>}
-   {canZoom && <button className={styles.zoom} type="button" onClick={() => setZoomed(!zoomed)}>{zoomed ? "Fit image" : "Zoom in"}</button>}
-   {open === "review" && zoomed && <button className={styles.zoom} type="button" onClick={() => {
-    const image = viewer.current;
-    if (image) {
-     image.scrollTo(0, image.scrollHeight);
-     image.focus({ preventScroll: true });
-     image.scrollIntoView({ block: "end" });
-    }
-   }}>Show review form</button>}
-   {open !== "wheel" && (!canZoom || zoomed) && <p className={styles.swipeHint} data-workflow={workflow || zoomed}>Scroll the image to inspect the details.</p>}
-   <div ref={viewer} className={styles.enlarged} data-workflow={workflow} data-scale={canZoom ? zoomed ? "detail" : "fit" : undefined} tabIndex={0} aria-label={open === "wheel" ? "Governance wheel" : "Evidence image"}>
-    <Image loading="eager" unoptimized src={base+media[open][0]} width={mediaSize[open][0]} height={mediaSize[open][1]} alt={media[open][open === "wheel" ? 2 : 1]}/>
-   </div>
-   </>}
-  </>}
- </dialog>
+ {open && <GovernanceDialog open={open} onClose={() => setOpen(null)} />}
  </div>;
 }
