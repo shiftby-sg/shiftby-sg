@@ -127,7 +127,7 @@ export function GlobalHeader() {
   return (
     <header className={styles.header} data-compact={compact}>
       <div className={styles.inner} ref={row}>
-        <Link className={styles.brand} href="/" aria-label={`${siteTitle} Home`}>
+        <Link prefetch={false} className={styles.brand} href="/" aria-label={`${siteTitle} Home`}>
           <span className={styles.logoIcon}><BrandLogo size={26} /></span>
           <span>{siteTitle}</span>
         </Link>
@@ -140,17 +140,17 @@ export function GlobalHeader() {
                 capabilityMenu.current.open = false;
               }
             }}>
-              {capabilityLinks.map((route) => <Link aria-current={pathname === route.href ? "page" : undefined} href={route.href} key={route.href}>{route.label}</Link>)}
+              {capabilityLinks.map((route) => <Link prefetch={false} aria-current={pathname === route.href ? "page" : undefined} href={route.href} key={route.href}>{route.label}</Link>)}
             </div>
           </details>
           {primaryNavLinks.map((route) => {
             const isActive = pathname === route.href || (route.href.startsWith("/") && !route.href.includes("#") && pathname.startsWith(route.href));
-            return <Link aria-current={isActive ? "page" : undefined} className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`} href={route.href} key={route.href}>{route.label}</Link>;
+            return <Link prefetch={false} aria-current={isActive ? "page" : undefined} className={`${styles.navLink} ${isActive ? styles.navLinkActive : ""}`} href={route.href} key={route.href}>{route.label}</Link>;
           })}
         </nav>
 
         <div className={styles.actions}>
-          <Link className={styles.ctaButton} href={contactHref}>{contactCta.label}</Link>
+          <Link prefetch={false} className={styles.ctaButton} href={contactHref}>{contactCta.label}</Link>
         </div>
 
         <button
@@ -171,16 +171,16 @@ export function GlobalHeader() {
       {isMenuOpen ? (
         <nav ref={mobileNav} aria-label="Mobile Navigation" className={styles.mobileDrawer} id="mobile-navigation">
           <div className={styles.mobileCapabilityGroup}>
-            <Link aria-current={pathname === "/capabilities" ? "page" : undefined} className={styles.mobileNavLink} href="/capabilities" onClick={() => setIsMenuOpen(false)}>Capabilities</Link>
+            <Link prefetch={false} aria-current={pathname === "/capabilities" ? "page" : undefined} className={styles.mobileNavLink} href="/capabilities" onClick={() => setIsMenuOpen(false)}>Capabilities</Link>
             <div className={styles.mobileCapabilityLinks}>
-              {capabilityLinks.slice(1).map((route) => <Link aria-current={pathname === route.href ? "page" : undefined} className={styles.mobileSubLink} href={route.href} key={route.href} onClick={() => setIsMenuOpen(false)}>{route.label}</Link>)}
+              {capabilityLinks.slice(1).map((route) => <Link prefetch={false} aria-current={pathname === route.href ? "page" : undefined} className={styles.mobileSubLink} href={route.href} key={route.href} onClick={() => setIsMenuOpen(false)}>{route.label}</Link>)}
             </div>
           </div>
           {primaryNavLinks.map((route) => {
             const isActive = pathname === route.href || (route.href.startsWith("/") && !route.href.includes("#") && pathname.startsWith(route.href));
-            return <Link aria-current={isActive ? "page" : undefined} className={`${styles.mobileNavLink} ${isActive ? styles.mobileNavLinkActive : ""}`} href={route.href} key={route.href} onClick={() => setIsMenuOpen(false)}>{route.label}</Link>;
+            return <Link prefetch={false} aria-current={isActive ? "page" : undefined} className={`${styles.mobileNavLink} ${isActive ? styles.mobileNavLinkActive : ""}`} href={route.href} key={route.href} onClick={() => setIsMenuOpen(false)}>{route.label}</Link>;
           })}
-          <Link className={styles.mobileCta} href={contactHref} onClick={() => setIsMenuOpen(false)}>{contactCta.label}</Link>
+          <Link prefetch={false} className={styles.mobileCta} href={contactHref} onClick={() => setIsMenuOpen(false)}>{contactCta.label}</Link>
         </nav>
       ) : null}
     </header>

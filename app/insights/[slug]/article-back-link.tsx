@@ -28,5 +28,5 @@ export default function ArticleBackLink() {
     window.addEventListener("popstate", restore);
     return () => window.removeEventListener("popstate", restore);
   }, [pathname]);
-  return <Link className={styles.backLink} href={href}>← Back to Insights</Link>;
+  return <Link prefetch={false} className={styles.backLink} href={href}>← Back to Insights</Link>;
 }
